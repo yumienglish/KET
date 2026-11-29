@@ -38,7 +38,7 @@ function sfx(kind){
 function paintSnd(){
   const b = document.getElementById('sndBtn'); if (!b) return;
   b.textContent = soundOn() ? '🔊' : '🔇';
-  b.title = soundOn() ? 'Tắt âm thanh' : 'Bật âm thanh';
+  b.title = soundOn() ? 'Sound off' : 'Sound on';
 }
 (function(){
   const b = document.getElementById('sndBtn'); if (!b) return;
@@ -65,9 +65,9 @@ function confetti(n){
 // gọi sau khi nộp bài (app.js)
 function afterSubmit(){
   const r = S.r2 || S.r1;
-  if (S.phase === 'done' && r && r.score === r.total){ confetti(); sfx('win'); }
+  if (S.phase === 'done' && r && r.score === r.total){ confetti(50); sfx('win'); } // pháo giấy nhẹ, không chặn bấm
   else sfx('ok');
-  if (S.phase === 'done') setTimeout(checkBadges, 2200);
+  if (S.phase === 'done') setTimeout(() => checkBadges(true), 1200);
 }
 
 /* ---------- Số liệu tổng (sao, từ, chuỗi tuần, ôn từ) ---------- */
@@ -88,44 +88,52 @@ function gameData(){
 
 /* ---------- Huy hiệu (dễ đạt hơn B2, hợp tuổi 12) ---------- */
 const BADGES = [
-  { id: 'first', img: 1, icon: '🚀', name: 'Lift-off!', vi: 'Làm xong bài đầu tiên', test: d => d.done >= 1 },
-  { id: 'focus', img: 2, icon: '🎯', name: 'Super Focus', vi: 'Làm xong 1 bài mà không rời trang lần nào',
+  { id: 'first', img: 1, icon: '🚀', name: 'Lift-off!', desc: 'Finish your first lesson', test: d => d.done >= 1 },
+  { id: 'focus', img: 2, icon: '🎯', name: 'Super Focus', desc: 'Finish a lesson without leaving the page',
     test: d => d.states.some(x => x.s.phase === 'done' && x.s.r1 && !x.s.r1.leaves && (!x.s.r2 || x.s.r2.leaves === x.s.r1.leaves)) },
-  { id: 'perfect', img: 3, icon: '💯', name: 'Perfect!', vi: 'Đúng hết ngay lần nộp đầu', test: d => d.states.some(x => x.s.r1 && x.s.r1.total && x.s.r1.score === x.s.r1.total) },
-  { id: 'never', img: 4, icon: '💪', name: 'Never Give Up', vi: 'Làm lại câu sai và sửa đúng hết', test: d => d.states.some(x => x.s.r2 && x.s.r2.score === x.s.r2.total) },
-  { id: 'quick', img: 5, icon: '⚡', name: 'Quick Thinker', vi: 'Đạt 8/10 trong Quick review', test: d => d.rev.best >= 8 },
-  { id: 'streak', img: 6, icon: '🔥', name: '2-Week Streak', vi: 'Làm xong bài 2 tuần liền', test: d => d.maxStreak >= 2 },
-  { id: 'stars', img: 7, icon: '🌟', name: 'Star Collector', vi: 'Có 10 sao', test: d => d.stars >= 10 },
-  { id: 'words', img: 8, icon: '📚', name: 'Word Explorer', vi: 'Học được 30 từ mới', test: d => d.words >= 30 },
+  { id: 'perfect', img: 3, icon: '💯', name: 'Perfect!', desc: 'All correct on try 1', test: d => d.states.some(x => x.s.r1 && x.s.r1.total && x.s.r1.score === x.s.r1.total) },
+  { id: 'never', img: 4, icon: '💪', name: 'Never Give Up', desc: 'Fix every wrong answer', test: d => d.states.some(x => x.s.r2 && x.s.r2.score === x.s.r2.total) },
+  { id: 'quick', img: 5, icon: '⚡', name: 'Quick Thinker', desc: '8/10 in Quick review', test: d => d.rev.best >= 8 },
+  { id: 'streak', img: 6, icon: '🔥', name: '2-Week Streak', desc: 'Finish 2 weeks in a row', test: d => d.maxStreak >= 2 },
+  { id: 'stars', img: 7, icon: '🌟', name: 'Star Collector', desc: 'Get 10 stars', test: d => d.stars >= 10 },
+  { id: 'words', img: 8, icon: '📚', name: 'Word Explorer', desc: 'Learn 30 new words', test: d => d.words >= 30 },
 ];
 const badgeImg = b => uimg('badge-' + b.img, b.icon, 'bi');
 const earnedBadges = d => BADGES.filter(b => b.test(d)).map(b => b.id);
+// huy hiệu thu gọn: 1 dòng "🏅 My badges 2/8 ▸", bấm mới mở lưới icon nhỏ
 function badgesHtml(d){
   const got = earnedBadges(d);
-  return `<section class="card badges"><h2>🏅 My badges <span class="bcount">${got.length}/${BADGES.length}</span></h2>
+  return `<details class="card badges fold"><summary><h2>🏅 My badges <span class="bcount">${got.length}/${BADGES.length}</span></h2></summary>
     <div class="bgrid">${BADGES.map(b => { const on = got.includes(b.id);
-      return `<div class="bdg${on ? ' on' : ''}"><span class="bwrap">${badgeImg(b)}${on ? '' : '<i class="block">🔒</i>'}</span><b>${b.name}</b><small>${b.vi}</small></div>`; }).join('')}</div></section>`;
+      return `<div class="bdg${on ? ' on' : ''}"><span class="bwrap">${badgeImg(b)}${on ? '' : '<i class="block">🔒</i>'}</span><b>${b.name}</b><small>${b.desc}</small></div>`; }).join('')}</div></details>`;
 }
-// huy hiệu mới → màn chúc mừng
-function checkBadges(){
+// dòng báo nhỏ ở góc dưới, tự tắt ~2.5 s, không chặn bấm (thay popup che màn hình)
+function ntoast(html, ms = 2600){
+  let t = $('#ntoast');
+  if (!t){ document.body.insertAdjacentHTML('beforeend', '<div class="ntoast" id="ntoast" role="status" hidden></div>'); t = $('#ntoast'); }
+  t.innerHTML = html; t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  clearTimeout(ntoast.tm); ntoast.tm = setTimeout(() => { t.hidden = true; }, ms);
+}
+// huy hiệu mới. Sau khi nộp (inline = true): ghi 1 dòng nhỏ trong thẻ điểm (không che điểm / đáp án); ở trang chủ: dòng báo nhỏ
+function checkBadges(inline){
   const d = gameData(), got = earnedBadges(d), seen = lsGet(BADGE_KEY) || [];
   const fresh = got.filter(id => !seen.includes(id));
   if (!fresh.length) return;
   lsSet(BADGE_KEY, seen.concat(fresh));
-  const ov = document.createElement('div'); ov.className = 'fxov';
-  ov.innerHTML = `<div class="fxcard">${uimg('mascot-2', '🐶', 'fxmas')}<div class="fxt">🏅 New badge${fresh.length > 1 ? 's' : ''}!</div>
-    ${fresh.map(id => { const b = BADGES.find(x => x.id === id); return `<div class="fxb">${badgeImg(b)}<div><b>${b.name}</b><small>${b.vi}</small></div></div>`; }).join('')}
-    <button class="btn orange" type="button">Yay! 🎉</button></div>`;
-  ov.addEventListener('click', ev => { if (ev.target === ov || ev.target.closest('button')) ov.remove(); });
-  document.body.appendChild(ov); confetti(110); sfx('badge');
+  const html = '🏅 New badge: ' + fresh.map(id => `<b>${BADGES.find(x => x.id === id).name}</b>`).join(', ');
+  const sum = inline && $('#summaryBox .sumr');
+  if (sum) sum.insertAdjacentHTML('beforeend', `<div class="newbdg">${html}</div>`);
+  else ntoast(html);
+  sfx('badge');
 }
 
 /* ---------- Bản đồ vũ trụ: mỗi tuần 1 hành tinh ---------- */
 const SPACE = ['🪐', '🌙', '☄️', '🛰️', '👽', '🌍', '🔭', '🌞'];
 const XS = [50, 76, 50, 24];
 function mapHtml(d){
-  const cur = d.states.find(x => x.s.phase !== 'done') || null;
-  const here = cur || d.states[d.states.length - 1];
+  // PLAY + avatar đứng ở tuần đang mở (tuần mới nhất đã mở theo ngày); tuần cũ chưa làm: nhãn nhỏ "Missed"
+  const here = d.states[d.states.length - 1] || null;
+  const cur = here && here.s.phase !== 'done' ? here : null;
   const rows = d.states.map(x => ({ x }));
   if (LESSONS[OPEN_WEEK + 1]) rows.push({ lock: OPEN_WEEK + 1 });
   rows.push({ exam: true });
@@ -137,8 +145,8 @@ function mapHtml(d){
       if (r.lock) return `<div class="mrow">${deco}<div class="st lock" style="left:${X}%"><span class="node n3">${uimg('node-3', '🔒', 'ni')}</span><span class="slab"><b>Week ${r.lock}</b><span>Unlocks soon!</span></span></div></div>`;
       const { w, L, s } = r.x, res = s.r2 || s.r1;
       const tag = s.phase === 'done' ? `<span class="sst">${starRow(starsOf(s))}${res ? ' ' + res.score + '/' + res.total : ''}</span>`
-        : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">✏️ Làm lại câu sai</span>'
-        : s.startedAt ? '<span class="sst">⏳ In progress</span>' : '<span class="sst new">🆕 New</span>';
+        : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">✏️ Fix wrong answers</span>'
+        : s.startedAt ? '<span class="sst">⏳ In progress</span>' : r.x === here ? '<span class="sst new">🆕 New</span>' : '<span class="sst miss">Missed</span>';
       return `<div class="mrow">${deco}<a class="st${s.phase === 'done' ? ' done' : ''}${cur === r.x ? ' cur' : ''}" style="left:${X}%" href="?w=${w}">
         ${here === r.x ? `<span class="me">${avHTML()}</span>` : ''}
         <span class="node c${w % 4}">${uimg('node-' + (w % 2 ? 1 : 2), w % 2 ? '🪐' : '🌍', 'ni')}${cur === r.x ? '<em class="go">▶ Play</em>' : ''}</span>
@@ -159,12 +167,13 @@ window.addEventListener('resize', () => { if (!LESSON) drawMap(); });
 
 /* ---------- Quick review: 10 từ / 90 giây ---------- */
 const QR_SECS = 90;
+// thẻ game đang khoá (chưa xong bài nào) thì ẩn hẳn
 function reviewCard(d){
-  const ok = d.pool.length >= 4;
-  return `<section class="card qr${ok ? '' : ' off'}">${uimg('qr-1', '⚡', 'qri')}
-    <div class="qrt"><b>Quick review</b><span>${ok ? `${Math.min(10, d.pool.length)} words · ${QR_SECS} seconds · win up to ⭐⭐⭐` : 'Làm xong 1 bài để mở khoá trò chơi ôn từ!'}</span>
+  if (d.pool.length < 4) return '';
+  return `<section class="card qr">${uimg('qr-1', '⚡', 'qri')}
+    <div class="qrt"><b>Quick review</b><span>${Math.min(10, d.pool.length)} words · ${QR_SECS} seconds · win up to ⭐⭐⭐</span>
     ${d.rev.plays ? `<small>Best: ${d.rev.best}/10 · Played ${d.rev.plays}×</small>` : ''}</div>
-    <button class="btn orange" id="qrBtn" type="button"${ok ? '' : ' disabled'}>Play ▶</button></section>`;
+    <button class="btn orange" id="qrBtn" type="button">Play ▶</button></section>`;
 }
 const today = () => new Date().toLocaleDateString('en-CA');
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -220,7 +229,7 @@ function startReview(){
     body.innerHTML = `<div class="gend">${uimg('mascot-' + (st >= 2 ? 2 : 3), st >= 2 ? '🐶🏆' : '🐶👍', 'gmas')}<div class="gbig">${G.score} / ${Q.length}</div>
       <div class="gst">${[1, 2, 3].map(i => `<span class="${i <= st ? '' : 'off'}">⭐</span>`).join('')}</div>
       <p>${G.score === Q.length ? 'Amazing! You know them all! 🏆' : G.score >= Q.length * .7 ? 'Great job! Keep it up! 💪' : 'Good try! Play again to remember more. 🌱'}</p>
-      <p class="muted small">${gain ? `+${gain} ⭐ added to your stars` : st ? 'Hôm nay em đã nhận đủ sao ôn từ (3 lượt). Vẫn chơi tiếp để nhớ từ nhé!' : ''}</p>
+      <p class="muted small">${gain ? `+${gain} ⭐ added to your stars` : st ? 'No more stars today (3 games max). Keep playing to remember the words!<small class="tr">Hôm nay em đã nhận đủ sao ôn từ (3 lượt). Vẫn chơi tiếp để nhớ từ nhé!</small>' : ''}</p>
       <div class="gbtns"><button class="btn" type="button" id="gAgain">Play again 🔁</button><button class="btn lite" type="button" id="gClose">Close</button></div></div>`;
     if (st === 3){ confetti(); sfx('win'); } else sfx('ok');
     body.querySelector('#gAgain').onclick = () => { clearInterval(G.timer); ov.remove(); document.removeEventListener('keydown', onKey); startReview(); };
@@ -251,7 +260,6 @@ document.addEventListener('click', ev => {
 function afterHome(){
   drawMap(); setTimeout(drawMap, 300); // vẽ lại khi font/ảnh tải xong
   const b = $('#qrBtn'); if (b) b.onclick = () => { sfx('tick'); startReview(); };
-  const cur = $('#map .st.cur');
-  if (cur && $$('#map .st').indexOf(cur) >= 3) cur.scrollIntoView({ block: 'center' });
-  setTimeout(checkBadges, 600);
+  // không tự cuộn xuống bản đồ nữa: nút "This week" ở đầu trang là lối vào chính
+  setTimeout(() => checkBadges(false), 600);
 }

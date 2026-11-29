@@ -6,7 +6,7 @@
    • Chữ highlight (bấm xem nghĩa) viết trong {{từ}} hoặc {{khoá|chữ hiển thị}}; khoá phải có trong VOCAB.
    • newWords = danh sách "New words" đầu bài (để chép vở): chỉ từ A2 trở lên / liên quan ngữ pháp,
      A1 chỉ lấy khi ít gặp. Từ nằm trong câu hỏi, đề bài KHÔNG đưa vào (vẫn highlight được).
-   • ai: tên hình minh hoạ ChatGPT img/ai/<tên>.jpg (chưa có thì tự ẩn) · cheer: câu linh vật nói (mặc định theo dạng bài)
+   • ai: tên hình minh hoạ ChatGPT img/ai/<tên>.jpg (chưa có thì tự ẩn) · cheer: mẹo linh vật nói (chỉ ghi khi là mẹo thật, KHÔNG lặp lại đề; không có cheer thì không có bong bóng)
    • Đáp án nhiều cách viết đúng thì ngăn bằng dấu |   (show = đáp án hiện cho HS xem)
    ===================================================================== */
 /* ---- MỞ TUẦN ----
@@ -314,7 +314,7 @@ const LESSONS = {
       </ul>`,
     ex: [
       /* Mission 1 – 2.1 Ex 1: nối nhóm đồ vật với tên cửa hàng */
-      { id: '1', type: 'pick', noLetter: true, cheer: 'Where do you go to buy these? 🛍️',
+      { id: '1', type: 'pick', noLetter: true,
         title: 'Vocabulary: shops',
         how: 'Where can you buy these things? Match each group of things to a shop.',
         opts: ['bookshop', 'chemist', 'department store', 'market', 'sports shop'],
@@ -360,7 +360,7 @@ const LESSONS = {
         ] },
 
       /* Mission 4 – 2.2 Ex 3: nghe hội thoại, điền 5 con số (bỏ câu hỏi ý chính – cô chọn) */
-      { id: '2', type: 'fill', track: '1-07', ai: 'k3-phone', cheer: 'Numbers, numbers! Listen carefully. 🔢',
+      { id: '2', type: 'fill', track: '1-07', ai: 'k3-phone',
         title: 'Listening: ordering on the phone',
         how: 'Sally is ordering things from a sportswear {{catalogue}}. Listen and write the missing numbers.',
         items: [
@@ -420,7 +420,7 @@ const LESSONS = {
         puzzle: { how: 'The last letter of each singular word goes in the boxes. They make four words. What do the words say?', groups: [4, 3, 4, 4], key: 'pass key exam soon', show: 'PASS KEY EXAM SOON' } },
 
       /* Mission 7 – Exam folder 2: Reading Part 1 (biển báo gõ lại cho rõ) */
-      { id: 'R', type: 'pick', letters: 8, cross: 'D', cheer: 'Exam time! Cross out the example letter first. ✍️',
+      { id: 'R', type: 'pick', letters: 8, cross: 'D',
         title: 'Reading Part 1: notices',
         how: 'Which notice (A–H) says this (1–5)?',
         gallery: [
