@@ -1041,43 +1041,43 @@ function modal(msg, yes, no){
 // 29/11: câu chính tiếng Anh + dòng dịch tiếng Việt nhỏ (thẻ <small>). {m}/{M} = số phút đã làm (Anh / Việt).
 const TEASE = {
   empty: [ // nộp khi còn trống > 25%
-    'Only <b>{x}/{n}</b> done and you want to submit? The rocket needs more fuel! 🚀⛽<small>Mới làm có {x}/{n} câu mà đã muốn nộp rồi á? Tên lửa chưa đủ xăng đâu em.</small>',
-    '<b>{e} questions</b> are still empty. They feel lonely! 🥺<small>Còn {e} câu trống kìa! Mấy câu đó đang buồn vì bị bỏ rơi đó.</small>',
-    'We’ve only just started! <b>{e} questions</b> are waiting for you 👀<small>Ơ, mới khởi động thôi mà! Còn {e} câu đang chờ em nè.</small>',
-    'So many blanks… should I mark them with magic? 🪄 Keep going!<small>Bỏ trống nhiều thế này cô chấm bằng… phép thuật à? Làm tiếp nha!</small>'],
+    'Mới làm có <b>{x}/{n}</b> câu mà đã muốn nộp rồi á? Tên lửa chưa đổ đủ xăng đâu em 🚀⛽',
+    'Còn <b>{e} câu</b> trống kìa! Mấy câu đó đang buồn vì bị bỏ rơi đó 🥺',
+    'Ơ, mới khởi động thôi mà! Còn <b>{e} câu</b> đang chờ em nè 👀',
+    'Bỏ trống nhiều thế này cô chấm bằng… phép thuật à? 🪄 Làm tiếp nha!'],
   early: [ // nộp khi chưa đủ 3 phút
-    'Done in <b>{m}</b>? Fast as lightning ⚡ Check again for <b>{r} more min</b>!<small>Mới {M} đã xong? Nhanh như tia chớp! Soát lại thêm {r} phút nữa nhé.</small>',
-    'Are you a speed superhero? 🦸 Check your work for <b>{r} more min</b>, then submit.<small>Em là siêu nhân tốc độ à? Kiểm tra lại thêm {r} phút rồi mới nộp được nha.</small>',
-    'Slow down, astronaut! 🧑‍🚀 You can submit in <b>{r} min</b>.<small>Từ từ thôi phi hành gia ơi! Còn {r} phút nữa mới được nộp.</small>',
-    'Too fast for me 😵 Listen again and check for <b>{r} more min</b>!<small>Nhanh quá cô theo không kịp. Nghe lại audio, xem lại bài thêm {r} phút nhé!</small>'],
+    'Mới <b>{m} phút</b> đã xong? Nhanh như tia chớp ⚡ Nhưng soát lại thêm <b>{r} phút</b> nữa nhé!',
+    'Em là siêu nhân tốc độ à? 🦸 Kiểm tra lại thêm <b>{r} phút</b> rồi mới nộp được nha.',
+    'Từ từ thôi phi hành gia ơi! 🧑‍🚀 Còn <b>{r} phút</b> nữa mới được nộp.',
+    'Nhanh quá cô theo không kịp 😵 Nghe lại audio, xem lại bài thêm <b>{r} phút</b> nhé!'],
   away: [ // quay lại trang sau hơn 5 lần rời trang
-    'Where did you go? I can see everything 👀<small>Em đi đâu đó? Cô thấy hết nha.</small>',
-    'Your homework is here – don’t run away! 🏃<small>Bài ở đây nè, đừng chạy đi đâu nữa!</small>',
-    'Asking Google all the time won’t grow your brain 🧠<small>Hỏi Google hoài là não không lớn đâu nha.</small>',
-    'I’m counting how many times you leave 🕵️<small>Cô đang đếm số lần em rời trang đó nha.</small>',
-    'Focus, astronaut! The rocket is almost ready 🚀<small>Tập trung nào phi hành gia! Tên lửa sắp cất cánh rồi.</small>'],
+    'Em đi đâu đó? Cô thấy hết nha 👀',
+    'Bài ở đây nè, đừng chạy đi đâu nữa! 🏃',
+    'Hỏi Google hoài là não không lớn đâu nha 🧠',
+    'Cô đang đếm số lần em rời trang đó nha 🕵️',
+    'Tập trung nào phi hành gia! Tên lửa sắp cất cánh rồi 🚀'],
   low1: [ // điểm lần 1 dưới 70%
-    '{s}/{t}… a bit of a crash 😬 Fix your mistakes and show me!<small>Hơi “toang” một chút rồi. Làm lại câu sai cho cô xem nào!</small>',
-    'Hmm, {s}/{t}. I know you can do better! 💪<small>Cô biết em làm được tốt hơn mà!</small>',
-    '{w} wrong answers. Listen carefully and get your revenge ⚔️<small>Sai {w} câu rồi nè. Nghe lại thật kĩ rồi phục thù nha.</small>',
-    'This isn’t your real power yet. Prove it! 😤<small>Điểm này chưa phải sức của em đâu. Chứng minh cho cô xem đi!</small>'],
+    '{s}/{t}… Hơi “toang” một chút rồi 😬 Làm lại câu sai cho cô xem nào!',
+    'Hmm, {s}/{t}. Cô biết em làm được tốt hơn mà! 💪',
+    'Sai {w} câu rồi nè. Nghe lại thật kĩ rồi phục thù nha ⚔️',
+    'Điểm này chưa phải sức của em đâu. Chứng minh cho cô xem đi! 😤'],
   fixAll: [ // lần 2: sửa đúng hết
-    'You fixed them all! Amazing 🚀<small>Sửa đúng hết luôn! Đỉnh quá trời đỉnh.</small>',
-    'Excellent! The brightest star in the galaxy ⭐<small>Xuất sắc! Em đúng là ngôi sao sáng nhất dải ngân hà.</small>',
-    'Wow, not one missed! I’m so proud of you 🥹🏆<small>Không sót câu nào! Cô tự hào về em lắm.</small>',
-    'So cool! 1000 likes from me 👍🔥<small>Quá xịn! Cô tặng em 1000 like.</small>'],
+    'Sửa đúng hết luôn! Đỉnh quá trời đỉnh 🚀',
+    'Xuất sắc! Em đúng là ngôi sao sáng nhất dải ngân hà ⭐',
+    'Wow, không sót câu nào! Cô tự hào về em lắm 🥹🏆',
+    'Quá xịn! Cô tặng em 1000 like 👍🔥'],
   fixSome: [ // lần 2: sửa đúng một phần
-    '{f} fixed – well done! We’ll go over the rest in class 💪<small>Sửa đúng {f} câu rồi, giỏi lắm! Mấy câu còn lại cô giảng trên lớp nha.</small>',
-    'Trying = improving: {f} answers turned green 🌱<small>Có cố gắng là có tiến bộ: {f} câu đã lên xanh rồi đó.</small>',
-    'Never giving up is a superpower! {f} answers saved 🦸<small>Không bỏ cuộc là siêu anh hùng! {f} câu đã được giải cứu.</small>',
-    'Levelling up! Try a bit harder next week 📈<small>Đang lên level đó nha! Tuần sau cố thêm chút nữa.</small>'],
+    'Sửa đúng {f} câu rồi, giỏi lắm! Mấy câu còn lại cô giảng trên lớp nha 💪',
+    'Có cố gắng là có tiến bộ: {f} câu đã lên xanh rồi đó 🌱',
+    'Không bỏ cuộc là siêu anh hùng! {f} câu đã được giải cứu 🦸',
+    'Đang lên level đó nha! Tuần sau cố thêm chút nữa 📈'],
   fixNone: [ // lần 2: chưa sửa đúng câu nào
-    'No right fixes this time, but you tried again – good! Check the answers below 👇<small>Chưa sửa đúng câu nào nhưng em đã dám thử lại, tốt lắm! Xem đáp án bên dưới nha.</small>',
-    'A bit tricky, huh? 😅 Read the answers and do better next week!<small>Hơi khó một chút ha. Đọc kĩ đáp án rồi tuần sau làm tốt hơn nhé!</small>'],
+    'Chưa sửa đúng câu nào nhưng em đã dám thử lại, tốt lắm! Xem đáp án bên dưới nha 👇',
+    'Hơi khó một chút ha 😅 Đọc kĩ đáp án rồi tuần sau làm tốt hơn nhé!'],
   nofix: [ // bấm Nộp lần 2 khi chưa sửa câu nào
-    'Why send me the same work twice? 🙄<small>Em gửi cô 2 bài giống y chang nhau làm chi?</small>',
-    'Nothing fixed and you want to submit again? 😏<small>Ủa, chưa sửa câu nào mà nộp lần 2 rồi á?</small>',
-    'This is exactly like your first try 👯<small>Bài này giống bài lúc nãy như 2 giọt nước luôn.</small>'],
+    'Em gửi cô 2 bài giống y chang nhau làm chi? 🙄',
+    'Ủa, chưa sửa câu nào mà nộp lần 2 rồi á? 😏',
+    'Bài này giống bài lúc nãy như 2 giọt nước luôn 👯'],
 };
 function tease(kind, vars = {}){
   const list = TEASE[kind], last = lsGet('ket-tease') || {};
@@ -1117,7 +1117,7 @@ async function guard1(left, total){
   const mins = S.startedAt ? (Date.now() - new Date(S.startedAt)) / 60000 : MIN_MINUTES;
   if (mins < MIN_MINUTES){
     const m = Math.floor(mins); // chưa tới 1 phút thì nói "chưa tới 1 phút" (trước đây ghi "1 phút")
-    await modal(`⏱️ ${tease('early', { m: m < 1 ? 'less than 1 minute' : m + (m > 1 ? ' minutes' : ' minute'), M: m < 1 ? 'chưa tới 1 phút' : m + ' phút', n: total, r: Math.ceil(MIN_MINUTES - mins) })}`, '', 'OK, I’ll check again 🧐');
+    await modal(`⏱️ ${tease('early', { m: m < 1 ? 'chưa tới 1' : m, n: total, r: Math.ceil(MIN_MINUTES - mins) })}`, '', 'OK, I’ll check again 🧐');
     return false;
   }
   const go = await modal(left ? `<b>${left} questions</b> are still empty.<br>Submit anyway?<small>Em còn ${left} câu chưa làm. Em chắc chắn muốn nộp bài cho cô?</small>` : 'Have you checked everything?<br>Submit to your teacher?<small>Em đã kiểm tra kĩ chưa? Nộp bài cho cô nhé?</small>', 'Submit', 'Keep working ✏️');
@@ -1277,7 +1277,7 @@ function goAway(){ if (muteAway || away || REC || !tracking()) return; away = tr
 function comeBack(){
   if (document.hidden || !document.hasFocus()) return;
   const was = away; away = false;
-  if (was && tracking() && (S.leaves || 0) > 5) toast(`🕵️ ${tease('away')}<small>(left the page ${S.leaves} times)</small>`);
+  if (was && tracking() && (S.leaves || 0) > 5) toast(`🕵️ ${tease('away')}<small>(left the page ${S.leaves} times)</small>`, 7000); // câu chọc hiện lâu hơn (7 s)
 }
 document.addEventListener('visibilitychange', () => document.hidden ? goAway() : comeBack());
 window.addEventListener('blur', goAway);
