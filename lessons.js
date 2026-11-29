@@ -446,4 +446,7 @@ const LESSONS = {
 };
 
 // Tuần đang mở = số lớn nhất giữa OPEN_WEEK_SET và các mục OPEN_DATES đã tới ngày (giờ VN) + đã có bài
-const OPEN_WEEK = Object.keys(OPEN_DATES).reduce((w, k) => (+k > w && LESSONS[k] && Date.parse(OPEN_DATES[k] + 'T00:00:00+07:00') <= Date.now() ? +k : w), OPEN_WEEK_SET);
+// Tài khoản tester (thedukeofgamers) luôn thấy MỌI tuần đã có bài, kể cả tuần chưa tới ngày mở. Học sinh khác không đổi.
+const TESTERS_OPEN_ALL = ['thedukeofgamers'];
+const IS_TESTER = (() => { try { return ['yumi-auth-ket', 'yumi-auth'].some(k => { const a = JSON.parse(localStorage.getItem(k) || 'null'); return !!(a && a.me && TESTERS_OPEN_ALL.includes(String(a.me.user || '').toLowerCase())); }); } catch (e) { return false; } })();
+const OPEN_WEEK = IS_TESTER ? Math.max(OPEN_WEEK_SET, ...Object.keys(LESSONS).map(Number).filter(n => n > 0)) : Object.keys(OPEN_DATES).reduce((w, k) => (+k > w && LESSONS[k] && Date.parse(OPEN_DATES[k] + 'T00:00:00+07:00') <= Date.now() ? +k : w), OPEN_WEEK_SET);
