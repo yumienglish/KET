@@ -214,7 +214,10 @@ function renderHome(){
     ${reviewCard(d)}
     ${badgesHtml(d)}`;
   const box = $('#avBox');
-  $('#avBtn').onclick = () => { box.hidden = !box.hidden; if (!box.hidden) bindAvPicker(box, () => { $('#avBtn .av').outerHTML = avHTML('big'); const m = $('#map .me'); if (m) m.innerHTML = avHTML(); yaAvatar(); }); };
+  $('#avBtn').onclick = () => {
+    if (yaChar() && window.YumiAvatar){ YumiAvatar.open({ style: 'ket', theme: YA_OPTS.theme, onSave: () => renderHome() }); return; }
+    box.hidden = !box.hidden; if (!box.hidden) bindAvPicker(box, () => { $('#avBtn .av').outerHTML = avHTML('big'); const m = $('#map .me'); if (m) m.innerHTML = avHTML(); yaAvatar(); });
+  };
   afterHome();
   yaHome();
 }
@@ -566,7 +569,7 @@ function paintNew(){
   exOf('write').forEach(e => e.items.forEach((it, j) => mark($(`[data-qk="${e.id}-${j + 1}"]`), e.id + '-' + (j + 1))));
   exOf('fill').forEach(e => {
     const used = e.items.map((it, j) => (S.t[e.id + '-' + (j + 1)] || '').trim().toLowerCase());
-    $$(`.chip[data-bank="${e.id}"]:not(.ex)`).forEach(c => { c.classList.toggle('used', used.includes(c.dataset.chip)); c.disabled = !e.items.some((it, j) => canEdit(e.id + '-' + (j + 1))); });
+    $$(`.chip[data-bank="${e.id}"]:not(.ex)`).forEach(c => { c.classList.toggle('used', used.includes((c.dataset.chip || '').toLowerCase())); c.disabled = !e.items.some((it, j) => canEdit(e.id + '-' + (j + 1))); });
     if (!e.adj) return;
     const picks = S.ch[adjKey(e)] || [], ks = [1, 2, 3].map(i => adjKey(e) + '-' + i), ed = ks.some(canEdit);
     // lúc làm lại: từ đã đúng ở lần 1 thì khoá; chỉ tô đỏ những từ đã chọn sai ở lần 1 (không lộ từ mới chọn đúng hay sai)
@@ -625,6 +628,11 @@ function useChip(c){
   if (e.type === 'fill'){
     el = el || open.find(x => !x.value.trim()) || open[0]; if (!el) return;
     el.value = word;
+    el.dispatchEvent(new Event('input'));
+    const next = open.find(x => x !== el && !x.value.trim());
+    LASTIN = next || null;
+    if (next) next.focus();
+    return;
   } else {
     if (!el) el = open[0]; if (!el) return;
     const v = el.value, s = el.selectionStart != null && document.activeElement === el ? el.selectionStart : (el._caret != null ? el._caret : v.length);
@@ -690,7 +698,7 @@ function buildLesson(){
       S.ch[k] = tf.dataset.val;
       if (tf.dataset.val === 'bad' && !(S.t[k + 'w'] || '').trim()) S.t[k + 'w'] = itemOf(e, k).t;
       save(); paintNew(); progress();
-      if (tf.dataset.val === 'bad'){ const el = $(`input.txt[data-k="${k}w"]`); if (el){ el.focus(); el._caret = el.value.length; } }
+      if (tf.dataset.val === 'bad'){ const el = $(`textarea.txt[data-k="${k}w"], input.txt[data-k="${k}w"]`); if (el){ el.focus(); el._caret = el.value.length; } }
       return;
     }
     const gi = ev.target.closest('.mtg .gi');
@@ -1138,7 +1146,7 @@ function applyRedo(key){
   qp.delete('lamlai');
   try { history.replaceState(null, '', location.pathname + (qp.toString() ? '?' + qp : '') + location.hash); } catch (e) {} // tải lại trang không xoá nữa
   if (!tok.startsWith(RESET_CODE) || !S.r1) return false;
-  const UK = 'lamlai-used', id = key + ':' + tok, got = lsGet(UK), used = Array.isArray(got) ? got : [];
+  const UK = 'ket-lamlai-used', id = key + ':' + tok, got = lsGet(UK), used = Array.isArray(got) ? got : [];
   if (used.includes(id)) return false;
   used.push(id); lsSet(UK, used);
   S = Object.assign(blank(), { name: S.name, cls: S.cls, redo: (S.redo || 0) + 1 });
@@ -1285,6 +1293,7 @@ window.addEventListener('focus', comeBack);
 
 /* ============ KHỞI ĐỘNG ============ */
 function boot(){
+  if (window.IN_ZALO) return;
   if (YA && !YA.me()){ YA.require(YA_OPTS).then(() => { yaSync(); boot(); }); return; } // bắt đăng nhập trước
   yaSync();
   if (!LESSON){

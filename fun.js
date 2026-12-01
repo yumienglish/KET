@@ -224,7 +224,7 @@ function startReview(){
     const st = G.score >= Q.length ? 3 : G.score >= Q.length * .7 ? 2 : G.score >= Q.length * .4 ? 1 : 0;
     const r = Object.assign({ plays: 0, best: 0, stars: 0, days: {} }, lsGet(REV_KEY) || {});
     const t = today(), n = r.days[t] || 0, gain = n < 3 ? st : 0; // mỗi ngày tính sao 3 lượt đầu
-    r.plays++; r.best = Math.max(r.best, Q.length >= 10 ? G.score : 0); r.stars += gain; r.days = { [t]: n + 1 };
+    r.plays++; r.best = Math.max(r.best, Q.length ? G.score : 0); r.stars += gain; r.days = { [t]: n + 1 };
     lsSet(REV_KEY, r);
     body.innerHTML = `<div class="gend">${uimg('mascot-' + (st >= 2 ? 2 : 3), st >= 2 ? '🐶🏆' : '🐶👍', 'gmas')}<div class="gbig">${G.score} / ${Q.length}</div>
       <div class="gst">${[1, 2, 3].map(i => `<span class="${i <= st ? '' : 'off'}">⭐</span>`).join('')}</div>

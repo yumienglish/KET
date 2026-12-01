@@ -9,7 +9,7 @@
   window.IN_ZALO = true;
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
   var br = ios ? 'Safari' : 'Chrome';
-  var css = '#zgOv{position:fixed;inset:0;z-index:2147483000;background:rgba(10,14,28,.97);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}'
+  var css = '#zgOv{position:fixed;inset:0;z-index:2147483005;background:rgba(10,14,28,.97);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}'
     + '#zgOv *{box-sizing:border-box}'
     + '#zgOv .zgc{background:#fff;color:#1f2937;border-radius:20px;max-width:460px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4);border:3px solid #ff5a76;margin:auto 0}'
     + '#zgOv .zgi{font-size:48px;line-height:1}'
