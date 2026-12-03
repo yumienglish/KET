@@ -211,7 +211,7 @@ function renderHome(){
       <div class="lvl"><span class="lvn">🏆 Level ${lv}</span><div class="lvbar"><i style="width:${Math.round(xp / 6 * 100)}%"></i></div><span class="lvx">⭐ ${xp}/6</span></div>
     </section>
     ${mapHtml(d)}
-    ${reviewCard(d)}
+    ${farmCard(d)}
     ${badgesHtml(d)}`;
   const box = $('#avBox');
   $('#avBtn').onclick = () => {

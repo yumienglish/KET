@@ -86,6 +86,9 @@ function gameData(){
   return { weeks, states, rev, lessonStars, stars, words: pool.length, done, maxStreak, pool };
 }
 
+// 🌾 My Farm: 3/12/2026 chỉ bật cho tài khoản thử (IS_TESTER) – cô duyệt xong thì đổi thành: const FARM_ON = !!window.YumiFarm;
+const FARM_ON = !!window.YumiFarm && typeof IS_TESTER !== 'undefined' && IS_TESTER;
+
 /* ---------- Huy hiệu (dễ đạt hơn B2, hợp tuổi 12) ---------- */
 const BADGES = [
   { id: 'first', img: 1, icon: '🚀', name: 'Lift-off!', desc: 'Finish your first lesson', test: d => d.done >= 1 },
@@ -93,7 +96,8 @@ const BADGES = [
     test: d => d.states.some(x => x.s.phase === 'done' && x.s.r1 && !x.s.r1.leaves && (!x.s.r2 || x.s.r2.leaves === x.s.r1.leaves)) },
   { id: 'perfect', img: 3, icon: '💯', name: 'Perfect!', desc: 'All correct on try 1', test: d => d.states.some(x => x.s.r1 && x.s.r1.total && x.s.r1.score === x.s.r1.total) },
   { id: 'never', img: 4, icon: '💪', name: 'Never Give Up', desc: 'Fix every wrong answer', test: d => d.states.some(x => x.s.r2 && x.s.r2.score === x.s.r2.total) },
-  { id: 'quick', img: 5, icon: '⚡', name: 'Quick Thinker', desc: '8/10 in Quick review', test: d => d.rev.best >= 8 },
+  FARM_ON ? { id: 'harvest', img: 5, icon: '🧺', name: 'First Harvest', desc: 'Harvest a word in My Farm', test: d => d.rev.best >= 8 || YumiFarm.stats().harvested >= 1 }
+    : { id: 'quick', img: 5, icon: '⚡', name: 'Quick Thinker', desc: '8/10 in Quick review', test: d => d.rev.best >= 8 },
   { id: 'streak', img: 6, icon: '🔥', name: '2-Week Streak', desc: 'Finish 2 weeks in a row', test: d => d.maxStreak >= 2 },
   { id: 'stars', img: 7, icon: '🌟', name: 'Star Collector', desc: 'Get 10 stars', test: d => d.stars >= 10 },
   { id: 'words', img: 8, icon: '📚', name: 'Word Explorer', desc: 'Learn 30 new words', test: d => d.words >= 30 },
@@ -165,7 +169,24 @@ function drawMap(){
 }
 window.addEventListener('resize', () => { if (!LESSON) drawMap(); });
 
-/* ---------- Quick review: 10 từ / 90 giây ---------- */
+/* ---------- 🌾 My Farm (thay Quick review, 3/12/2026): vườn từ vựng + trại gà ngữ pháp + chợ – /farm/farm.js dùng chung ---------- */
+// hạt giống = từ New words của các bài ĐÃ LÀM XONG; gà = điểm ngữ pháp của các tuần đã mở (farm-gram.js)
+function farmInit(d){
+  if (!FARM_ON) return false;
+  const vw = k => ({ k, w: VOCAB[k].w, vi: VOCAB[k].vi, ipa: VOCAB[k].ipa });
+  YumiFarm.init({
+    site: 'ket', key: 'ket-farm', tester: typeof IS_TESTER !== 'undefined' && IS_TESTER,
+    words: d.pool.filter(k => VOCAB[k]).map(vw),
+    extra: Object.keys(VOCAB).filter(k => !d.pool.includes(k)).map(vw),
+    gram: typeof FARM_GRAM !== 'undefined' ? FARM_GRAM.filter(g => FARM_POINTS[g.pt] && FARM_POINTS[g.pt].w <= OPEN_WEEK) : [],
+    points: typeof FARM_POINTS !== 'undefined' ? FARM_POINTS : {},
+    say: t => say(t), sfx: k => sfx(k), onClose: () => { if (!LESSON) renderHome(); }
+  });
+  return true;
+}
+function farmCard(d){ return farmInit(d) ? YumiFarm.card() : reviewCard(d); }
+
+/* ---------- Quick review: 10 từ / 90 giây (chỉ dùng khi farm.js không tải được) ---------- */
 const QR_SECS = 90;
 // thẻ game đang khoá (chưa xong bài nào) thì ẩn hẳn
 function reviewCard(d){
@@ -260,6 +281,7 @@ document.addEventListener('click', ev => {
 function afterHome(){
   drawMap(); setTimeout(drawMap, 300); // vẽ lại khi font/ảnh tải xong
   const b = $('#qrBtn'); if (b) b.onclick = () => { sfx('tick'); startReview(); };
+  if (FARM_ON) YumiFarm.bind();
   // không tự cuộn xuống bản đồ nữa: nút "This week" ở đầu trang là lối vào chính
   setTimeout(() => checkBadges(false), 600);
 }
