@@ -531,13 +531,13 @@ img.bmas{width:60px}
 .fli > span:nth-child(2){flex:1;min-width:0}
 .fli.ex0{padding:4px 12px 10px;border-bottom:2px dashed var(--line);margin-bottom:10px}
 .fli .fix{flex-basis:100%;line-height:1.4}
-input.txt.fb{display:inline-block;width:8.5em;max-width:60%;padding:3px 8px;margin:0 2px}
+input.txt.fb{display:inline-block;width:8.5em;max-width:60%;min-height:38px;padding:5px 8px;margin:0 2px}
 /* chạm tìm tính từ */
 .adjb{margin-top:14px;background:#fffaf0;border-color:#ffd9a8}
 .adjb h3{margin:0 0 4px;font-size:17px;color:#d0631a}
 .adjc{font-weight:800;color:#5b3df5;font-size:15px;margin-bottom:6px}
 .adjs p{margin:4px 0;line-height:2}
-.tw{font:inherit;border:none;background:none;padding:1px 3px;border-radius:8px;cursor:pointer;color:inherit}
+.tw{font:inherit;border:none;background:none;padding:3px 5px;border-radius:8px;cursor:pointer;color:inherit}
 .tw:hover:not(:disabled){background:#fff0d6}
 .tw.on{background:#ffd23f;font-weight:800;box-shadow:0 2px 0 #e0a800}
 .tw.ok{background:#bdf0d1;box-shadow:0 2px 0 #1fbf6a}
