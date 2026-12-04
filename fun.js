@@ -67,7 +67,15 @@ function afterSubmit(){
   const r = S.r2 || S.r1;
   if (S.phase === 'done' && r && r.score === r.total){ confetti(50); sfx('win'); } // pháo giấy nhẹ, không chặn bấm
   else sfx('ok');
-  if (S.phase === 'done') setTimeout(() => checkBadges(true), 1200);
+  if (S.phase === 'done'){
+    if (FARM_ON && typeof WEEK_NO !== 'undefined'){
+      farmInit(gameData());
+      const rw = YumiFarm.hwReward('w' + WEEK_NO);
+      const sum = rw && $('#summaryBox .sumr');
+      if (sum) sum.insertAdjacentHTML('beforeend', `<div class="newbdg">🌾 My Farm: <b>+${rw.corn} 🌽</b> &amp; <b>+1 ⚡ Magic Watering Can</b>!</div>`);
+    }
+    setTimeout(() => checkBadges(true), 1200);
+  }
 }
 
 /* ---------- Số liệu tổng (sao, từ, chuỗi tuần, ôn từ) ---------- */
@@ -170,16 +178,20 @@ function drawMap(){
 window.addEventListener('resize', () => { if (!LESSON) drawMap(); });
 
 /* ---------- 🌾 My Farm (thay Quick review, 3/12/2026): vườn từ vựng + trại gà ngữ pháp + chợ – /farm/farm.js dùng chung ---------- */
-// hạt giống = từ New words của các bài ĐÃ LÀM XONG; gà = điểm ngữ pháp của các tuần đã mở (farm-gram.js)
+// hạt giống & gà = chỉ mở theo các bài ĐÃ LÀM XONG (gắn động lực nộp BTVN); chưa xong bài 1 → hiện thẻ khoá giới thiệu
 function farmInit(d){
   if (!FARM_ON) return false;
   const vw = k => ({ k, w: VOCAB[k].w, vi: VOCAB[k].vi, ipa: VOCAB[k].ipa });
+  const doneWeeks = d.states.filter(x => starsOf(x.s) > 0).map(x => x.w);
+  const nextUndone = d.states.find(x => x.s.phase !== 'done');
   YumiFarm.init({
     site: 'ket', key: 'ket-farm', tester: typeof IS_TESTER !== 'undefined' && IS_TESTER,
     words: d.pool.filter(k => VOCAB[k]).map(vw),
     extra: Object.keys(VOCAB).filter(k => !d.pool.includes(k)).map(vw),
-    gram: typeof FARM_GRAM !== 'undefined' ? FARM_GRAM.filter(g => FARM_POINTS[g.pt] && FARM_POINTS[g.pt].w <= OPEN_WEEK) : [],
+    gram: typeof FARM_GRAM !== 'undefined' ? FARM_GRAM.filter(g => FARM_POINTS[g.pt] && doneWeeks.includes(FARM_POINTS[g.pt].w)) : [],
     points: typeof FARM_POINTS !== 'undefined' ? FARM_POINTS : {},
+    hwLocked: d.done === 0,
+    nextWeek: nextUndone ? nextUndone.w : null,
     say: t => say(t), sfx: k => sfx(k), onClose: () => { if (!LESSON) renderHome(); }
   });
   return true;
