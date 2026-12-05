@@ -144,7 +144,7 @@ const SPACE = ['🪐', '🌙', '☄️', '🛰️', '👽', '🌍', '🔭', '�
 const XS = [50, 76, 50, 24];
 function mapHtml(d){
   // PLAY + avatar đứng ở tuần đang mở (tuần mới nhất đã mở theo ngày); tuần cũ chưa làm: nhãn nhỏ "Missed"
-  const here = d.states[d.states.length - 1] || null;
+  const here = (typeof thisWeek === 'function' ? thisWeek(d) : null) || d.states[d.states.length - 1] || null;
   const cur = here && here.s.phase !== 'done' ? here : null;
   const rows = d.states.map(x => ({ x }));
   if (LESSONS[OPEN_WEEK + 1]) rows.push({ lock: OPEN_WEEK + 1 });
@@ -158,7 +158,7 @@ function mapHtml(d){
       const { w, L, s } = r.x, res = s.r2 || s.r1;
       const tag = s.phase === 'done' ? `<span class="sst">${starRow(starsOf(s))}${res ? ' ' + res.score + '/' + res.total : ''}</span>`
         : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">✏️ Fix wrong answers</span>'
-        : s.startedAt ? '<span class="sst">⏳ In progress</span>' : r.x === here ? '<span class="sst new">🆕 New</span>' : '<span class="sst miss">Missed</span>';
+        : s.startedAt ? '<span class="sst">⏳ In progress</span>' : r.x === here || (typeof NEW_FROM !== 'undefined' && w >= NEW_FROM) ? '<span class="sst new">🆕 New</span>' : '<span class="sst miss">Missed</span>';
       return `<div class="mrow">${deco}<a class="st${s.phase === 'done' ? ' done' : ''}${cur === r.x ? ' cur' : ''}" style="left:${X}%" href="?w=${w}">
         ${here === r.x ? `<span class="me">${avHTML()}</span>` : ''}
         <span class="node c${w % 4}">${uimg('node-' + (w % 2 ? 1 : 2), w % 2 ? '🪐' : '🌍', 'ni')}${cur === r.x ? '<em class="go">▶ Play</em>' : ''}</span>

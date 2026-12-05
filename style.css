@@ -744,3 +744,36 @@ body.after1 .guide,body.after1 .gram,body.retrying .gram{display:none}
   .chip{padding:6px 12px;min-height:40px}
 }
 @media (max-width:700px){.cb{min-height:40px}}
+
+/* ===== Tuần 4–5 (3.1–3.2): ô chữ đồ ăn · nút 🔊 từng từ · đoạn văn đọc · viết note ===== */
+.xwp{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 12px}
+.xwp img{width:100%;border-radius:12px;display:block}
+@media (min-width:760px){.xwp{grid-template-columns:2.96fr 1fr;align-items:start}}
+.xw2{display:grid;gap:14px;align-items:start}
+@media (min-width:760px){.xw2{grid-template-columns:auto 1fr}}
+.xw{overflow-x:auto;padding:2px 0 6px}
+.xwr{display:flex;align-items:center;gap:2px;margin-bottom:2px}
+.xwn{width:22px;flex:none;text-align:right;padding-right:4px;font-size:12px;font-weight:800;color:#b9a08a}
+.xwc{width:28px;height:30px;flex:none;border:2px solid #ffc27a;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#3f2a9e;text-transform:uppercase}
+.xwc.no{border:0;background:transparent}
+.xwc.y{background:#fff27a;border-color:#e9b800}
+.xwc.giv{color:#22303c;background:#f1f4f8}
+.xwc.y.giv{background:#ffe65a}
+.xwc.on{background:#fff4dc}.xwc.y.on{background:#ffe65a}
+.xwl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 10px}
+.xwq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0}
+.xwq input.txt{flex:1;min-width:100px;letter-spacing:.06em}
+.xwq .fix{flex-basis:100%}
+@media (max-width:420px){.xwc{width:23px;height:26px;font-size:14px}.xwn{width:18px}}
+.wsnd{border:0;background:#e2f4f9;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;flex:none;margin-right:6px}
+.wsnd:active{transform:scale(.92)}
+.chi{align-items:center}
+.rtext{background:#fffaf0;border:2px solid #ffe2b8;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.65}
+.rtext h3{margin:0 0 6px;font-family:"Baloo 2",Nunito,sans-serif;color:#c2410c}
+.rtext img{width:100%;border-radius:10px;margin:0 0 8px;display:block}
+.rtext p{margin:0 0 8px}
+ul.say{margin:4px 0 0;padding-left:22px}
+textarea.txt.note{width:100%;font-family:inherit;min-height:150px;font-size:17px;line-height:1.55;padding:10px 12px}
+.ncnt{font-size:14px;color:var(--muted);margin-top:4px;font-weight:700}
+.ncnt.ok{color:var(--ok)}
+.nmodel{background:#f3f0ff;border-radius:12px;padding:10px 12px;color:var(--ink)}

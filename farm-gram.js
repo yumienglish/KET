@@ -7,6 +7,9 @@ const FARM_POINTS = {
   sug:  { w: 2, name: 'Suggestions', tip: 'How about + V-ing? · Why don’t we + V? · Let’s + V.' },
   much: { w: 3, name: 'How much / How many', tip: 'many + danh từ đếm được số nhiều · much + danh từ không đếm được. Hỏi giá: How much is (1 thứ) / are (nhiều thứ)?' },
   some: { w: 3, name: 'some / any', tip: 'some: câu khẳng định, lời mời, lời nhờ · any: câu phủ định và câu hỏi.' },
+  like: { w: 4, name: 'like / don’t like', tip: 'I/You/We/They like · He/She/It likes · don’t / doesn’t like (sau doesn’t: like nguyên mẫu) · Do / Does … like?' },
+  time: { w: 4, name: 'Telling the time', tip: 'past = hơn, to = kém · 15 phút = quarter · 30 phút = half past · giờ đúng = o’clock.' },
+  freq: { w: 5, name: 'How often?', tip: 'always 100% · usually · often · sometimes · never 0%. Đứng trước động từ thường, sau am / is / are.' },
   pl:   { w: 3, name: 'Plurals', tip: 'Thêm -s · -s/-ss/-sh/-ch/-x/-o → -es · phụ âm + y → -ies · bất quy tắc: child → children, foot → feet, woman → women.' },
 };
 const FARM_GRAM = [
@@ -95,4 +98,29 @@ const FARM_GRAM = [
   ['pl', 'There are a lot of people at the market.', 'people', ['peoples', 'person']],
   ['pl', 'I’ve got two new dresses.', 'dresses', ['dresss', 'dress']],
   ['pl', 'These women are customers.', 'women', ['womans', 'woman']],
+  // W4 – like / don't like (thêm vào CUỐI để giữ id cũ)
+  ['like', 'My sister likes pizza.', 'likes', ['like', 'liking']],
+  ['like', 'We don’t like cold soup.', 'don’t', ['doesn’t', 'aren’t']],
+  ['like', 'He doesn’t like mushrooms.', 'like', ['likes', 'liking']],
+  ['like', 'Does your dad like curry?', 'Does', ['Do', 'Is']],
+  ['like', 'Do your friends like chips?', 'Do', ['Does', 'Are']],
+  ['like', 'I prefer water to juice.', 'prefer', ['prefers', 'preferring']],
+  ['like', 'Tea and coffee taste horrible!', 'taste', ['tastes', 'tasting']],
+  ['like', 'She isn’t hungry now.', 'isn’t', ['doesn’t', 'aren’t']],
+  // W4 – Telling the time
+  ['time', '8.15 = a quarter past eight', 'past', ['to', 'half']],
+  ['time', '8.45 = a quarter to nine', 'to', ['past', 'half']],
+  ['time', '8.30 = half past eight', 'half', ['quarter', 'past']],
+  ['time', '9.00 = nine o’clock', 'o’clock', ['half', 'quarter']],
+  ['time', '7.50 = ten to eight', 'to', ['past', 'half']],
+  ['time', '7.10 = ten past seven', 'past', ['to', 'half']],
+  // W5 – Adverbs of frequency
+  ['freq', 'I always have breakfast at 7 o’clock.', 'always', ['never', 'often']],
+  ['freq', 'She is never late for school.', 'never', ['always', 'usually']],
+  ['freq', 'We usually watch the fireworks at New Year.', 'usually', ['never', 'sometimes']],
+  ['freq', 'Tom is often hungry after football.', 'often', ['never', 'always']],
+  ['freq', 'They sometimes eat local food at the festival.', 'sometimes', ['always', 'never']],
+  ['freq', 'My mum always makes a cake on my birthday.', 'makes', ['make', 'making']],
+  ['freq', 'He never throws tomatoes after 1 o’clock.', 'throws', ['throw', 'throwing']],
+  ['freq', 'The fight always lasts for two hours.', 'lasts', ['last', 'lasting']],
 ].map(([pt, s, g, x], i) => ({ id: 'k' + i, pt, s, g, x }));

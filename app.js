@@ -223,7 +223,8 @@ function renderHome(){
 }
 
 // Tuần đang mở = tuần mới nhất đã mở theo ngày (không phải tuần cũ nhất chưa xong)
-const thisWeek = d => d.states[d.states.length - 1] || null;
+// Mở nhiều tuần một đợt (NEW_FROM trong lessons.js): tuần chưa làm đầu tiên của đợt
+const thisWeek = d => { const nf = typeof NEW_FROM !== 'undefined' ? NEW_FROM : Infinity; return d.states.filter(x => x.w >= nf).find(x => x.s.phase !== 'done') || d.states[d.states.length - 1] || null; };
 function weekBtn(d){
   const x = thisWeek(d); if (!x) return '';
   const s = x.s, name = `Week ${x.w} · ${esc(x.L.title)}`;
@@ -355,7 +356,8 @@ function exHead(e){
     ${e.ai ? aiImg(e.ai) : ''}
     ${cheer ? `<div class="buddy">${typeof uimg === 'function' ? uimg('mascot-3', '🐶', 'bmas') : '<span class="bmas emo">🐶</span>'}<div class="bub">${cheer}</div></div>` : ''}
     ${e.track ? `<div class="listen"><audio controls preload="none" src="audio/${e.track}.mp3"></audio></div>` : ''}
-    <p class="how">${vt(e.how)}</p>${e.vi ? `<p class="how-vi">${esc(e.vi)}</p>` : ''}`;
+    <p class="how">${vt(e.how)}</p>${e.vi ? `<p class="how-vi">${esc(e.vi)}</p>` : ''}
+    ${e.text ? `<div class="rtext">${e.textTitle ? `<h3>${esc(e.textTitle)}</h3>` : ''}${e.textImg ? `<img src="img/${e.textImg}" alt="" loading="lazy">` : ''}${vt(e.text)}</div>` : ''}`;
 }
 
 function exReasons(e){
@@ -524,7 +526,7 @@ function chooseLine(e, t, k){
 function exChoose(e){
   return `${e.example ? `<div class="fli ex0 chi"><span class="cn">0</span><span>${chooseLine(e, e.example.t)}${e.example.a ? `<span class="rep">– ${vt(e.example.a)}</span>` : ''}</span></div>` : ''}
     ${e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
-      return `<div class="qi fli chi" data-qk="${k}"><span class="cn">${j + 1}</span><span>${chooseLine(e, it.t, k)}${it.a ? `<span class="rep">– ${vt(it.a)}</span>` : ''}</span><div class="fix" id="fix-${k}"></div></div>`; }).join('')}`;
+      return `<div class="qi fli chi" data-qk="${k}"><span class="cn">${j + 1}</span>${it.audio ? `<button type="button" class="wsnd" data-snd="audio/${it.audio}.mp3" aria-label="Listen">🔊</button>` : ''}<span>${chooseLine(e, it.t, k)}${it.a ? `<span class="rep">– ${vt(it.a)}</span>` : ''}</span><div class="fix" id="fix-${k}"></div></div>`; }).join('')}`;
 }
 // Số ít + số nhiều theo tranh, chữ cái cuối của từ số ít → ô chữ bí mật
 const lastL = s => { const x = letters(s); return x ? x.slice(-1) : ''; };
@@ -542,6 +544,29 @@ function exPlural(e){
     </div>
     ${pz ? `<div class="qi pzq" data-qk="${e.id}-w"><h3>🔐 ${vt(pz.how)}</h3><div class="pz" id="pz-${e.id}">${boxes}</div>
       <div class="pzw"><span>The words say:</span>${txtIn(e.id + '-w', 'Secret message')}</div><div class="fix" id="fix-${e.id}-w"></div></div>` : ''}`;
+}
+// Ô chữ (3.1 Ex1): mỗi hàng 1 từ, pat = mẫu có chữ cho sẵn ('G_____'), y = vị trí chữ nằm ở cột vàng; chữ ở cột vàng ghép thành từ bí mật
+const xwGeo = e => { const st = e.rows.map(r => -r.y), min = Math.min(...st), w = Math.max(...e.rows.map((r, i) => st[i] - min + r.pat.length)); return { off: st.map(s => s - min), Y: -min, w }; };
+function exXword(e){
+  const g = xwGeo(e);
+  const grid = e.rows.map((r, i) => `<div class="xwr"><span class="xwn">${i + 1}</span>${Array.from({ length: g.w }, (_, c) => {
+    const p = c - g.off[i]; if (p < 0 || p >= r.pat.length) return '<span class="xwc no"></span>';
+    const giv = r.pat[p] !== '_';
+    return `<span class="xwc${c === g.Y ? ' y' : ''}${giv ? ' giv' : ''}" data-xw="${e.id}-${i + 1}" data-p="${p}">${giv ? esc(r.pat[p]) : ''}</span>`; }).join('')}</div>`).join('');
+  return `<div class="xwp">${e.pics.map(p => `<img src="img/${p}" alt="Food photos" loading="lazy">`).join('')}</div>
+    <div class="xw2"><div class="xw" id="xw-${e.id}">${grid}</div>
+      <div class="xwl">${e.rows.map((r, i) => { const k = e.id + '-' + (i + 1);
+        return `<div class="qi xwq" data-qk="${k}"><span class="cn">${i + 1}</span><input class="txt xwin" data-k="${k}" ${ia} aria-label="Word ${i + 1}" placeholder="${esc(r.pat.replace(/_/g, '·'))}"><div class="fix" id="fix-${k}"></div></div>`; }).join('')}</div></div>
+    <div class="qi pzq" data-qk="${e.id}-w"><h3>🔐 ${vt(e.secret.how)}</h3><div class="pzw">${txtIn(e.id + '-w', 'Yellow word')}</div><div class="fix" id="fix-${e.id}-w"></div></div>`;
+}
+// Viết tự do (note): không chấm điểm, gửi cô đọc; đủ số từ tối thiểu mới tính là làm xong
+const wordsOf = s => (String(s || '').match(/[A-Za-zÀ-ỹ0-9’']+/g) || []).length;
+function exNote(e){
+  const k = e.id + '-n';
+  return `${e.say ? `<div class="tipbox"><b>✍️ ${esc(e.sayTitle || 'Say')}:</b><ul class="say">${e.say.map(s => `<li>${vt(s)}</li>`).join('')}</ul></div>` : ''}
+    <div class="qi notew" data-qk="${k}"><textarea class="txt note" data-k="${k}" rows="6" ${ia} aria-label="Your note" placeholder="${esc(e.start || '')}"></textarea>
+      <div class="ncnt" id="ncnt-${k}"></div></div>
+    <div class="sol nmodel" id="nm-${e.id}" hidden><b>📝 Sample answer</b><br>${esc(e.model).replace(/\n/g, '<br>')}</div>`;
 }
 let PZ_WIN = null; // null = chưa vẽ lần nào (mở lại trang không bắn pháo giấy)
 const adjKey = e => e.id + '-adj';
@@ -617,6 +642,22 @@ function paintNew(){
     if (win && PZ_WIN === false && S.phase !== 'done' && typeof confetti === 'function'){ confetti(60); if (typeof sfx === 'function') sfx('win'); }
     PZ_WIN = win;
   });
+  exOf('xword').forEach(e => {
+    e.rows.forEach((r, i) => {
+      const k = e.id + '-' + (i + 1), typed = letters(S.t[k] || ''), el = $(`input.txt[data-k="${k}"]`);
+      if (el){ if (el.value !== (S.t[k] || '')) el.value = S.t[k] || ''; el.disabled = !canEdit(k); }
+      $$(`[data-xw="${k}"]`).forEach(c => { if (c.classList.contains('giv')) return; const p = +c.dataset.p; c.textContent = (typed[p] || '').toUpperCase(); c.classList.toggle('on', !!typed[p]); });
+      mark($(`[data-qk="${k}"]`), k); hint(k, r.key.toUpperCase());
+    });
+    const kw = e.id + '-w', ew = $(`input.txt[data-k="${kw}"]`);
+    if (ew){ if (ew.value !== (S.t[kw] || '')) ew.value = S.t[kw] || ''; ew.disabled = !canEdit(kw); }
+    mark($(`[data-qk="${kw}"]`), kw); hint(kw, e.secret.show);
+  });
+  exOf('note').forEach(e => {
+    const k = e.id + '-n', el = $(`textarea.txt[data-k="${k}"]`);
+    if (el){ if (el.value !== (S.t[k] || '')) el.value = S.t[k] || ''; el.disabled = S.phase !== 'work'; }
+    const m = $('#nm-' + e.id); if (m) m.hidden = S.phase === 'work';
+  });
 }
 // chạm từ trong khung: bài fixit → chèn vào chỗ con trỏ; bài fill → điền vào ô đang chọn / ô trống đầu tiên
 let LASTIN = null;
@@ -672,16 +713,18 @@ function buildLesson(){
       ${LESSON.ex.map(e => `<section class="card ex" id="ex${e.id}">${exHead(e)}${
         e.type === 'reasons' ? exReasons(e) : e.type === 'spell' ? exSpell(e) : e.type === 'info' ? exInfo(e)
           : e.type === 'fixit' ? exFixit(e) : e.type === 'write' ? exWrite(e) : e.type === 'fill' ? exFill(e) : e.type === 'pick' ? exPick(e)
-          : e.type === 'choose' ? exChoose(e) : e.type === 'plural' ? exPlural(e) : exSpeak(e)}</section>`).join('')}
+          : e.type === 'choose' ? exChoose(e) : e.type === 'plural' ? exPlural(e) : e.type === 'xword' ? exXword(e) : e.type === 'note' ? exNote(e) : exSpeak(e)}</section>`).join('')}
     </div>`;
 
   // nhập chữ
   $$('input.txt, textarea.txt').forEach(el => {
     el.value = S.t[el.dataset.k] || '';
-    el.addEventListener('input', () => { if (el.disabled || S.phase === 'done') return; S.t[el.dataset.k] = el.value; if (S.phase === 'retry') el.classList.remove('bad'); save(); progress(); paintCounts(); if (el.matches('.fb, .pl')) paintNew(); });
+    el.addEventListener('input', () => { if (el.disabled || S.phase === 'done') return; S.t[el.dataset.k] = el.value; if (S.phase === 'retry') el.classList.remove('bad'); save(); progress(); paintCounts(); if (el.matches('.fb, .pl, .xwin')) paintNew(); });
   });
   // chạm tranh / chọn lý do hay nhất
   $('#app').addEventListener('click', ev => {
+    const snd = ev.target.closest('[data-snd]'); // 🔊 nghe 1 từ (bài xếp âm)
+    if (snd){ stopAllAudio(); if (!window.SND_A){ window.SND_A = new Audio(); players.push(window.SND_A); } SND_A.src = snd.dataset.snd; SND_A.play().catch(() => {}); return; }
     const z = ev.target.closest('.zone');
     if (z && S.phase === 'work'){
       const n = Number(z.dataset.n);
@@ -745,6 +788,8 @@ function paintCounts(){
     c.textContent = have ? have + '/' + need : '';
     c.className = 'cnt' + (have && have !== need ? ' off' : '');
   }));
+  exOf('note').forEach(e => { const k = e.id + '-n', c = $('#ncnt-' + k); if (!c) return; const n = wordsOf(S.t[k]);
+    c.textContent = `${n} words · write ${e.min}–${e.max} words`; c.className = 'ncnt' + (n >= e.min ? ' ok' : ''); });
 }
 
 /* ============ TÊN HỌC SINH ============ */
@@ -784,6 +829,7 @@ function tasks(){
   exOf('pick').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1); a.push({ k, ex: e.id, done: !!S.ch[k] }); }));
   exOf('choose').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1), ch = S.ch[k] || [];
     a.push({ k, ex: e.id, done: blanksOf(it.t).every((x, i) => !!ch[i]) }); }));
+  exOf('note').forEach(e => a.push({ k: e.id + '-n', ex: e.id, done: wordsOf(S.t[e.id + '-n']) >= e.min }));
   return a;
 }
 // Mission xong (đã làm đủ, chưa biết đúng sai) → huy hiệu ✅ trên đầu bài; lần đầu xong thì kêu "ting"
@@ -853,6 +899,10 @@ function gradeNow(){
       items[k] = { ans: s || p ? s + ' / ' + p : '', ok: alts(it.s).some(a => sn(a) === sn(s)) && alts(it.p).some(a => sn(a) === sn(p)) }; });
     if (e.puzzle){ const k = e.id + '-w', ans = (S.t[k] || '').trim(); items[k] = { ans, ok: !!ans && alts(e.puzzle.key).some(a => sn(a) === sn(ans)) }; }
   });
+  exOf('xword').forEach(e => {
+    e.rows.forEach((r, i) => { const k = e.id + '-' + (i + 1), ans = (S.t[k] || '').trim(); items[k] = { ans, ok: !!ans && alts(r.key).some(a => letters(a) === letters(ans)) }; });
+    const k = e.id + '-w', ans = (S.t[k] || '').trim(); items[k] = { ans, ok: !!ans && letters(ans) === letters(e.secret.key) };
+  });
   const ks = Object.keys(items);
   return { items, score: ks.filter(k => items[k].ok).length, total: ks.length };
 }
@@ -874,6 +924,10 @@ function itemList(){
   exOf('plural').forEach(e => {
     e.items.forEach((it, j) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 2), q: 'Hình ' + (j + 2) + ': số ít / số nhiều', correct: alts(it.s)[0] + ' / ' + alts(it.p)[0] }));
     if (e.puzzle) L.push({ sec: String(exNo(e)), k: e.id + '-w', n: 'Ô chữ', q: 'Chữ cái cuối ghép thành câu gì?', correct: e.puzzle.show });
+  });
+  exOf('xword').forEach(e => {
+    e.rows.forEach((r, i) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (i + 1), n: String(i + 1), q: 'Ô chữ hàng ' + (i + 1) + ' (' + r.pat + ')', correct: alts(r.key)[0] }));
+    L.push({ sec: String(exNo(e)), k: e.id + '-w', n: 'Cột vàng', q: 'Từ trong cột vàng', correct: e.secret.show });
   });
   return L;
 }
@@ -909,6 +963,11 @@ function hintFor(k){
     const it = itemOf(e, k), s = ans.split(' / ')[0] || '';
     if (!alts(it.s).some(a => sn(a) === sn(s))) return 'Xem lại tên của đồ vật trong hình (số ít). Chữ cái cuối phải khớp với ô chữ bên dưới.';
     return it.h || 'Xem lại cách viết số nhiều.';
+  }
+  if (e.type === 'xword'){
+    if (k === e.id + '-w') return e.secret.h || 'Đọc các chữ trong cột vàng từ trên xuống.';
+    const r = e.rows[Number(k.slice(e.id.length + 1)) - 1];
+    return letters(ans).length !== r.pat.length ? `Từ này có ${r.pat.length} chữ cái. ${r.h || ''}` : (r.h || 'Xem lại các tranh nhé.');
   }
   if (e.type === 'write' || e.type === 'fill' || e.type === 'pick' || e.type === 'choose') return itemOf(e, k).h || 'Xem lại câu này nhé.';
   let n = 0, who = '', keys = [];
@@ -1213,7 +1272,7 @@ const makeSid = () => Date.now().toString(36) + Math.random().toString(36).slice
 const base = () => ({ app: 'btvn', unit: 'KET', title: `KET ${LESSON.code} ${LESSON.title} – Week ${WEEK_NO}` + redoTitle(), name: S.name, cls: S.cls, sid: S.sid || '', redo: S.redo || 0 });
 // speaking chỉ có ở mail lần 1 (kèm file ghi âm); mail lần 2 chỉ so sánh các câu chấm điểm
 function sectionsOf(items, nAudio){
-  const out = LESSON.ex.filter(e => e.type !== 'speak' && e.type !== 'reasons').map(e => {
+  const out = LESSON.ex.filter(e => e.type !== 'speak' && e.type !== 'reasons' && e.type !== 'note').map(e => {
     const id = String(exNo(e)), its = items.filter(x => x.sec === id);
     return { id, title: `Exercise ${id} · ${e.track ? 'Track ' + e.track + ' · ' : ''}${e.title}`, score: its.filter(x => x.ok).length, total: its.length, pending: false };
   });
@@ -1239,7 +1298,8 @@ async function payload1(){
     label: `Exercise ${exNo(e)} – Tự đánh giá: ${e.title}`,
     text: 'Lý do đúng với em: ' + (S.pick.length ? S.pick.slice().sort((a, b) => a - b).map(n => n + '. ' + plain(e.reasons[n])).join(' | ') : '(không chọn)') +
       '\nLý do hay nhất ⭐: ' + (S.best ? S.best + '. ' + plain(e.reasons[S.best]) : '(không chọn)'),
-  }));
+  })).concat(exOf('note').map(e => { const t = (S.t[e.id + '-n'] || '').trim();
+    return { label: `Exercise ${exNo(e)} – Bài viết (cô chấm): ${e.title}`, text: (t || '(chưa viết)') + `\n(${wordsOf(t)} từ)` }; }));
   return Object.assign(base(), {
     attempt: 1, canRetry: S.r1.score < S.r1.total,
     startedAt: S.startedAt, submittedAt: S.r1.at, timeTakenSec: secsBetween(S.startedAt, S.r1.at), leaves: S.r1.leaves,

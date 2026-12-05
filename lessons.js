@@ -12,7 +12,10 @@
 /* ---- MỞ TUẦN ----
    OPEN_WEEK_SET = tuần mở tay (như trước đây). OPEN_DATES = ngày TỰ MỞ từng tuần (0h giờ Việt Nam), VD { 3: '2026-12-01', 4: '2026-12-08' }:
    đến ngày đó tuần tự mở, không cần sửa số. Chỉ tự mở khi tuần đó đã có bài. Tuần chưa mở vẫn xem trước được bằng ?preview. */
-const OPEN_WEEK_SET = 3;
+const OPEN_WEEK_SET = 5;
+// Đợt mở hiện tại bắt đầu từ tuần này (05/12 cô mở 2 tuần một lúc: 4 + 5). Tuần trong đợt hiện "🆕 New" (không "Missed"), nút This week trỏ tuần chưa làm đầu tiên của đợt.
+// Mở tuần mới: đặt NEW_FROM = số tuần đầu tiên của đợt mới.
+const NEW_FROM = 4;
 const OPEN_DATES = {};
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
@@ -105,6 +108,36 @@ const VOCAB = {
   'pairs':          { w: 'pairs', ipa: '/peəz/', vi: 'đôi (giày, tất…)' },
   'singular':       { w: 'singular', ipa: '/ˈsɪŋɡjələ/', vi: 'số ít (1 cái)' },
   'plural':         { w: 'plural', ipa: '/ˈplʊərəl/', vi: 'số nhiều (2 cái trở lên)' },
+  // Tuần 4 – 3.1 Breakfast, lunch and dinner
+  'grapes':         { w: 'grapes', ipa: '/ɡreɪps/', vi: 'quả nho' },
+  'steak':          { w: 'steak', ipa: '/steɪk/', vi: 'bít tết, miếng thịt bò' },
+  'mushrooms':      { w: 'mushrooms', ipa: '/ˈmʌʃruːmz/', vi: 'nấm' },
+  'curry':          { w: 'curry', ipa: '/ˈkʌri/', vi: 'món cà ri' },
+  'yogurt':         { w: 'yogurt', ipa: '/ˈjɒɡət/', vi: 'sữa chua' },
+  'lemonade':       { w: 'lemonade', ipa: '/ˌleməˈneɪd/', vi: 'nước chanh (có ga)' },
+  'snack':          { w: 'snack', ipa: '/snæk/', vi: 'bữa ăn nhẹ, đồ ăn vặt' },
+  'healthy':        { w: 'healthy', ipa: '/ˈhelθi/', vi: 'tốt cho sức khoẻ' },
+  'taste':          { w: 'taste', ipa: '/teɪst/', vi: 'có vị; nếm' },
+  'prefer':         { w: 'prefer', ipa: '/prɪˈfɜː/', vi: 'thích hơn' },
+  'dessert':        { w: 'dessert', ipa: '/dɪˈzɜːt/', vi: 'món tráng miệng' },
+  'quarter':        { w: 'quarter', ipa: '/ˈkwɔːtə/', vi: 'một phần tư; 15 phút' },
+  'half past':      { w: 'half past', ipa: '/hɑːf pɑːst/', vi: 'rưỡi (… giờ 30)' },
+  'puzzle':         { w: 'puzzle', ipa: '/ˈpʌzl/', vi: 'trò đố, ô chữ' },
+  // Tuần 5 – 3.2 Food at festivals
+  'festival':       { w: 'festival', ipa: '/ˈfestɪvl/', vi: 'lễ hội' },
+  'throw':          { w: 'throw', ipa: '/θrəʊ/', vi: 'ném' },
+  'plastic':        { w: 'plastic', ipa: '/ˈplæstɪk/', vi: 'nhựa, ni lông' },
+  'oldest clothes': { w: 'oldest clothes', ipa: '/ˈəʊldɪst kləʊðz/', vi: 'quần áo cũ nhất' },
+  'trucks':         { w: 'trucks', ipa: '/trʌks/', vi: 'xe tải' },
+  'lasts':          { w: 'lasts', ipa: '/lɑːsts/', vi: 'kéo dài' },
+  'fireworks':      { w: 'fireworks', ipa: '/ˈfaɪəwɜːks/', vi: 'pháo hoa' },
+  'local':          { w: 'local', ipa: '/ˈləʊkl/', vi: 'của địa phương' },
+  'crown':          { w: 'crown', ipa: '/kraʊn/', vi: 'vương miện' },
+  'candles':        { w: 'candles', ipa: '/ˈkændlz/', vi: 'nến' },
+  'electric':       { w: 'electric', ipa: '/ɪˈlektrɪk/', vi: 'chạy bằng điện' },
+  'instead':        { w: 'instead', ipa: '/ɪnˈsted/', vi: 'thay vào đó' },
+  'public holiday': { w: 'public holiday', ipa: '/ˌpʌblɪk ˈhɒlədeɪ/', vi: 'ngày lễ (cả nước được nghỉ)' },
+  'New Year’s Eve': { w: 'New Year’s Eve', ipa: '/njuː jɪəz iːv/', vi: 'đêm giao thừa' },
 };
 
 /* ---------- BÀI HỌC THEO TUẦN ---------- */
@@ -441,6 +474,239 @@ const LESSONS = {
           { q: 'You can pay for your {{journey}} in a different way if {{necessary}}.', key: 'A', h: 'journey = chuyến đi (tàu, xe). Nếu quầy bán vé đóng cửa thì sao?' },
           { q: 'If you are 15 or younger, you may win some money.', key: 'F', h: '15 or younger → tìm biển có giới hạn tuổi.' },
         ] },
+    ],
+  },
+
+  /* ===================== TUẦN 4 – 3.1 Breakfast, lunch and dinner ===================== */
+  4: {
+    code: '3.1', title: 'Breakfast, lunch and dinner', unit: 'Unit 3 · Food and drink',
+    newWords: ['grapes', 'steak', 'mushrooms', 'curry', 'yogurt', 'lemonade', 'healthy', 'taste', 'prefer', 'dessert'],
+    // Ví dụ trong ô Grammar KHÔNG trùng câu / danh từ / giờ trong bài tập
+    grammar: `
+      <h4>1. like (hiện tại đơn)</h4>
+      <ul>
+        <li>I / You / We / They <b>like</b> … · He / She / It <b>likes</b> … <i>She <b>likes</b> tennis.</i></li>
+        <li>Phủ định: <b>don’t / doesn’t like</b> (sau doesn’t, like KHÔNG thêm -s). <i>My dad <b>doesn’t like</b> cats.</i></li>
+        <li>Câu hỏi: <b>Do / Does</b> … <b>like</b> …? <i><b>Does</b> your brother <b>like</b> rice?</i></li>
+      </ul>
+      <h4>2. Viết tắt với not</h4>
+      <ul><li>Bỏ chữ <b>o</b> của not, thay bằng dấu <b>’</b>: <i>does not → doesn’t · was not → wasn’t · could not → couldn’t</i></li></ul>
+      <h4>3. Nói giờ</h4>
+      <ul>
+        <li>Đọc số: <i>9.20 = nine twenty</i></li>
+        <li><b>past</b> = hơn, <b>to</b> = kém: <i>9.15 = (a) {{quarter}} past nine · 9.30 = {{half past}} nine · 9.45 = (a) quarter to ten · 9.50 = ten to ten</i></li>
+      </ul>`,
+    ex: [
+      /* Mission 1 – 3.1 Ex 1: ô chữ đồ ăn theo tranh, cột vàng = RESTAURANT */
+      { id: '1', type: 'xword', cheer: 'Count the squares – the word must fit! 🧩',
+        title: 'Vocabulary: food puzzle',
+        how: 'Look at the photos. Write the food words in the {{puzzle}}. Some letters are there to help you.',
+        pics: ['w4/food1.jpg', 'w4/food2.jpg'],
+        rows: [
+          { pat: 'G_____', y: 1, key: 'grapes', h: 'Tranh 4: quả nhỏ, mọc thành chùm.' },
+          { pat: 'A___E', y: 4, key: 'apple', h: 'Tranh 4: quả màu đỏ hoặc xanh.' },
+          { pat: 'F__H', y: 2, key: 'fish', h: 'Tranh 6.' },
+          { pat: 'T____O', y: 4, key: 'tomato', h: 'Tranh 3: quả màu đỏ (số ít).' },
+          { pat: 'C_______E', y: 6, key: 'chocolate', h: 'Tranh 7: thanh kẹo màu nâu.' },
+          { pat: 'B____R', y: 1, key: 'burger', h: 'Tranh 2: bánh mì tròn kẹp thịt.' },
+          { pat: 'O____E', y: 1, key: 'orange', h: 'Tranh 4: quả màu cam.' },
+          { pat: 'S___D', y: 1, key: 'salad', h: 'Tranh 3: bát rau trộn.' },
+          { pat: 'S______H', y: 2, key: 'sandwich', h: 'Tranh 2: bánh mì cắt chéo, kẹp nhân.' },
+          { pat: 'S___K', y: 1, key: 'steak', h: 'Tranh 6: miếng thịt bò nướng.' },
+        ],
+        secret: { how: 'Read the letters in the yellow squares. What’s the word?', key: 'restaurant', show: 'RESTAURANT', h: 'Đọc các chữ trong cột vàng từ trên xuống. Nếu chưa ra từ có nghĩa, xem lại các hàng ở trên.' } },
+
+      /* Mission 2 – 3.1 Ex 2: nghe từng từ, xếp vào âm /ɪ/ (chicken) hay /iː/ (cheese) */
+      { id: '2', type: 'choose', cheer: 'Short sound or long sound? Say the word out loud! 🗣️',
+        title: 'Pronunciation: chicken or cheese?',
+        how: 'Tap 🔊 and listen to each word. Is the sound like <b>chicken</b> /ɪ/ (short) or <b>cheese</b> /iː/ (long)?',
+        choices: ['/ɪ/ chicken', '/iː/ cheese'],
+        items: [
+          { audio: 'w-beans', t: '<b>beans</b> [[/iː/ cheese]]', h: 'Chữ ea thường đọc dài.' },
+          { audio: 'w-bin', t: '<b>bin</b> [[/ɪ/ chicken]]', h: 'Nghe lại: âm i rất ngắn.' },
+          { audio: 'w-biscuit', t: '<b>biscuit</b> [[/ɪ/ chicken]]', h: 'Nghe lại âm đầu: bis- đọc ngắn.' },
+          { audio: 'w-chips', t: '<b>chips</b> [[/ɪ/ chicken]]', h: 'Một chữ i giữa hai phụ âm → thường đọc ngắn.' },
+          { audio: 'w-dinner', t: '<b>dinner</b> [[/ɪ/ chicken]]', h: 'Nghe lại âm din-.' },
+          { audio: 'w-eat', t: '<b>eat</b> [[/iː/ cheese]]', h: 'Chữ ea thường đọc dài.' },
+          { audio: 'w-feel', t: '<b>feel</b> [[/iː/ cheese]]', h: 'Chữ ee luôn đọc dài.' },
+          { audio: 'w-fill', t: '<b>fill</b> [[/ɪ/ chicken]]', h: 'So sánh với feel: fill ngắn hơn.' },
+          { audio: 'w-fish', t: '<b>fish</b> [[/ɪ/ chicken]]', h: 'Một chữ i giữa hai phụ âm → thường đọc ngắn.' },
+          { audio: 'w-leave', t: '<b>leave</b> [[/iː/ cheese]]', h: 'Chữ ea thường đọc dài.' },
+          { audio: 'w-live', t: '<b>live</b> [[/ɪ/ chicken]]', h: 'So sánh với leave: live ngắn hơn.' },
+          { audio: 'w-meal', t: '<b>meal</b> [[/iː/ cheese]]', h: 'Chữ ea thường đọc dài.' },
+          { audio: 'w-meat', t: '<b>meat</b> [[/iː/ cheese]]', h: 'Chữ ea thường đọc dài.' },
+          { audio: 'w-seat', t: '<b>seat</b> [[/iː/ cheese]]', h: 'So sánh với sit: seat dài hơn.' },
+          { audio: 'w-sit', t: '<b>sit</b> [[/ɪ/ chicken]]', h: 'So sánh với seat: sit ngắn hơn.' },
+          { audio: 'w-tea', t: '<b>tea</b> [[/iː/ cheese]]', h: 'Chữ ea thường đọc dài.' },
+        ] },
+
+      /* Mission 3 – 3.1 Ex 4: nghe Jack và Katie, ai …? (câu 7 cả hai) */
+      { id: '4', type: 'choose', track: '1-10',
+        title: 'Listening: Jack or Katie?',
+        how: 'Listen to Jack and Katie talking about food and drink. Who …?',
+        choices: ['Jack', 'Katie', 'Both'],
+        items: [
+          { t: 'always has a big breakfast? [[Jack]]', h: 'Ai nói “I eat lots for breakfast every morning”?' },
+          { t: 'buys a cake for a {{snack}}? [[Katie]]', h: 'Nghe đoạn nói về đường đến trường.' },
+          { t: 'has chips or pizza for lunch? [[Katie]]', h: 'Jack hỏi, người kia trả lời “Yes, nearly every day”.' },
+          { t: 'thinks salad is good for you? [[Jack]]', h: 'Ai nói salad “is healthy”?' },
+          { t: 'prefers water to juice? [[Jack]]', h: 'Ai nói nước lọc “is better for you than juice”?' },
+          { t: 'doesn’t like coffee or tea? [[Katie]]', h: 'Ai nói trà và cà phê “taste horrible”?' },
+          { t: 'loves chocolate? [[Both]]', h: 'Nghe kĩ câu trả lời “I love it too”.' },
+          { t: 'doesn’t like ice cream? [[Katie]]', h: 'Ai nói kem làm răng bị lạnh?' },
+        ] },
+
+      /* Mission 4 – 3.1 Ex 6: bảng like */
+      { id: '6', type: 'fill',
+        title: 'Grammar: like',
+        how: 'Complete the sentences with the right form of <b>like</b>.',
+        items: [
+          { t: 'I / You / We / They [[like]] chocolate.', h: 'Chủ ngữ I/You/We/They → động từ giữ nguyên.' },
+          { t: 'He / She / It [[likes]] milk.', h: 'He/She/It → động từ thêm -s.' },
+          { t: 'I / You / We / They [[don’t like|do not like]] fish.', h: 'Phủ định với I/You/We/They: dùng do + not (viết tắt).' },
+          { t: 'He / She / It [[doesn’t like|does not like]] fruit.', h: 'Phủ định với He/She/It: does + not, và like KHÔNG thêm -s.' },
+          { t: '[[Do]] I / you / we / they like apples?', h: 'Câu hỏi với I/you/we/they bắt đầu bằng…?' },
+          { t: '[[Does]] he / she / it like water?', h: 'Câu hỏi với he/she/it bắt đầu bằng…?' },
+        ] },
+
+      /* Mission 5 – 3.1 Ex 7: viết tắt với not */
+      { id: '7', type: 'fill',
+        title: 'Spelling: short forms',
+        how: 'Write the short forms.',
+        example: 'does + not = [[doesn’t]]',
+        items: [
+          { t: 'do + not = [[don’t]]', h: 'Bỏ chữ o của not, thay bằng dấu ’.' },
+          { t: 'has + not = [[hasn’t]]', h: 'Bỏ chữ o của not, thay bằng dấu ’.' },
+          { t: 'have + not = [[haven’t]]', h: 'Bỏ chữ o của not, thay bằng dấu ’.' },
+          { t: 'is + not = [[isn’t]]', h: 'Bỏ chữ o của not, thay bằng dấu ’.' },
+          { t: 'are + not = [[aren’t]]', h: 'Bỏ chữ o của not, thay bằng dấu ’.' },
+        ] },
+
+      /* Mission 6 – 3.1 Ex 8: nối cách đọc giờ với đồng hồ */
+      { id: '8', type: 'pick', letters: 6, cheer: '“past” = after the hour, “to” = before the next hour ⏰',
+        title: 'Telling the time',
+        how: 'Match the times with the clocks.',
+        gallery: [
+          { L: 'A', img: 'w4/ca.jpg' }, { L: 'B', img: 'w4/cb.jpg' }, { L: 'C', img: 'w4/cc.jpg' },
+          { L: 'D', img: 'w4/cd.jpg' }, { L: 'E', img: 'w4/ce.jpg' }, { L: 'F', img: 'w4/cf.jpg' },
+        ],
+        items: [
+          { q: 'seven forty-five; {{quarter}} to eight', key: 'C', h: 'Kim ngắn gần số 8, kim dài chỉ số 9.' },
+          { q: 'one forty-two; eighteen minutes to two', key: 'F', h: 'Kim dài gần số 8 (40 phút), kim ngắn gần số 2.' },
+          { q: 'four o’clock', key: 'A', h: 'o’clock = giờ đúng: kim dài chỉ số 12.' },
+          { q: 'two fifteen; quarter past two', key: 'D', h: 'Kim dài chỉ số 3 (15 phút), kim ngắn ở số 2.' },
+          { q: 'eight minutes past three', key: 'E', h: 'Kim ngắn ở số 3, kim dài mới qua số 1 một chút.' },
+          { q: 'five thirty; {{half past}} five', key: 'B', h: 'half past = rưỡi: kim dài chỉ số 6.' },
+        ] },
+
+      /* Mission 7 – 3.1 Ex 9: nghe Harry kể về ngày của anh ấy, điền ghi chú */
+      { id: '9', type: 'fill', track: '1-11',
+        title: 'Listening: Harry’s day',
+        how: 'Listen to Harry talking about his day. Complete the notes.',
+        example: 'Breakfast at [[8.00 a.m.]]',
+        items: [
+          { t: 'Breakfast: tea, toast and [[orange juice]]', h: 'Đồ uống uống cùng bánh mì nướng.' },
+          { t: 'Lunch at [[1.15|1:15|one fifteen|quarter past one|a quarter past one|13.15]] p.m.', h: 'Nghe câu “I have lunch at …”.' },
+          { t: 'Lunch: salad, a cake and [[water]]', h: 'Harry không thích uống nhiều trà hay cà phê trong ngày.' },
+          { t: 'Dinner at [[6.30|6:30|six thirty|half past six]] p.m.', h: 'Harry về nhà lúc 5.30. Bữa tối lúc mấy giờ?' },
+          { t: 'Dinner: chicken or [[fish]] with rice or pasta', h: 'Một món khác thay cho thịt gà.' },
+          { t: 'After dinner: no {{dessert}}, but a cup of [[coffee]]', h: 'Harry không ăn tráng miệng nhưng có uống một thứ.' },
+        ] },
+    ],
+  },
+
+  /* ===================== TUẦN 5 – 3.2 Food at festivals ===================== */
+  5: {
+    code: '3.2', title: 'Food at festivals', unit: 'Unit 3 · Food and drink',
+    newWords: ['festival', 'throw', 'plastic', 'oldest clothes', 'trucks', 'lasts', 'fireworks', 'local', 'crown', 'candles', 'electric', 'instead'],
+    grammar: `
+      <h4>1. Trạng từ chỉ tần suất</h4>
+      <ul>
+        <li><b>always</b> 100% · <b>usually</b> 75–90% · <b>often</b> ~55% · <b>sometimes</b> ~25% · <b>never</b> 0%</li>
+        <li>Đứng <b>trước</b> động từ thường: <i>He <b>usually</b> walks to school.</i></li>
+        <li>Đứng <b>sau</b> động từ be: <i>She is <b>never</b> tired.</i></li>
+        <li><b>sometimes</b> còn có thể đứng đầu hoặc cuối câu: <i><b>Sometimes</b> we play chess.</i></li>
+      </ul>
+      <h4>2. Hiện tại đơn – nhớ lại</h4>
+      <ul>
+        <li>He / She / It + động từ thêm <b>-s / -es</b>: <i>reads, watches, goes</i></li>
+        <li>Phủ định: <b>don’t / doesn’t</b> + động từ nguyên mẫu · be: <b>isn’t / aren’t</b></li>
+      </ul>`,
+    ex: [
+      /* Mission 1 – 3.2 Ex 2: đọc La Tomatina, chọn Right / Wrong */
+      { id: '2', type: 'choose', cheer: 'Find the sentence in the text first, then decide! 🔎',
+        title: 'Reading: La Tomatina',
+        how: 'Read the text about a {{festival}} in Spain. Are the sentences <b>right</b> or <b>wrong</b>?',
+        textTitle: 'La Tomatina', textImg: 'w5/tomatina.jpg',
+        text: '<p>Antonio lives in the city of Valencia in Spain. Every year he goes to La Tomatina festival in Buñol, a town near Valencia. The festival is on the last Wednesday in August, when everyone comes into the main square to {{throw}} tomatoes at each other.</p>'
+          + '<p>Before the fun begins, people cover the shop windows with {{plastic}}. Antonio always wears his {{oldest clothes}} so he doesn’t get his best clothes dirty. He also always puts his camera in a plastic bag to keep it clean.</p>'
+          + '<p>In the morning, {{trucks}} arrive in the main square, the Plaza del Pueblo, bringing more than 100,000 kilos of tomatoes. The fight begins at 11 o’clock and always {{lasts}} for two hours. At exactly 1 o’clock everyone stops. They never throw tomatoes after 1 o’clock. They then usually spend the rest of the day cleaning themselves and the town! In the evening, Antonio usually watches the {{fireworks}}, eats the {{local}} food and sometimes joins in the dancing.</p>',
+        choices: ['Right', 'Wrong'],
+        items: [
+          { t: 'Antonio comes from Buñol. [[Wrong]]', h: 'Đọc câu đầu tiên: Antonio sống ở đâu?' },
+          { t: 'The festival is at the beginning of August. [[Wrong]]', h: 'Tìm chữ “the last Wednesday in August”.' },
+          { t: 'Antonio never wears his best clothes at the festival. [[Right]]', h: 'Đọc đoạn 2: Antonio mặc quần áo nào?' },
+          { t: 'Everyone buys tomatoes from a local shop. [[Wrong]]', h: 'Cà chua đến quảng trường bằng gì?' },
+          { t: 'The fight usually lasts for more than two hours. [[Wrong]]', h: 'Trận ném bắt đầu lúc 11 giờ và dừng lúc mấy giờ?' },
+          { t: 'The next day everyone cleans the streets. [[Wrong]]', h: 'Họ dọn dẹp vào lúc nào: hôm sau hay ngay hôm đó?' },
+          { t: 'Antonio always watches the fireworks. [[Wrong]]', h: 'Đọc kĩ trạng từ trước “watches the fireworks”.' },
+          { t: 'Antonio sometimes dances. [[Right]]', h: 'Đọc câu cuối của bài.' },
+        ] },
+
+      /* Mission 2 – 3.2 Ex 3: viết lại câu với always / usually / often / sometimes / never */
+      { id: '3', type: 'write', cheer: 'Before most verbs, but AFTER am / is / are! 👆',
+        title: 'Grammar: how often?',
+        how: 'Write the sentences again with <b>always</b> (100%), <b>usually</b> (75–90%), <b>often</b> (55%), <b>sometimes</b> (25%) or <b>never</b> (0%).',
+        example: { cue: 'I get up at 9 o’clock. (100%)', a: 'I always get up at 9 o’clock.' },
+        items: [
+          { cue: 'My mum makes cakes on Tuesdays. (75%)', key: 'My mum usually makes cakes on Tuesdays.', h: '75% = usually. Trạng từ đứng trước động từ thường (makes).' },
+          { cue: 'I am hungry at lunch time. (100%)', key: 'I am always hungry at lunch time.|I’m always hungry at lunch time.|I am always hungry at lunchtime.|I’m always hungry at lunchtime.', h: 'Có động từ be (am) → trạng từ đứng SAU am.' },
+          { cue: 'I am late for dinner. (55%)', key: 'I am often late for dinner.|I’m often late for dinner.', h: '55% = often. Có am → trạng từ đứng sau am.' },
+          { cue: 'Pete has a party on his birthday. (100%)', key: 'Pete always has a party on his birthday.', h: '100% = always, đứng trước has.' },
+          { cue: 'We have fireworks on New Year’s Eve. (25%)', key: 'We sometimes have fireworks on New Year’s Eve.|Sometimes we have fireworks on New Year’s Eve.|We have fireworks on New Year’s Eve sometimes.', h: '25% = sometimes.' },
+          { cue: 'Sam meets his friends on New Year’s Eve. (90%)', key: 'Sam usually meets his friends on New Year’s Eve.', h: '90% = usually, đứng trước meets.' },
+          { cue: 'You eat spaghetti with a knife. (0%)', key: 'You never eat spaghetti with a knife.', h: '0% = never, đứng trước eat.' },
+        ] },
+
+      /* Mission 3 – 3.2 Ex 4: Santa Lucia – chia động từ */
+      { id: '4', type: 'fill', cheer: 'Look at the subject: I, we, they … or he, she, it? 👀',
+        title: 'Grammar: Santa Lucia Day',
+        how: 'Klara tells us about Santa Lucia Day in Sweden. Write the verb in the correct form.',
+        example: 'My name is Klara and I [[come]] (come) from Sweden.',
+        items: [
+          { t: 'On December 13th every year we [[have]] (have) a festival called Santa Lucia. Lucia brings light in the dark winter.', h: 'Chủ ngữ we.' },
+          { t: 'In the morning all the children go to their parents while they are sleeping. They [[wear]] (wear) white clothes …', h: 'Chủ ngữ they.' },
+          { t: '… and they [[carry]] (carry) {{candles}}.', h: 'Chủ ngữ they.' },
+          { t: 'The girl who is Santa Lucia [[wears]] (wear) a {{crown}} with candles on her head.', h: 'Chủ ngữ là “The girl” (= she).' },
+          { t: 'She [[wakes]] (wake) her parents with coffee and special yellow cakes called Lussekattor.', h: 'Chủ ngữ she.' },
+          { t: 'Her sisters and brothers [[help]] (help) her.', h: 'Chủ ngữ số nhiều (= they).' },
+          { t: 'People [[often ask]] (often ask) me if the candles on the crown are real.', h: 'Trạng từ often đứng trước động từ. People là số nhiều.' },
+          { t: 'Now they [[aren’t|are not]] (be not) real, they are {{electric}}.', h: 'Phủ định của be với they.' },
+          { t: 'Boys [[don’t wear|do not wear]] (not wear) candles, they have a tall hat {{instead}}.', h: 'Phủ định động từ thường với chủ ngữ số nhiều.' },
+          { t: 'At school we [[choose]] (choose) a girl to be Santa Lucia for the day.', h: 'Chủ ngữ we.' },
+          { t: 'We all [[sing]] (sing) a special song.', h: 'Chủ ngữ we.' },
+          { t: 'I [[like]] (like) Santa Lucia Day …', h: 'Chủ ngữ I.' },
+          { t: '… because my school [[always closes]] (always close) early on that day.', h: '“my school” = it → động từ thêm -s. always đứng trước động từ.' },
+        ] },
+
+      /* Mission 4 – 3.2 Ex 5: nói về ngày đặc biệt (ghi âm) */
+      { id: '5', type: 'speak',
+        title: 'Speaking: special days',
+        how: 'Read the questions and record your answers. Say what you do, what you eat and drink, and what presents you give or get.',
+        tip: { title: 'Use', lines: ['always', 'usually', 'often', 'sometimes', 'never'] },
+        clips: [
+          { q: 'What do you do on your birthday?' },
+          { q: 'What happens when there is a {{public holiday}} in your town?' },
+          { q: 'What do you do at New Year?' },
+        ] },
+
+      /* Mission 5 – 3.2 Ex 6: viết note cho bạn về một lễ hội (cô chấm) */
+      { id: '6', type: 'note',
+        title: 'Writing: a note about a festival',
+        how: 'Write a note to a friend about a festival in your town or country.',
+        sayTitle: 'Say', say: ['when the festival is', 'what you do at the festival', 'what you eat'],
+        min: 25, max: 35, start: 'Dear …,',
+        model: 'Dear Maria,\nWe have a special festival in our town on 14th July for Independence Day. We have fireworks in the evening and we have wonderful cakes and sweet biscuits.\nLove,\nPaula' },
     ],
   },
 };
