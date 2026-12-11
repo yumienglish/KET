@@ -10,6 +10,7 @@ const FARM_POINTS = {
   like: { w: 4, name: 'like / don’t like', tip: 'I/You/We/They like · He/She/It likes · don’t / doesn’t like (sau doesn’t: like nguyên mẫu) · Do / Does … like?' },
   time: { w: 4, name: 'Telling the time', tip: 'past = hơn, to = kém · 15 phút = quarter · 30 phút = half past · giờ đúng = o’clock.' },
   freq: { w: 5, name: 'How often?', tip: 'always 100% · usually · often · sometimes · never 0%. Đứng trước động từ thường, sau am / is / are.' },
+  past: { w: 6, name: 'Past simple', tip: 'Có quy tắc: thêm -ed · bất quy tắc: học thuộc (go → went) · be: was / were · Phủ định: didn’t + V · Câu hỏi: Did … + V?' },
   pl:   { w: 3, name: 'Plurals', tip: 'Thêm -s · -s/-ss/-sh/-ch/-x/-o → -es · phụ âm + y → -ies · bất quy tắc: child → children, foot → feet, woman → women.' },
 };
 const FARM_GRAM = [
@@ -123,4 +124,13 @@ const FARM_GRAM = [
   ['freq', 'My mum always makes a cake on my birthday.', 'makes', ['make', 'making']],
   ['freq', 'He never throws tomatoes after 1 o’clock.', 'throws', ['throw', 'throwing']],
   ['freq', 'The fight always lasts for two hours.', 'lasts', ['last', 'lasting']],
+  // W6 – Past simple
+  ['past', 'Yesterday I walked to school.', 'walked', ['walk', 'walks']],
+  ['past', 'We stopped the car near the river.', 'stopped', ['stoped', 'stop']],
+  ['past', 'My brother studied for his test last night.', 'studied', ['studyed', 'study']],
+  ['past', 'She was very happy at the party.', 'was', ['were', 'is']],
+  ['past', 'They were tired after the journey.', 'were', ['was', 'are']],
+  ['past', 'I didn’t see the film last week.', 'see', ['saw', 'seeing']],
+  ['past', 'Did you go to the beach last summer?', 'Did', ['Do', 'Were']],
+  ['past', 'Last Sunday we went to the zoo.', 'went', ['goed', 'go']],
 ].map(([pt, s, g, x], i) => ({ id: 'k' + i, pt, s, g, x }));

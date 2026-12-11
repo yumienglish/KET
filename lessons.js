@@ -15,8 +15,9 @@
 const OPEN_WEEK_SET = 5;
 // Đợt mở hiện tại bắt đầu từ tuần này (05/12 cô mở 2 tuần một lúc: 4 + 5). Tuần trong đợt hiện "🆕 New" (không "Missed"), nút This week trỏ tuần chưa làm đầu tiên của đợt.
 // Mở tuần mới: đặt NEW_FROM = số tuần đầu tiên của đợt mới.
-const NEW_FROM = 4;
-const OPEN_DATES = {};
+// 11/12: tuần 6 (4.1) tự mở 0h 13/12 (sau buổi 12/12) → từ ngày đó đợt mới = tuần 6; trước đó vẫn là đợt 4–5.
+const NEW_FROM = Date.now() >= Date.parse('2026-12-13T00:00:00+07:00') ? 6 : 4;
+const OPEN_DATES = { 6: '2026-12-13' };
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAom9bBpL0ms0VD7_bz5w691011llkFzttYSjKDyRyMCjLLeUZ4EZGGJLtLMFWuiV4sA/exec';
@@ -143,6 +144,21 @@ const VOCAB = {
   'comfortable':    { w: 'comfortable', ipa: '/ˈkʌmftəbl/', vi: 'thoải mái, êm' },
   'ambulance':      { w: 'ambulance', ipa: '/ˈæmbjələns/', vi: 'xe cứu thương' },
   'picnic':         { w: 'picnic', ipa: '/ˈpɪknɪk/', vi: 'buổi dã ngoại' },
+  // ---- Tuần 6 – 4.1 A real adventure ----
+  'cousin':         { w: 'cousin', ipa: '/ˈkʌzən/', vi: 'anh / chị / em họ' },
+  'fishing trip':   { w: 'fishing trip', ipa: '/ˈfɪʃɪŋ trɪp/', vi: 'chuyến đi câu cá' },
+  'decide':         { w: 'decide', ipa: '/dɪˈsaɪd/', vi: 'quyết định (quá khứ: decided)' },
+  'creek':          { w: 'creek', ipa: '/kriːk/', vi: 'con lạch, suối nhỏ' },
+  'immediately':    { w: 'immediately', ipa: '/ɪˈmiːdiətli/', vi: 'ngay lập tức' },
+  'find out':       { w: 'find out', ipa: '/faɪnd aʊt/', vi: 'phát hiện ra, biết được (quá khứ: found out)' },
+  'dangerous':      { w: 'dangerous', ipa: '/ˈdeɪndʒərəs/', vi: 'nguy hiểm' },
+  'adventure':      { w: 'adventure', ipa: '/ədˈventʃə/', vi: 'cuộc phiêu lưu' },
+  'become':         { w: 'become', ipa: '/bɪˈkʌm/', vi: 'trở nên, trở thành (quá khứ: became)' },
+  'rich':           { w: 'rich', ipa: '/rɪtʃ/', vi: 'giàu có' },
+  'hunting':        { w: 'hunting', ipa: '/ˈhʌntɪŋ/', vi: 'săn bắn, đi săn' },
+  'bears':          { w: 'bears', ipa: '/beəz/', vi: 'những con gấu' },
+  'wild animals':   { w: 'wild animals', ipa: '/waɪld ˈænɪməlz/', vi: 'thú hoang dã' },
+  'mean':           { w: 'mean', ipa: '/miːn/', vi: 'có nghĩa là' },
 };
 
 /* ---------- BÀI HỌC THEO TUẦN ---------- */
@@ -702,6 +718,101 @@ const LESSONS = {
           { q: 'This fruit is round and has lots of juice.', key: 'orange', h: 'Quả tròn, màu cam.' },
           { q: 'This makes food sweet.', key: 'sugar', h: 'Thứ màu trắng làm đồ ăn ngọt.' },
           { q: 'You often eat these on a {{picnic}}.', key: 'sandwiches', h: 'Bánh mì kẹp. “these” → số nhiều.' },
+        ] },
+    ],
+  },
+  /* ===================== TUẦN 6 – 4.1 A real adventure (PDF 27–28; đáp án PDF 167) – cô chọn Ex 2, 3, 4, 5 ===================== */
+  6: {
+    code: '4.1', title: 'A real adventure', unit: 'Unit 4 · The past',
+    newWords: ['cousin', 'fishing trip', 'decide', 'immediately', 'find out', 'dangerous', 'become', 'rich', 'hunting', 'wild animals'],
+    // Ví dụ trong ô Grammar KHÔNG trùng động từ / câu trong bài tập
+    grammar: `
+      <h4>1. Quá khứ đơn (past simple)</h4>
+      <ul>
+        <li>Việc đã xong trong quá khứ: <i>yesterday, last week, in 2020, two days ago</i></li>
+        <li>Có quy tắc: thêm <b>-ed</b>. <i>I <b>watched</b> a film.</i> · Bất quy tắc: học thuộc. <i>eat → <b>ate</b>, have → <b>had</b></i></li>
+        <li>be: I / He / She / It <b>was</b> · You / We / They <b>were</b></li>
+        <li>Phủ định: <b>didn’t</b> + V nguyên mẫu. <i>We <b>didn’t eat</b> pizza.</i></li>
+        <li>Câu hỏi: (Wh-) + <b>did</b> + chủ ngữ + V nguyên mẫu? <i>What <b>did</b> you <b>eat</b>?</i></li>
+      </ul>
+      <h4>2. Viết đuôi -ed</h4>
+      <ul>
+        <li>Tận cùng <b>-e</b> → thêm <b>-d</b>: <i>dance → danced</i></li>
+        <li>Phụ âm + nguyên âm + phụ âm → <b>gấp đôi</b> chữ cuối: <i>plan → planned</i></li>
+        <li>Phụ âm + <b>y</b> → <b>-ied</b>: <i>cry → cried</i> · Nguyên âm + y → thêm -ed: <i>enjoy → enjoyed</i></li>
+        <li>Còn lại: thêm <b>-ed</b>: <i>walk → walked</i></li>
+      </ul>`,
+    ex: [
+      /* Mission 1 – 4.1 Ex 2: đọc Skookum Jim, chọn Right / Wrong / Doesn’t say (đáp án 1W 2R 3W 4DS 5W 6DS 7R) */
+      { id: '2', type: 'choose', side: true, cheer: 'Can’t find it in the text? Then it’s “Doesn’t say”! 🔎',
+        title: 'Reading: Skookum Jim',
+        how: 'Read about Skookum Jim. Are the sentences <b>right</b> or <b>wrong</b>? If there is no information, choose <b>Doesn’t say</b>.',
+        textTitle: 'A real adventure', textImg: 'w6/skookum.jpg',
+        text: '<p>Where did the Canadian Skookum Jim find gold? Well, in August 1896, he found it in a place called Rabbit {{creek|Creek}}, a small river near the Klondike River in Canada and {{become|became}} very {{rich}}. Skookum – his name {{mean|means}} ‘big and strong’ – worked for men who wanted to find gold in Alaska. He and his horses carried their bags over the mountains and showed them where to look for gold.</p>'
+          + '<p>Skookum Jim was with his {{cousin}} and sister when he found gold for himself. One day, the family {{decide|decided}} to go on a {{fishing trip}} and Skookum Jim was in the Creek when he saw something in the water. He picked it up. {{immediately|Immediately}}, he knew that it was gold and he was very happy!</p>'
+          + '<p>When people {{find out|found out}} about the gold, they all wanted to come to Rabbit Creek. Men travelled from all over the world by ship and by train. They sold their farms and left their homes and families to look for gold. Many people built boats to take them down the rivers to Rabbit Creek.</p>'
+          + '<p>It was a {{dangerous}} {{journey}} as the boats were full of the food the people needed. But some people didn’t go only for the gold, they went for the {{adventure}} too.</p>'
+          + '<p>Skookum Jim became very rich. He built a large house for his wife and daughter and they stayed at home while he spent the winters {{hunting}} {{bears}} and other {{wild animals}} in the forests.</p>',
+        choices: ['Right', 'Wrong', 'Doesn’t say'],
+        example: { t: 'Skookum Jim came from Canada. [[Right]]' },
+        items: [
+          { t: 'Skookum Jim found some gold inside a fish. [[Wrong]]', h: 'Đọc đoạn 2: Skookum Jim thấy vàng ở đâu?' },
+          { t: 'People came from everywhere to Rabbit Creek to find gold. [[Right]]', h: 'Đọc đoạn 3: đàn ông đến từ những nơi nào?' },
+          { t: 'The men brought their wives and children with them. [[Wrong]]', h: 'Đọc đoạn 3: họ làm gì với nhà cửa và gia đình?' },
+          { t: 'The boats were built of wood from the forest. [[Doesn’t say]]', h: 'Bài có nói thuyền làm bằng gì không? Không tìm thấy thông tin → Doesn’t say.' },
+          { t: 'Some people only wanted to go for the adventure. [[Wrong]]', h: 'Đọc kĩ câu “didn’t go only for the gold, they went for the adventure too”: chỉ vì phiêu lưu hay vì cả hai?' },
+          { t: 'Skookum Jim gave some money to everyone in his family. [[Doesn’t say]]', h: 'Bài có nói Skookum Jim cho ai tiền không?' },
+          { t: 'In winter Skookum Jim preferred going on hunting trips to staying at home. [[Right]]', h: 'Đọc câu cuối: mùa đông vợ con ở nhà, còn Skookum Jim làm gì?' },
+        ] },
+
+      /* Mission 2 – 4.1 Ex 3: quá khứ đơn của want / work / find / become / be + câu hỏi, phủ định */
+      { id: '3', type: 'fill', cheer: 'Regular verbs add -ed. Irregular verbs … you need to remember! 🧠',
+        title: 'Grammar: past simple',
+        how: 'Find these verbs in the story about Skookum Jim. Write the past simple form. Then complete the sentences.',
+        items: [
+          { t: 'want → [[wanted]]', h: 'Động từ có quy tắc: thêm -ed.' },
+          { t: 'work → [[worked]]', h: 'Động từ có quy tắc: thêm -ed.' },
+          { t: 'find → [[found]]', h: 'Bất quy tắc. Tìm trong câu đầu tiên của bài đọc: “he … it in a place called Rabbit Creek”.' },
+          { t: '{{become}} → [[became]]', h: 'Bất quy tắc. Tìm trong câu “… very rich”.' },
+          { t: 'be → [[was]] (I / he / she / it)', h: 'be với I / he / she / it.' },
+          { t: 'be → [[were]] (you / we / they)', h: 'be với you / we / they (VD: “the boats … full of the food”).' },
+          { t: 'Making a question: Where [[did]] the Canadian Skookum Jim find gold?', h: 'Câu hỏi quá khứ đơn: Where + … + chủ ngữ + V nguyên mẫu. find vẫn để nguyên mẫu.' },
+          { t: 'Making a negative: But some people [[didn’t go|did not go|didnt go]] (go) only for the gold, they went for the adventure too.', h: 'Phủ định quá khứ đơn: … + V nguyên mẫu (không dùng went).' },
+        ] },
+
+      /* Mission 3 – 4.1 Ex 4 (Spelling spot): quá khứ đơn của 10 động từ có quy tắc (sách in 10 = chat; đáp án sách in “opened” là của bản cũ) */
+      { id: '4', type: 'fill', cheer: 'Look at the last letters of the verb – then use the spelling rules! ✏️',
+        title: 'Spelling: -ed',
+        how: 'What is the past simple of these verbs?',
+        example: 'ask → [[asked]]',
+        items: [
+          { t: 'arrive → [[arrived]]', h: 'Động từ tận cùng bằng -e → chỉ thêm -d.' },
+          { t: 'stop → [[stopped]]', h: 'Phụ âm + nguyên âm + phụ âm (s-t-o-p) → gấp đôi chữ cuối rồi thêm -ed.' },
+          { t: 'help → [[helped]]', h: 'Tận cùng bằng 2 phụ âm (l-p) → chỉ thêm -ed.' },
+          { t: 'look → [[looked]]', h: 'Tận cùng bằng 2 nguyên âm + phụ âm (o-o-k) → chỉ thêm -ed.' },
+          { t: 'use → [[used]]', h: 'Động từ tận cùng bằng -e → chỉ thêm -d.' },
+          { t: 'return → [[returned]]', h: 'Tận cùng bằng 2 phụ âm (r-n) → chỉ thêm -ed.' },
+          { t: 'like → [[liked]]', h: 'Động từ tận cùng bằng -e → chỉ thêm -d.' },
+          { t: 'play → [[played]]', h: 'Nguyên âm + y (a-y) → giữ y, thêm -ed.' },
+          { t: 'study → [[studied]]', h: 'Phụ âm + y (d-y) → đổi y thành i rồi thêm -ed.' },
+          { t: 'chat → [[chatted]]', h: 'Phụ âm + nguyên âm + phụ âm (c-h-a-t) → gấp đôi chữ cuối rồi thêm -ed.' },
+        ] },
+
+      /* Mission 4 – 4.1 Ex 5: nghe từng động từ, -ed đọc /t/, /d/ hay /ɪd/ (track 1-12 cắt 9 clip audio/w-*.mp3) */
+      { id: '5', type: 'choose', cheer: 'Say the word out loud – do you hear an extra syllable? 🗣️',
+        title: 'Pronunciation: -ed',
+        how: 'These regular verbs are from the story about Skookum Jim. Tap 🔊 and listen. How do you say <b>-ed</b>: /t/, /d/ or /ɪd/?',
+        choices: ['/t/', '/d/', '/ɪd/'],
+        items: [
+          { audio: 'w-worked', t: '<b>worked</b> [[/t/]]', h: 'Nghe lại: -ed không thêm âm tiết, nghe như /t/ (sau âm /k/).' },
+          { audio: 'w-wanted', t: '<b>wanted</b> [[/ɪd/]]', h: 'Động từ tận cùng bằng t hoặc d → -ed thêm 1 âm tiết.' },
+          { audio: 'w-carried', t: '<b>carried</b> [[/d/]]', h: 'Nghe lại: không thêm âm tiết, âm cuối rung nhẹ.' },
+          { audio: 'w-showed', t: '<b>showed</b> [[/d/]]', h: 'Sau nguyên âm, -ed nghe nhẹ, rung cổ họng.' },
+          { audio: 'w-decided', t: '<b>decided</b> [[/ɪd/]]', h: 'Động từ tận cùng bằng t hoặc d → -ed thêm 1 âm tiết.' },
+          { audio: 'w-picked', t: '<b>picked</b> [[/t/]]', h: 'Nghe lại: -ed không thêm âm tiết, nghe như /t/ (sau âm /k/).' },
+          { audio: 'w-travelled', t: '<b>travelled</b> [[/d/]]', h: 'Sau âm /l/, -ed nghe nhẹ, rung cổ họng.' },
+          { audio: 'w-needed', t: '<b>needed</b> [[/ɪd/]]', h: 'Động từ tận cùng bằng t hoặc d → -ed thêm 1 âm tiết.' },
+          { audio: 'w-stayed', t: '<b>stayed</b> [[/d/]]', h: 'Sau nguyên âm, -ed nghe nhẹ, rung cổ họng.' },
         ] },
     ],
   },
