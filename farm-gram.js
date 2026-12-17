@@ -11,6 +11,7 @@ const FARM_POINTS = {
   time: { w: 4, name: 'Telling the time', tip: 'past = hơn, to = kém · 15 phút = quarter · 30 phút = half past · giờ đúng = o’clock.' },
   freq: { w: 5, name: 'How often?', tip: 'always 100% · usually · often · sometimes · never 0%. Đứng trước động từ thường, sau am / is / are.' },
   past: { w: 6, name: 'Past simple', tip: 'Có quy tắc: thêm -ed · bất quy tắc: học thuộc (go → went) · be: was / were · Phủ định: didn’t + V · Câu hỏi: Did … + V?' },
+  pastq: { w: 7, name: 'Past questions', tip: '(Wh-) + did + chủ ngữ + V nguyên mẫu? · Trả lời ngắn: Yes, she did. / No, she didn’t. · … ago = cách đây.' },
   pl:   { w: 3, name: 'Plurals', tip: 'Thêm -s · -s/-ss/-sh/-ch/-x/-o → -es · phụ âm + y → -ies · bất quy tắc: child → children, foot → feet, woman → women.' },
 };
 const FARM_GRAM = [
@@ -133,4 +134,13 @@ const FARM_GRAM = [
   ['past', 'I didn’t see the film last week.', 'see', ['saw', 'seeing']],
   ['past', 'Did you go to the beach last summer?', 'Did', ['Do', 'Were']],
   ['past', 'Last Sunday we went to the zoo.', 'went', ['goed', 'go']],
+  // W7 – Past simple questions, short answers, ago
+  ['pastq', 'Where did you go last summer?', 'go', ['went', 'going']],
+  ['pastq', 'What did she eat for lunch?', 'did', ['does', 'was']],
+  ['pastq', 'Who did you play with yesterday?', 'with', ['to', 'at']],
+  ['pastq', 'How long did the film last?', 'did', ['was', 'is']],
+  ['pastq', 'Did Tom call you? Yes, he did.', 'did', ['called', 'was']],
+  ['pastq', 'Did they like the park? No, they didn’t.', 'didn’t', ['don’t', 'weren’t']],
+  ['pastq', 'We moved here two years ago.', 'ago', ['last', 'before']],
+  ['pastq', 'She didn’t come to school last Monday.', 'come', ['came', 'comes']],
 ].map(([pt, s, g, x], i) => ({ id: 'k' + i, pt, s, g, x }));

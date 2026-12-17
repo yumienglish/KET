@@ -353,7 +353,7 @@ const aiImg = n => `<img class="aiimg" src="img/ai/${n}.jpg" alt="" loading="laz
 function exHead(e){
   const cheer = e.cheer;
   return `<div class="ex-head"><span class="badge">Mission ${exNo(e)}</span><h2>${esc(e.title)}</h2></div>
-    ${e.ai ? aiImg(e.ai) : ''}
+    ${e.ai ? aiImg(e.ai) : ''}${e.photo ? `<img class="aiimg photo" src="img/${e.photo}" alt="" loading="lazy">` : ''}
     ${cheer ? `<div class="buddy">${typeof uimg === 'function' ? uimg('mascot-3', '🐶', 'bmas') : '<span class="bmas emo">🐶</span>'}<div class="bub">${cheer}</div></div>` : ''}
     ${e.track ? `<div class="listen"><audio controls preload="none" src="audio/${e.track}.mp3"></audio></div>` : ''}
     <p class="how">${vt(e.how)}</p>${e.vi ? `<p class="how-vi">${esc(e.vi)}</p>` : ''}
@@ -451,12 +451,12 @@ const bankHtml = (e, words, title) => `<aside class="bank"><div class="bh">${tit
 const txtIn = (k, label, cls = '') => `<input class="txt ${cls}" data-k="${k}" ${ia} aria-label="${esc(label)}">`;
 
 function exFixit(e){
-  return `<div class="wb2"><div class="wbl">${e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
+  return `<div class="${e.bank ? 'wb2' : ''}"><div class="wbl">${e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
     return `<div class="qi fxi" data-qk="${k}"><div class="fxq"><span class="cn">${j + 1}</span><span class="fxs">${esc(it.t)}</span></div>
       <div class="tfs"><button type="button" class="tf" data-tf="${k}" data-val="ok">✅ Correct</button><button type="button" class="tf" data-tf="${k}" data-val="bad">❌ Wrong</button></div>
-      <div class="fxw" id="fxw-${k}" hidden><span class="fxl">✏️</span><textarea class="txt fx" data-k="${k}w" rows="2" ${ia} aria-label="Correct question ${j + 1}"></textarea></div>
+      <div class="fxw" id="fxw-${k}" hidden><span class="fxl">✏️</span><textarea class="txt fx" data-k="${k}w" rows="2" ${ia} aria-label="Correct ${e.noun || 'question'} ${j + 1}"></textarea></div>
       <div class="fix" id="fix-${k}"></div></div>`; }).join('')}</div>
-    ${bankHtml(e, e.bank, '🧩 Words to add')}</div>`;
+    ${e.bank ? bankHtml(e, e.bank, '🧩 Words to add') : ''}</div>`;
 }
 function exWrite(e){
   return `${e.example ? `<div class="wex"><span class="cue">${esc(e.example.cue)}</span><span class="exv">${esc(e.example.a)}</span></div>` : ''}
@@ -489,7 +489,7 @@ function exFill(e){
           <div class="dl dlq"><b class="spk">${esc(it.who)}</b><span><span class="cn sm">${j + 1}</span> ${fillLine(it.t, k)}</span></div><div class="fix" id="fix-${k}"></div></div>`;
         return `<div class="qi fli" data-qk="${k}"><span class="cn">${j + 1}</span><span>${fillLine(it.t, k)}</span><div class="fix" id="fix-${k}"></div></div>`; }).join('')}
       ${e.after ? `<div class="dla">${e.after.map(dlLine).join('')}</div>` : ''}`;
-  if (!e.box) return `<div class="dlbox">${rows}</div>`;
+  if (!e.box) return `<div class="dlbox${e.wide ? ' wide' : ''}">${rows}</div>`;
   return `<div class="wb2"><div class="wbl">${rows}
     </div>${bankHtml(e, e.box, '📦 Words')}</div>
     ${e.adj ? `<div class="qi adjb" data-qk="${e.id}-adj"><h3>🔎 ${esc(e.adj.how)}</h3><div class="adjc" id="adjc-${e.id}"></div>
@@ -526,21 +526,22 @@ function zoomGi(gi){
 }
 // Chạm chọn từ trong câu (much / many, some / any): mỗi [[đáp án]] là một nhóm nút
 const blanksOf = t => (t.match(/\[\[[^\]]+\]\]/g) || []).map(x => x.slice(2, -2));
-function chooseLine(e, t, k){
+const okCh = (key, v) => !!v && alts(key).includes(v); // [[go|travel]] = nhận cả hai
+function chooseLine(e, t, k, choices){
   let i = 0;
   return t.split(/\[\[([^\]]+)\]\]/).map((p, n) => {
     if (!(n % 2)) return vt(p);
-    if (!k) return `<span class="exv">${esc(p)}</span>`;
+    if (!k) return `<span class="exv">${esc(alts(p)[0])}</span>`;
     const bi = i++;
     // drag: ô trống có sẵn trong câu, kéo thả (hoặc chạm từ rồi chạm ô) từ khung bên cạnh vào
     if (e.drag) return `<button type="button" class="dz" data-dz="${k}" data-i="${bi}" aria-label="Drop a word here"></button>`;
-    return `<span class="cbg">${e.choices.map(c => `<button type="button" class="cb" data-cb="${k}" data-i="${bi}" data-val="${esc(c)}">${esc(c)}</button>`).join('')}</span>`;
+    return `<span class="cbg">${(choices || e.choices).map(c => `<button type="button" class="cb" data-cb="${k}" data-i="${bi}" data-val="${esc(c)}">${esc(c)}</button>`).join('')}</span>`;
   }).join('');
 }
 function exChoose(e){
   const rows = `${e.example ? `<div class="fli ex0 chi"><span class="cn">0</span><span>${chooseLine(e, e.example.t)}${e.example.a ? `<span class="rep">– ${vt(e.example.a)}</span>` : ''}</span></div>` : ''}
     ${e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
-      return `<div class="qi fli chi" data-qk="${k}"><span class="cn">${j + 1}</span>${it.audio ? `<button type="button" class="wsnd" data-snd="audio/${it.audio}.mp3" aria-label="Listen">🔊</button>` : ''}<span>${chooseLine(e, it.t, k)}${it.a ? `<span class="rep">– ${vt(it.a)}</span>` : ''}</span><div class="fix" id="fix-${k}"></div></div>`; }).join('')}`;
+      return `<div class="qi fli chi" data-qk="${k}"><span class="cn">${j + 1}</span>${it.audio ? `<button type="button" class="wsnd" data-snd="audio/${it.audio}.mp3" aria-label="Listen">🔊</button>` : ''}<span>${chooseLine(e, it.t, k, it.choices)}${it.a ? `<span class="rep">– ${vt(it.a)}</span>` : ''}</span><div class="fix" id="fix-${k}"></div></div>`; }).join('')}`;
   if (e.drag) return `<div class="wb2"><div class="wbl">${rows}</div><aside class="bank dgb"><div class="bh">🧲 Drag or tap</div>${e.bank.map(w => `<button type="button" class="chip dgc" data-dg="${esc(w)}">${esc(w)}</button>`).join('')}</aside></div>`;
   if (e.side && e.text) return `<div class="rd2"><div class="rdt">${textHtml(e)}</div><div class="rdq">${rows}</div></div>`;
   return rows;
@@ -585,6 +586,63 @@ function exCells(e){
   const ex = e.example ? `<div class="fli ex0 cli"><span class="cn">0</span><span class="clq">${vt(e.example.q)}</span><span class="lcs">${e.example.key.split('').map(ch => `<span class="lcg">${esc(ch.toUpperCase())}</span>`).join('')}</span></div>` : '';
   return ex + e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
     return `<div class="qi cli" data-qk="${k}"><span class="cn">${j + 1}</span><span class="clq">${vt(it.q)}</span>${lcRow(k, cellPat(it))}<div class="fix" id="fix-${k}"></div></div>`; }).join('');
+}
+// Ô chữ tìm từ (4.2 Activity): kéo qua các chữ (hoặc chạm chữ đầu rồi chữ cuối). Tìm đúng → tô vàng ngay, S.ch[k] = true.
+// Chưa tìm ra = sai; lúc làm lại mới cho biết động từ nguyên mẫu + hướng.
+const wqPos = (e, w) => { for (let r = 0; r < e.grid.length; r++){ const c = e.grid[r].indexOf(w); if (c >= 0) return { r, c, dr: 0, dc: 1, n: w.length }; }
+  for (let c = 0; c < e.grid[0].length; c++){ const r = e.grid.map(x => x[c]).join('').indexOf(w); if (r >= 0) return { r, c, dr: 1, dc: 0, n: w.length }; } return null; };
+const wqIn = (p, r, c) => p.dr ? c === p.c && r >= p.r && r < p.r + p.n : r === p.r && c >= p.c && c < p.c + p.n;
+function exWsq(e){
+  return `<div class="wq2"><div class="wqg" id="wqg-${e.id}" data-wqg="${e.id}" style="--n:${e.grid[0].length}">${e.grid.map((row, r) => row.split('').map((ch, c) =>
+      `<button type="button" class="wq" data-r="${r}" data-c="${c}">${ch}</button>`).join('')).join('')}</div>
+    <div class="wqs"><div class="wqn" id="wqn-${e.id}"></div><div class="wqf" id="wqf-${e.id}"></div>
+      <div class="wqrs" id="wqrs-${e.id}" hidden>${e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
+        return `<div class="qi wqi" data-qk="${k}"><span class="cn">${j + 1}</span><b class="wqa" id="wqa-${k}"></b><div class="fix" id="fix-${k}"></div></div>`; }).join('')}</div></div></div>`;
+}
+let WQ = null, WQ_SEL = null; // WQ = đang kéo; WQ_SEL = chữ đầu đã chạm
+const wqEx = g => LESSON.ex.find(x => x.id === g.dataset.wqg);
+const wqLine = (a, b) => a.r === b.r ? { r: a.r, c: Math.min(a.c, b.c), dr: 0, dc: 1, n: Math.abs(a.c - b.c) + 1 } : a.c === b.c ? { r: Math.min(a.r, b.r), c: a.c, dr: 1, dc: 0, n: Math.abs(a.r - b.r) + 1 } : null;
+const wqShow = (g, p, cls) => $$('.wq', g).forEach(b => b.classList.toggle(cls, !!p && wqIn(p, +b.dataset.r, +b.dataset.c)));
+function wqTry(g, a, b){
+  const e = wqEx(g), p = wqLine(a, b); wqShow(g, null, 'sel'); WQ_SEL = null;
+  if (!p || p.n < 2) return;
+  const j = e.items.findIndex(it => { const q = wqPos(e, it.w); return q.r === p.r && q.c === p.c && q.dr === p.dr && q.n === p.n; }), k = e.id + '-' + (j + 1);
+  if (j >= 0 && S.ch[k]) return;
+  if (j >= 0 && canEdit(k)){ S.ch[k] = true; save(); paintNew(); progress(); if (typeof sfx === 'function') sfx('ok'); return; }
+  wqShow(g, p, 'no'); setTimeout(() => wqShow(g, null, 'no'), 450);
+}
+function wqTap(g, at){
+  if (WQ_SEL && WQ_SEL.g === g && !(WQ_SEL.r === at.r && WQ_SEL.c === at.c)) return wqTry(g, WQ_SEL, at);
+  const same = WQ_SEL && WQ_SEL.g === g; WQ_SEL = same ? null : { g, r: at.r, c: at.c }; wqShow(g, WQ_SEL && wqLine(at, at), 'sel');
+}
+function bindWsq(){
+  const at = b => ({ r: +b.dataset.r, c: +b.dataset.c });
+  const open = g => wqEx(g).items.some((it, j) => { const k = wqEx(g).id + '-' + (j + 1); return canEdit(k) && !S.ch[k]; });
+  $$('.wqg').forEach(g => {
+    g.addEventListener('pointerdown', ev => { const b = ev.target.closest('.wq'); if (!b || ev.button > 0 || !open(g)) return; ev.preventDefault(); WQ = { g, a: at(b), b: at(b), id: ev.pointerId, moved: false }; try { g.setPointerCapture(ev.pointerId); } catch (e) {} });
+    g.addEventListener('pointermove', ev => { if (!WQ || ev.pointerId !== WQ.id) return; const el = document.elementFromPoint(ev.clientX, ev.clientY), b = el && el.closest && el.closest('.wq'); if (!b || !g.contains(b)) return;
+      const p = at(b); if (p.r === WQ.b.r && p.c === WQ.b.c) return; WQ.b = p; WQ.moved = true; wqShow(g, wqLine(WQ.a, p) || wqLine(WQ.a, WQ.a), 'sel'); });
+    const end = ev => { if (!WQ || ev.pointerId !== WQ.id) return; const d = WQ; WQ = null; if (ev.type !== 'pointerup'){ wqShow(g, null, 'sel'); return; }
+      if (d.moved) wqTry(g, d.a, d.b); else wqTap(g, d.a); };
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+    g.addEventListener('click', ev => { const b = ev.target.closest('.wq'); if (b && ev.detail === 0 && open(g)) wqTap(g, at(b)); }); // bàn phím
+  });
+}
+function paintWsq(R, fin, mark, hint){
+  exOf('wsq').forEach(e => {
+    const g = $('#wqg-' + e.id); if (!g) return;
+    const hit = e.items.map((it, j) => !!S.ch[e.id + '-' + (j + 1)]), pos = e.items.map(it => wqPos(e, it.w)), p0 = wqPos(e, e.example.w);
+    $$('.wq', g).forEach(b => { const r = +b.dataset.r, c = +b.dataset.c, on = pos.some((p, j) => hit[j] && wqIn(p, r, c));
+      b.classList.toggle('wq0', wqIn(p0, r, c)); b.classList.toggle('f', on); b.classList.toggle('miss', fin && !on && pos.some((p, j) => !hit[j] && wqIn(p, r, c))); });
+    const n = hit.filter(Boolean).length;
+    $('#wqn-' + e.id).textContent = `🔎 Found ${n + 1}/${e.items.length + 1}`;
+    const tag = (w, b, x) => `<span class="wqt${x ? ' wqt0' : ''}"><b>${w}</b> ← ${b}</span>`;
+    $('#wqf-' + e.id).innerHTML = tag(e.example.w, e.example.b, true) + e.items.map((it, j) => hit[j] ? tag(it.w, it.b) : '').join('');
+    $('#wqrs-' + e.id).hidden = S.phase === 'work' || S.phase === 'review';
+    e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1); $('#wqa-' + k).textContent = hit[j] ? it.w + ' ← ' + it.b : '? ← ' + (S.phase === 'work' || S.phase === 'review' ? '?' : it.b);
+      mark($(`[data-qk="${k}"]`), k); hint(k, it.w);
+      if (S.phase === 'retry' && hit[j]){ const f = $('#fix-' + k); if (f) f.innerHTML = ''; } });
+  });
 }
 // mẫu chữ của ô k (ô chữ / Part 6)
 function patOf(k){
@@ -652,8 +710,8 @@ function paintNew(){
     if (w) w.hidden = ch !== 'bad';
     if (el){ if (el.value !== (S.t[k + 'w'] || '')) el.value = S.t[k + 'w'] || ''; el.disabled = !ed; }
     mark($(`[data-qk="${k}"]`), k);
-    hint(k, it.fix ? alts(it.fix)[0] : 'This question is correct ✓');
-    if (fin && R.items[k] && R.items[k].ok && !it.fix){ const f = $('#fix-' + k); if (f) f.textContent = '✓ This question is correct.'; }
+    hint(k, it.fix ? alts(it.fix)[0] : `This ${e.noun || 'question'} is correct ✓`);
+    if (fin && R.items[k] && R.items[k].ok && !it.fix){ const f = $('#fix-' + k); if (f) f.textContent = `✓ This ${e.noun || 'question'} is correct.`; }
   }));
   exOf('write').forEach(e => e.items.forEach((it, j) => mark($(`[data-qk="${e.id}-${j + 1}"]`), e.id + '-' + (j + 1))));
   exOf('fill').forEach(e => {
@@ -685,12 +743,15 @@ function paintNew(){
   exOf('choose').forEach(e => e.items.forEach((it, j) => {
     const k = e.id + '-' + (j + 1), ch = S.ch[k] || [], ed = canEdit(k), keys = blanksOf(it.t), it2 = R && R.items[k];
     $$(`[data-cb="${k}"]`).forEach(b => { const i = +b.dataset.i, v = b.dataset.val, on = ch[i] === v; b.classList.toggle('on', on); b.disabled = !ed;
-      b.classList.toggle('right', fin && v === keys[i]); b.classList.toggle('wrong', !!it2 && (fin || !ed) && on && v !== keys[i]); });
+      b.classList.toggle('right', fin && okCh(keys[i], v)); b.classList.toggle('wrong', !!it2 && (fin || !ed) && on && !okCh(keys[i], v)); });
     $$(`[data-dz="${k}"]`).forEach(z => { const i = +z.dataset.i, v = ch[i] || ''; z.textContent = v; z.classList.toggle('on', !!v); z.disabled = !ed;
-      z.classList.toggle('right', fin && v === keys[i]); z.classList.toggle('wrong', !!it2 && (fin || !ed) && !!v && v !== keys[i]); });
+      z.classList.toggle('right', fin && okCh(keys[i], v)); z.classList.toggle('wrong', !!it2 && (fin || !ed) && !!v && !okCh(keys[i], v)); });
     mark($(`[data-qk="${k}"]`), k);
-    hint(k, plain(it.t.replace(/\[\[([^\]]+)\]\]/g, '$1')));
+    hint(k, plain(it.t.replace(/\[\[([^\]]+)\]\]/g, (_, x) => alts(x)[0])));
   }));
+  // once: mỗi từ trong khung kéo thả dùng 1 lần → từ đã dùng mờ đi
+  exOf('choose').filter(e => e.once).forEach(e => { const used = e.items.flatMap((it, j) => S.ch[e.id + '-' + (j + 1)] || []); $$(`#ex${e.id} .dgc`).forEach(c => c.classList.toggle('used', used.includes(c.dataset.dg))); });
+  paintWsq(R, fin, mark, hint);
   exOf('plural').forEach(e => {
     e.items.forEach((it, j) => {
       const k = e.id + '-' + (j + 1), ed = canEdit(k);
@@ -834,7 +895,7 @@ function buildLesson(){
         e.type === 'reasons' ? exReasons(e) : e.type === 'spell' ? exSpell(e) : e.type === 'info' ? exInfo(e)
           : e.type === 'fixit' ? exFixit(e) : e.type === 'write' ? exWrite(e) : e.type === 'fill' ? exFill(e) : e.type === 'pick' ? exPick(e)
           : e.type === 'choose' ? exChoose(e) : e.type === 'plural' ? exPlural(e) : e.type === 'xword' ? exXword(e) : e.type === 'note' ? exNote(e)
-          : e.type === 'spot' ? exSpot(e) : e.type === 'cells' ? exCells(e) : exSpeak(e)}</section>`).join('')}
+          : e.type === 'spot' ? exSpot(e) : e.type === 'cells' ? exCells(e) : e.type === 'wsq' ? exWsq(e) : exSpeak(e)}</section>`).join('')}
     </div>`;
 
   // nhập chữ
@@ -846,7 +907,7 @@ function buildLesson(){
   $('#app').addEventListener('input', ev => { if (ev.target.matches && ev.target.matches('input.lc')) lcInput(ev.target); });
   $('#app').addEventListener('keydown', ev => { if (ev.target.matches && ev.target.matches('input.lc')) lcKey(ev); });
   $('#app').addEventListener('focusin', ev => { if (ev.target.matches && ev.target.matches('input.lc')) setTimeout(() => { try { ev.target.select(); } catch (e) {} }, 0); });
-  bindDrag();
+  bindDrag(); bindWsq();
   // chạm tranh / chọn lý do hay nhất
   $('#app').addEventListener('click', ev => {
     // kéo thả: chạm ô trống → điền từ đang chọn; ô đã có từ (chưa chọn từ mới) → xoá
@@ -972,6 +1033,7 @@ function tasks(){
   // ô chữ cái: đủ chữ mới tính là xong; spelling: đã chạm 1 từ và đã sửa khác từ gốc
   exOf('xword').forEach(e => e.rows.forEach((r, i) => { const k = e.id + '-' + (i + 1); a.push({ k, ex: e.id, done: lcFull(k) }); }));
   exOf('cells').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1); a.push({ k, ex: e.id, done: lcFull(k) }); }));
+  exOf('wsq').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1); a.push({ k, ex: e.id, done: !!S.ch[k] }); }));
   exOf('spot').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1), ch = S.ch[k], w = sn(S.t[k + 'w']);
     a.push({ k, ex: e.id, done: !!ch && !!w && w !== sn(ch) }); }));
   return a;
@@ -1037,7 +1099,7 @@ function gradeNow(){
   });
   exOf('pick').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1), ch = S.ch[k] || ''; items[k] = { ans: ch && e.noLetter ? pickText(e, it, ch) : ch, ok: ch === it.key }; }));
   exOf('choose').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1), ch = S.ch[k] || [], keys = blanksOf(it.t);
-    items[k] = { ans: ch.some(Boolean) ? keys.map((x, i) => ch[i] || '…').join(' / ') : '', ok: keys.every((x, i) => ch[i] === x) }; }));
+    items[k] = { ans: ch.some(Boolean) ? keys.map((x, i) => ch[i] || '…').join(' / ') : '', ok: keys.every((x, i) => okCh(x, ch[i])) }; }));
   exOf('plural').forEach(e => {
     e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1), s = (S.t[k + 's'] || '').trim(), p = (S.t[k + 'p'] || '').trim();
       items[k] = { ans: s || p ? s + ' / ' + p : '', ok: alts(it.s).some(a => sn(a) === sn(s)) && alts(it.p).some(a => sn(a) === sn(p)) }; });
@@ -1050,6 +1112,7 @@ function gradeNow(){
   exOf('cells').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1); items[k] = { ans: lcAns(k), ok: lcFull(k) && letters(S.t[k]) === letters(it.key) }; }));
   exOf('spot').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1), ch = S.ch[k] || '', w = (S.t[k + 'w'] || '').trim();
     items[k] = { ans: ch ? ch + ' → ' + w : '', ok: ch === it.bad && letters(w) === letters(it.key) }; }));
+  exOf('wsq').forEach(e => e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1); items[k] = { ans: S.ch[k] ? it.w : '', ok: !!S.ch[k] }; }));
   const ks = Object.keys(items);
   return { items, score: ks.filter(k => items[k].ok).length, total: ks.length };
 }
@@ -1067,7 +1130,7 @@ function itemList(){
   exOf('pick').forEach(e => e.items.forEach((it, j) => { const tx = pickText(e, it, it.key);
     L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 1), q: it.q ? plain(it.q) : 'Tranh ' + (j + 1), correct: e.noLetter ? tx : it.key + (tx ? ' (' + tx + ')' : '') }); }));
   exOf('choose').forEach(e => e.items.forEach((it, j) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 1),
-    q: plain(it.t.replace(/\[\[[^\]]+\]\]/g, '____')), correct: blanksOf(it.t).join(' / ') })));
+    q: plain(it.t.replace(/\[\[[^\]]+\]\]/g, '____')), correct: blanksOf(it.t).map(x => alts(x)[0]).join(' / ') })));
   exOf('plural').forEach(e => {
     e.items.forEach((it, j) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 2), q: 'Hình ' + (j + 2) + ': số ít / số nhiều', correct: alts(it.s)[0] + ' / ' + alts(it.p)[0] }));
     if (e.puzzle) L.push({ sec: String(exNo(e)), k: e.id + '-w', n: 'Ô chữ', q: 'Chữ cái cuối ghép thành câu gì?', correct: e.puzzle.show });
@@ -1078,6 +1141,7 @@ function itemList(){
   });
   exOf('cells').forEach(e => e.items.forEach((it, j) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 1), q: plain(it.q) + ' (' + cellPat(it) + ')', correct: it.key.toUpperCase() })));
   exOf('spot').forEach(e => e.items.forEach((it, j) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 1), q: 'Tìm từ sai: ' + it.words.join(' · '), correct: it.bad + ' → ' + it.key })));
+  exOf('wsq').forEach(e => e.items.forEach((it, j) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 1), q: 'Ô chữ: tìm quá khứ của ' + it.b, correct: it.w })));
   return L;
 }
 
@@ -1093,8 +1157,9 @@ function lev(a, b){
 // Gợi ý ngắn, không lộ đáp án (chỉ hiện lúc làm lại)
 function hintFor(k){
   const ans = (S.r1.items[k].ans || '').trim();
-  if (!ans) return 'Em chưa làm câu này.';
   const e = LESSON.ex.find(x => k.startsWith(x.id + '-'));
+  if (e.type === 'wsq') return itemOf(e, k).h;
+  if (!ans) return 'Em chưa làm câu này.';
   if (e.type === 'spell'){
     const key = letters(e.items[Number(k.split('-')[1]) - 1].key), y = letters(ans);
     if (key.length !== y.length) return 'Đếm lại số chữ cái nhé.';

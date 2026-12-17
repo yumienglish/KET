@@ -842,3 +842,18 @@ span.swb{cursor:default}
 .swi > .swr{flex:1 1 220px}
 .swi > .swa{margin-left:auto}
 .fli.cli > span.clq,.cli > .clq{flex:1 1 220px;min-width:0}
+/* 17/12 tuần 7: ô chữ tìm từ (wsq), trả lời ngắn, từ đã dùng trong khung kéo thả */
+.aiimg.photo{max-width:460px}
+.dlbox.wide input.txt.fb{width:11em;max-width:100%}
+.dgc.used{opacity:.4}
+.wq2{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.wqg{flex:0 1 420px;width:100%;max-width:420px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;padding:8px;background:#efe9ff;border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none}
+.wq{aspect-ratio:1;min-width:0;border:0;border-radius:8px;background:#fff;color:#3f2a9e;font:800 19px/1 Nunito,sans-serif;padding:0;cursor:pointer}
+.wq.wq0{background:#cfe9ff}.wq.f{background:#ffe08a}.wq.miss{background:#ffc9ce}
+.wq.sel{background:#7b5cff;color:#fff}.wq.no{background:#ff8a94;color:#fff}
+.wqs{flex:1 1 200px;min-width:0}
+.wqn{font-weight:800;font-size:18px;color:#5b3df5;margin-bottom:8px}
+.wqf{display:flex;flex-wrap:wrap;gap:6px}
+.wqt{background:#fff4d1;border-radius:999px;padding:4px 12px;font-size:16px}.wqt.wqt0{background:#e2f2ff}
+.wqrs{margin-top:12px}.wqi .wqa{font-size:17px;margin-left:10px}
+@media (max-width:420px){.wqg{padding:6px;gap:2px}.wq{font-size:17px;border-radius:6px}}

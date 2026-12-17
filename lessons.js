@@ -16,8 +16,9 @@ const OPEN_WEEK_SET = 5;
 // Đợt mở hiện tại bắt đầu từ tuần này (05/12 cô mở 2 tuần một lúc: 4 + 5). Tuần trong đợt hiện "🆕 New" (không "Missed"), nút This week trỏ tuần chưa làm đầu tiên của đợt.
 // Mở tuần mới: đặt NEW_FROM = số tuần đầu tiên của đợt mới.
 // 11/12: tuần 6 (4.1) tự mở 0h 13/12 (sau buổi 12/12) → từ ngày đó đợt mới = tuần 6; trước đó vẫn là đợt 4–5.
-const NEW_FROM = Date.now() >= Date.parse('2026-12-13T00:00:00+07:00') ? 6 : 4;
-const OPEN_DATES = { 6: '2026-12-13' };
+// 17/12: tuần 7 (4.2) tự mở 0h 20/12 (sau buổi 19/12) → từ ngày đó đợt mới = tuần 7.
+const NEW_FROM = Date.now() >= Date.parse('2026-12-20T00:00:00+07:00') ? 7 : Date.now() >= Date.parse('2026-12-13T00:00:00+07:00') ? 6 : 4;
+const OPEN_DATES = { 6: '2026-12-13', 7: '2026-12-20' };
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAom9bBpL0ms0VD7_bz5w691011llkFzttYSjKDyRyMCjLLeUZ4EZGGJLtLMFWuiV4sA/exec';
@@ -159,6 +160,18 @@ const VOCAB = {
   'bears':          { w: 'bears', ipa: '/beəz/', vi: 'những con gấu' },
   'wild animals':   { w: 'wild animals', ipa: '/waɪld ˈænɪməlz/', vi: 'thú hoang dã' },
   'mean':           { w: 'mean', ipa: '/miːn/', vi: 'có nghĩa là' },
+  // Tuần 7 – 4.2 A mini-adventure
+  'coach':          { w: 'coach', ipa: '/kəʊtʃ/', vi: 'xe khách, xe du lịch' },
+  'on time':        { w: 'on time', ipa: '/ɒn taɪm/', vi: 'đúng giờ' },
+  'motorway':       { w: 'motorway', ipa: '/ˈməʊtəweɪ/', vi: 'đường cao tốc' },
+  'save money':     { w: 'save money', ipa: '/seɪv ˈmʌni/', vi: 'tiết kiệm tiền' },
+  'reach':          { w: 'reach', ipa: '/riːtʃ/', vi: 'đến, tới (một nơi)' },
+  'share':          { w: 'share', ipa: '/ʃeə/', vi: 'dùng chung, chia sẻ' },
+  'practise':       { w: 'practise', ipa: '/ˈpræktɪs/', vi: 'luyện tập' },
+  'presents':       { w: 'presents', ipa: '/ˈprezənts/', vi: 'những món quà' },
+  'cathedral':      { w: 'cathedral', ipa: '/kəˈθiːdrəl/', vi: 'nhà thờ lớn' },
+  'art gallery':    { w: 'art gallery', ipa: '/ˈɑːt ˌɡæləri/', vi: 'phòng trưng bày tranh' },
+  'half an hour':   { w: 'half an hour', ipa: '/ˌhɑːf ən ˈaʊə/', vi: 'nửa tiếng' },
 };
 
 /* ---------- BÀI HỌC THEO TUẦN ---------- */
@@ -813,6 +826,107 @@ const LESSONS = {
           { audio: 'w-travelled', t: '<b>travelled</b> [[/d/]]', h: 'Sau âm /l/, -ed nghe nhẹ, rung cổ họng.' },
           { audio: 'w-needed', t: '<b>needed</b> [[/ɪd/]]', h: 'Động từ tận cùng bằng t hoặc d → -ed thêm 1 âm tiết.' },
           { audio: 'w-stayed', t: '<b>stayed</b> [[/d/]]', h: 'Sau nguyên âm, -ed nghe nhẹ, rung cổ họng.' },
+        ] },
+    ],
+  },
+  /* ===== TUẦN 7 – 4.2 A mini-adventure (SB tr.28–29). Cô chọn 17/12: Ex 1, 2, 3, 5 + ô chữ; bỏ Ex 4 (nói theo cặp) và đoạn văn ===== */
+  7: {
+    code: '4.2', title: 'A mini-adventure', unit: 'Unit 4 · The past',
+    newWords: ['coach', 'on time', 'motorway', 'save money', 'reach', 'share', 'practise', 'presents', 'cathedral', 'art gallery', 'half an hour'],
+    // Ví dụ trong ô Grammar KHÔNG trùng câu trong bài tập
+    grammar: `
+      <h4>1. Câu hỏi quá khứ đơn</h4>
+      <ul>
+        <li>(Wh-) + <b>did</b> + chủ ngữ + V nguyên mẫu? <i>What <b>did</b> she <b>eat</b>? · How long <b>did</b> the film <b>last</b>?</i></li>
+        <li>Who … <b>with / to</b>: giới từ đứng cuối câu. <i>Who did you play <b>with</b>?</i></li>
+      </ul>
+      <h4>2. Trả lời ngắn</h4>
+      <ul>
+        <li><i>Did Tom call you? – Yes, <b>he did</b>. / No, <b>he didn’t</b>.</i> (Tom → he)</li>
+      </ul>
+      <h4>3. Lỗi hay gặp</h4>
+      <ul>
+        <li>Sau <b>did / didn’t</b> luôn là V nguyên mẫu: <i>He didn’t <s>ate</s> → He didn’t <b>eat</b>.</i></li>
+        <li>Có <i>yesterday, last …, … ago</i> → động từ ở quá khứ: <i>We <b>watched</b> a film two days ago.</i></li>
+      </ul>`,
+    ex: [
+      /* Mission 1 – 4.2 Ex 1: ghép câu hỏi với động từ. Thêm câu trả lời để mỗi câu chỉ hợp 1 động từ (go / travel đổi chỗ được thì nhận cả hai) */
+      { id: '1', type: 'choose', drag: true, once: true, photo: 'w7/bus.jpg', cheer: 'Read the answer first – it tells you the verb! 💡',
+        title: 'Grammar: questions about a trip',
+        how: 'Complete the questions with the right verbs. Use each verb once.',
+        bank: ['buy', 'see', 'go', 'go with', 'stay', 'travel', 'come home', 'feel', 'cost', 'do'],
+        items: [
+          { t: 'Where did you [[go|travel]]?', a: 'To London.', h: 'Câu trả lời có “To …” → hỏi về nơi đến.' },
+          { t: 'Who did you [[go with]]?', a: 'With my parents and my cousin.', h: 'Câu trả lời bắt đầu bằng “With …” → câu hỏi cũng cần with.' },
+          { t: 'How did you [[travel|go]]?', a: 'By train.', h: '“By train” là cách đi lại.' },
+          { t: 'How long did you [[stay]]?', a: 'Five days, in a small hotel near the river.', h: 'Ở khách sạn 5 ngày → động từ “ở lại”.' },
+          { t: 'What did you [[do]] in the evenings?', a: 'We played games and watched films.', h: 'Câu trả lời kể các hoạt động → hỏi “làm gì”.' },
+          { t: 'What did you [[see]] at the museum?', a: 'Some very old boats and a dinosaur!', h: 'Ở bảo tàng em nhìn thấy gì?' },
+          { t: 'What did you [[buy]]?', a: 'A hat for me and some tea for Grandma.', h: 'Mũ và trà là đồ mang về từ cửa hàng.' },
+          { t: 'How much did it [[cost]]?', a: 'About £200.', h: 'Câu trả lời là số tiền.' },
+          { t: 'When did you [[come home]]?', a: 'On Sunday evening. I slept in my own bed!', h: 'Được ngủ trên giường của mình → đã về tới đâu?' },
+          { t: 'How did you [[feel]] after the trip?', a: 'Tired, but very happy!', h: '“Tired”, “happy” là cảm xúc.' },
+        ] },
+
+      /* Mission 2 – 4.2 Ex 2 (Listening Part 5): nghe Melanie, chọn 1 trong 2 (đáp án 5 / 5.30 / £340 / BERRI / boat trip). Track 1-14 cắt từ giây 4,9 */
+      { id: '2', type: 'choose', track: '1-14', photo: 'w7/friends.jpg', cheer: 'You will hear both times – which one is when the coach <b>left</b>? ⏰',
+        title: 'Listening: a school trip to Paris',
+        how: 'Listen to a girl called Melanie talking about a school trip to Paris. Choose the correct answer.',
+        items: [
+          { t: 'Number of days in Paris: [[5]]', choices: ['2', '5'], h: 'Nghe ngay câu đầu: “our first school trip – … days in Paris”. “Two” là số năm trước.' },
+          { t: '{{coach|Coach}} left school at: [[5.30]] a.m.', choices: ['5.00', '5.30'], h: 'Một giờ là lúc xe ĐẾN, một giờ là lúc xe ĐI. Câu hỏi cần giờ xe đi (leave).' },
+          { t: 'Cost of trip: [[£340]]', choices: ['£340', '£314'], h: 'Nghe kĩ đuôi số: -ty (forty) hay -teen (fourteen)?' },
+          { t: 'Name of hotel in Paris: [[BERRI]]', choices: ['BERRI', 'VERRY'], h: 'Melanie đánh vần tên khách sạn. Nghe chữ cái đầu và chữ cái cuối.' },
+          { t: 'Enjoyed [[boat trip]] best.', choices: ['shopping', 'boat trip'], h: 'Nghe câu “I think what I enjoyed most was …”.' },
+        ] },
+
+      /* Mission 3 – 4.2 Ex 3: nghe lại, trả lời ngắn (đáp án sách: 2 Yes, she did · 3 Yes, it did · 4 No, they didn’t · 5 No, she didn’t · 6 Yes, she did · 7 No, they didn’t) */
+      { id: '3', type: 'fill', wide: true, track: '1-14', cheer: 'Melanie → she · the students → they · the trip → it',
+        title: 'Listening: short answers',
+        how: 'Listen to Melanie again. Answer with short answers.',
+        example: 'Did the students arrive at school late? [[No, they didn’t.]]',
+        items: [
+          { t: 'Did Melanie like the coach {{journey}}? [[Yes, she did]]', h: 'Nghe Melanie nói chiếc xe thế nào và cả lớp làm gì trên xe. Melanie → she.' },
+          { t: 'Did it take eight hours to go from London to Paris? [[Yes, it did]]', h: 'Nghe câu “It only took us … hours”. Chủ ngữ câu hỏi là it.' },
+          { t: 'Did they stay at a new hotel? [[No, they didn’t|No, they did not]]', h: 'Nghe Melanie tả khách sạn: “It was very …”. Trả lời với they.' },
+          { t: 'Did Melanie speak French all the time? [[No, she didn’t|No, she did not]]', h: 'Đôi khi Melanie không biết từ → nói tiếng gì? Trả lời với she.' },
+          { t: 'Did she take lots of photos? [[Yes, she did]]', h: 'Nghe đoạn sau chuyến đi thuyền: “I took …”.' },
+          { t: 'Did they arrive back in London late? [[No, they didn’t|No, they did not]]', h: 'Nghe câu cuối: về sớm hay về trễ?' },
+        ] },
+
+      /* Mission 4 – 4.2 Ex 5: sửa lỗi quá khứ đơn của thí sinh, 1 câu đúng (câu 8) */
+      { id: '5', type: 'fixit', noun: 'sentence', cheer: 'After <b>did</b> and <b>didn’t</b>, the verb never changes! 🔍',
+        title: 'Grammar: correct the mistakes',
+        how: 'Correct the mistakes that exam candidates made with the past simple. There is <b>one</b> correct sentence.',
+        items: [
+          { t: 'You didn’t came home at six o’clock.', fix: 'You didn’t come home at six o’clock.|You did not come home at six o’clock.', h: 'Sau didn’t, động từ phải ở dạng nào?' },
+          { t: 'Who you went to London with?', fix: 'Who did you go to London with?|Who did you go with to London?', h: 'Câu hỏi quá khứ: Who + … + you + V nguyên mẫu. Thiếu từ nào? Động từ đã về nguyên mẫu chưa?' },
+          { t: 'I laught a lot during the game.', fix: 'I laughed a lot during the game.', h: 'laugh là động từ có quy tắc → thêm gì?' },
+          { t: 'I dance with Louise last night.', fix: 'I danced with Louise last night.', h: '“last night” là quá khứ. Động từ đã ở quá khứ chưa?' },
+          { t: 'I plaied football with my brother on Saturday.', fix: 'I played football with my brother on Saturday.', h: 'Chính tả: nguyên âm + y (a-y) thì có đổi y thành i không?' },
+          { t: 'I stay with my friend yesterday.', fix: 'I stayed with my friend yesterday.', h: '“yesterday” là quá khứ. Động từ đã ở quá khứ chưa?' },
+          { t: 'I buy it because I love green.', fix: 'I bought it because I love green.|I bought it because I loved green.', h: 'Em đã mua rồi → quá khứ của buy (bất quy tắc).' },
+          { t: 'Pablo visited a museum two weeks ago.', fix: '', h: '' },
+          { t: 'How much costed the trip?', fix: 'How much did the trip cost?', h: 'Câu hỏi quá khứ: How much + did + chủ ngữ + V nguyên mẫu?' },
+          { t: 'Last Monday, the school tell us about the new holiday.', fix: 'Last Monday, the school told us about the new holiday.', h: '“Last Monday” → quá khứ của tell (bất quy tắc).' },
+        ] },
+
+      /* Mission 5 – 4.2 Activity: ô chữ 10 động từ quá khứ đơn (ngang: went ate began travelled · dọc: liked had took arrived saw stayed) */
+      { id: 'A', type: 'wsq', cheer: 'Only <b>past</b> verbs! Look at the endings: -ed is a good clue. 👀',
+        title: 'Word puzzle',
+        how: 'Find ten verbs in the past simple. Look ↓ and →. Drag across the letters. The first one has been done for you.',
+        grid: ['wentbsdets', 'ldwtatatet', 'iddatkryua', 'ksurojrjky', 'eangokiswe', 'dbtfktvadd', 'puihfcewic', 'begansdrvx', 'ozadpdatui', 'ltravelled'],
+        example: { w: 'went', b: 'go' },
+        items: [
+          { w: 'ate', b: 'eat', h: 'Quá khứ của eat, nằm ngang →' },
+          { w: 'began', b: 'begin', h: 'Quá khứ của begin, nằm ngang →' },
+          { w: 'travelled', b: 'travel', h: 'Quá khứ của travel, nằm ngang →' },
+          { w: 'liked', b: 'like', h: 'Quá khứ của like, nằm dọc ↓' },
+          { w: 'had', b: 'have', h: 'Quá khứ của have, nằm dọc ↓' },
+          { w: 'took', b: 'take', h: 'Quá khứ của take, nằm dọc ↓' },
+          { w: 'arrived', b: 'arrive', h: 'Quá khứ của arrive, nằm dọc ↓' },
+          { w: 'saw', b: 'see', h: 'Quá khứ của see, nằm dọc ↓' },
+          { w: 'stayed', b: 'stay', h: 'Quá khứ của stay, nằm dọc ↓' },
         ] },
     ],
   },
