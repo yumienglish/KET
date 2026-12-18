@@ -960,7 +960,7 @@ const LESSONS = {
       <ul>
         <li><b>did / didn’t + V nguyên mẫu:</b> <i>They didn’t <b>buy</b> a hat. · Did he <b>write</b> a letter?</i></li>
         <li><b>be quá khứ:</b> <i>I/He/She/It <b>was</b> · You/We/They <b>were</b>.</i></li>
-        <li><b>Giới từ thời gian:</b> <b>at</b> + giờ / <i>at midnight</i> · <b>on</b> + ngày/thứ · <b>in</b> + tháng/năm.</li>
+        <li><b>Giới từ thời gian:</b> <b>at</b> + giờ (<i>at 7 o’clock</i>) · <b>on</b> + ngày/thứ · <b>in</b> + tháng/năm.</li>
       </ul>`,
     ex: [
       /* Mission 1 – Rev Ex 2 (p.30): Odd one out (7 items + Example 0) */
@@ -1027,26 +1027,26 @@ const LESSONS = {
         ] },
 
       /* Mission 5 – Rev Ex 6 (p.31): Reading & Grammar – Chinese New Year (10 items + dragon photo) */
-      { id: '6', type: 'choose', photo: 'w8/cny.jpg', cheer: 'This article describes a yearly tradition – present simple! 🐉',
+      { id: '6', type: 'choose', para: true, photo: 'w8/cny.jpg', cheer: 'This article describes a yearly tradition – present simple! 🐉',
         title: 'Reading: Chinese New Year',
         how: 'Read this article about Chinese New Year and choose the correct word for 1–10.',
         items: [
           { t: 'Chinese New Year [[starts]] with the {{new moon}} on the first day of the New Year and ends on the {{full moon}} 15 days later.', choices: ['starts', 'start'], h: 'Chinese New Year = it → động từ hiện tại đơn thêm -s.' },
           { t: 'Chinese New Year is on [[a]] different date each year. New Year’s Eve and New Year’s Day are when families {{celebrate}} together.', choices: ['a', 'the'], h: 'Mỗi năm một ngày khác nhau (chưa xác định) → mạo từ a.' },
-          { t: 'People [[make]] large amounts of food…', choices: ['make', 'makes'], h: 'People là danh từ số nhiều → động từ giữ nguyên.' },
-          { t: '…for [[their]] family and friends.', choices: ['his', 'their'], h: 'People (họ) → tính từ sở hữu “của họ”.' },
+          { p: true, t: 'People [[make]] large amounts of food', choices: ['make', 'makes'], h: 'People là danh từ số nhiều → động từ giữ nguyên.' },
+          { t: 'for [[their]] family and friends.', choices: ['his', 'their'], h: 'People (họ) → tính từ sở hữu “của họ”.' },
           { t: 'On New Year’s Day they [[eat]] a {{dish}} of vegetables, called jai. Other foods include a whole fish, chicken and noodles.', choices: ['ate', 'eat'], h: 'Tập tục hằng năm → hiện tại đơn.' },
           { t: 'For [[some]] people in South China the favourite dish is {{sweet rice}}.', choices: ['some', 'any'], h: 'Câu khẳng định → dùng some.' },
-          { t: 'People clean their houses before New Year’s Day. On New Year’s Eve there are {{fireworks}} and [[at]] {{midnight}} everyone opens every door and window to say goodbye to the old year.', choices: ['at', 'on'], h: 'Cụm cố định: at midnight (vào lúc nửa đêm).' },
-          { t: '[[Many]] people…', choices: ['Many', 'Much'], h: 'people là danh từ đếm được số nhiều → dùng Many.' },
-          { t: '…[[wear]] red clothes at New Year…', choices: ['wear', 'wearing'], h: 'Thiếu động từ chính chia ở hiện tại đơn theo chủ ngữ “Many people”.' },
-          { t: '…because it [[is]] {{lucky}}. Children receive little {{red envelopes}} with money inside.', choices: ['is', 'has'], h: 'Trước tính từ “lucky” dùng động từ to be.' },
+          { p: true, t: 'People clean their houses before New Year’s Day. On New Year’s Eve there are {{fireworks}} and [[at]] {{midnight}} everyone opens every door and window in their house to say goodbye to the old year.', choices: ['at', 'on'], h: 'Cụm cố định: at midnight (vào lúc nửa đêm).' },
+          { t: '[[Many]] people', choices: ['Many', 'Much'], h: 'people là danh từ đếm được số nhiều → dùng Many.' },
+          { t: '[[wear]] red clothes at New Year because it', choices: ['wear', 'wearing'], h: 'Thiếu động từ chính chia ở hiện tại đơn theo chủ ngữ “Many people”.' },
+          { t: '[[is]] {{lucky}}. Children receive little {{red envelopes}} with money inside.', choices: ['is', 'has'], h: 'Trước tính từ “lucky” dùng động từ to be.' },
         ] },
 
       /* Mission 6 – Rev Ex 7 (p.31) turned into a Mystery Crossword Game! Vertical yellow word = AWESOME KID */
-      { id: '7', type: 'xword', cheer: 'Write the PAST SIMPLE of each irregular verb to unlock the secret yellow message! 🏆',
+      { id: '7', type: 'xword', cheer: 'Irregular verbs never take <b>-ed</b>! ✋',
         title: 'Game: past simple mystery crossword',
-        how: 'Write the past simple of these ten irregular verbs, one letter in each square. Then read the yellow column to unlock the secret message!',
+        how: 'Write the past simple of these irregular verbs. One letter in each square.',
         rows: [
           { q: 'come →',   pat: '____',   y: 1, key: 'came',   h: 'Quá khứ của come (đổi o thành a).' },
           { q: 'know →',   pat: '____',   y: 3, key: 'knew',   h: 'Quá khứ của know (đổi o thành e).' },

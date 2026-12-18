@@ -538,7 +538,18 @@ function chooseLine(e, t, k, choices){
     return `<span class="cbg">${(choices || e.choices).map(c => `<button type="button" class="cb" data-cb="${k}" data-i="${bi}" data-val="${esc(c)}">${esc(c)}</button>`).join('')}</span>`;
   }).join('');
 }
+// para (choose): cả đoạn văn liền như sách, nút chọn nằm ngay trong câu, đánh số (1), (2)…; p: true = sang đoạn mới
+// (cô 05/12: bài trong sách là đoạn văn thì giữ nguyên đoạn văn, không cắt thành câu rời)
+function exParaChoose(e){
+  const paras = [[]];
+  // mỗi item đúng 1 chỗ trống; số (n) + nhóm nút dính nhau (không xuống dòng giữa số và nút)
+  e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1), i = it.t.indexOf('[['), i2 = it.t.indexOf(']]', i) + 2;
+    if (it.p && j) paras.push([]);
+    paras[paras.length - 1].push(`${vt(it.t.slice(0, i))}<span class="pqi" data-qk="${k}"><span class="pnw"><b class="pnum">(${j + 1})</b>${chooseLine(e, it.t.slice(i, i2), k, it.choices)}</span>${vt(it.t.slice(i2))}<span class="fix pfix" id="fix-${k}"></span></span>`); });
+  return `<div class="rtext ptext pch">${e.paraTitle ? `<h3>${esc(e.paraTitle)}</h3>` : ''}${paras.map(p => `<p>${p.join(' ')}</p>`).join('')}</div>`;
+}
 function exChoose(e){
+  if (e.para) return exParaChoose(e);
   const rows = `${e.example ? `<div class="fli ex0 chi"><span class="cn">0</span><span>${chooseLine(e, e.example.t)}${e.example.a ? `<span class="rep">– ${vt(e.example.a)}</span>` : ''}</span></div>` : ''}
     ${e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
       return `<div class="qi fli chi" data-qk="${k}"><span class="cn">${j + 1}</span>${it.audio ? `<button type="button" class="wsnd" data-snd="audio/${it.audio}.mp3" aria-label="Listen">🔊</button>` : ''}<span>${chooseLine(e, it.t, k, it.choices)}${it.a ? `<span class="rep">– ${vt(it.a)}</span>` : ''}</span><div class="fix" id="fix-${k}"></div></div>`; }).join('')}`;
@@ -752,7 +763,7 @@ function paintNew(){
     $$(`[data-dz="${k}"]`).forEach(z => { const i = +z.dataset.i, v = ch[i] || ''; z.textContent = v; z.classList.toggle('on', !!v); z.disabled = !ed;
       z.classList.toggle('right', fin && okCh(keys[i], v)); z.classList.toggle('wrong', !!it2 && (fin || !ed) && !!v && !okCh(keys[i], v)); });
     mark($(`[data-qk="${k}"]`), k);
-    hint(k, plain(it.t.replace(/\[\[([^\]]+)\]\]/g, (_, x) => alts(x)[0])));
+    hint(k, e.para ? keys.map(x => alts(x)[0]).join(' / ') : plain(it.t.replace(/\[\[([^\]]+)\]\]/g, (_, x) => alts(x)[0])));
   }));
   // once: mỗi từ trong khung kéo thả dùng 1 lần → từ đã dùng mờ đi
   exOf('choose').filter(e => e.once).forEach(e => { const used = e.items.flatMap((it, j) => S.ch[e.id + '-' + (j + 1)] || []); $$(`#ex${e.id} .dgc`).forEach(c => c.classList.toggle('used', used.includes(c.dataset.dg))); });
@@ -1135,7 +1146,7 @@ function itemList(){
   exOf('pick').forEach(e => e.items.forEach((it, j) => { const tx = pickText(e, it, it.key);
     L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 1), q: it.q ? plain(it.q) : 'Tranh ' + (j + 1), correct: e.noLetter ? tx : it.key + (tx ? ' (' + tx + ')' : '') }); }));
   exOf('choose').forEach(e => e.items.forEach((it, j) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 1),
-    q: plain(it.t.replace(/\[\[[^\]]+\]\]/g, '____')), correct: blanksOf(it.t).map(x => alts(x)[0]).join(' / ') })));
+    q: /^\s*\[\[[^\]]+\]\]\s*$/.test(it.t) ? (it.choices || e.choices || []).join(' · ') : plain(it.t.replace(/\[\[[^\]]+\]\]/g, '____')), correct: blanksOf(it.t).map(x => alts(x)[0]).join(' / ') })));
   exOf('plural').forEach(e => {
     e.items.forEach((it, j) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 2), q: 'Hình ' + (j + 2) + ': số ít / số nhiều', correct: alts(it.s)[0] + ' / ' + alts(it.p)[0] }));
     if (e.puzzle) L.push({ sec: String(exNo(e)), k: e.id + '-w', n: 'Ô chữ', q: 'Chữ cái cuối ghép thành câu gì?', correct: e.puzzle.show });

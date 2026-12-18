@@ -596,7 +596,7 @@ body.retrying .how-vi{display:none}
 .pk.x{opacity:.35;text-decoration:line-through}
 @media (max-width:420px){.pko.lt{gap:4px}.pk.lt{padding:6px 0;border-width:2px}.pk.lt .pkl{font-size:16px}}
 /* chạm chọn much / many, some / any */
-.cbg{display:inline-flex;gap:4px;margin:0 3px;vertical-align:middle;line-height:1.2}
+.cbg{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:4px;margin:0 3px;vertical-align:middle;line-height:1.2}
 .cb{font:inherit;font-weight:800;font-size:15.5px;border:2px solid #b9a9ff;background:#fff;color:#3f2a9e;border-radius:10px;padding:2px 9px;cursor:pointer;box-shadow:0 2px 0 #cfc5ff}
 .cb.on{background:#7b5cff;border-color:#7b5cff;color:#fff;box-shadow:0 2px 0 #4b2fd0}
 .cb.right{background:#1fbf6a;border-color:#1fbf6a;color:#fff;box-shadow:0 2px 0 #137a43}
@@ -812,6 +812,7 @@ textarea.txt.note{width:100%;font-family:inherit;min-height:150px;font-size:17px
 .ptext p{line-height:2.15;margin:0 0 10px}
 .ptext .pnum{font-family:Nunito,sans-serif;color:#c2410c;font-size:14px;margin:0 2px 0 3px}
 .ptext input.txt.pfb{width:8em;max-width:46%;min-height:34px;padding:3px 8px;font-family:Nunito,sans-serif;font-size:16px;vertical-align:baseline}
+.pnw{white-space:nowrap}
 .pfix{display:inline;font-family:Nunito,sans-serif;font-size:14px;line-height:1.4;margin-left:4px}
 .pfix:empty{display:none}
 .pfix .again{display:inline}
