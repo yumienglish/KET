@@ -570,18 +570,23 @@ const lcIn = (k, p, label) => `<input class="lc" data-lc="${k}" data-p="${p}" ${
 function exXword(e){
   const g = xwGeo(e);
   const grid = e.rows.map((r, i) => { const k = e.id + '-' + (i + 1);
-    return `<div class="xwr" data-qk="${k}"><span class="xwn">${i + 1}</span>${Array.from({ length: g.w }, (_, c) => {
+    return `<div class="xwr" data-qk="${k}"><span class="xwn">${i + 1}</span>${r.q ? `<span class="xwl2">${esc(r.q)}</span>` : ''}${Array.from({ length: g.w }, (_, c) => {
       const p = c - g.off[i]; if (p < 0 || p >= r.pat.length) return '<span class="xwc no"></span>';
       const giv = r.pat[p] !== '_';
       return `<span class="xwc${c === g.Y ? ' y' : ''}${giv ? ' giv' : ''}" data-xw="${k}" data-p="${p}">${giv ? esc(r.pat[p]) : lcIn(k, p, `Word ${i + 1}, letter ${p + 1}`)}</span>`; }).join('')}</div>`; }).join('');
-  return `<div class="xwp">${e.pics.map(p => `<img src="img/${p}" alt="Food photos" loading="lazy">`).join('')}</div>
+  return `${e.pics && e.pics.length ? `<div class="xwp">${e.pics.map(p => `<img src="img/${p}" alt="Photos" loading="lazy">`).join('')}</div>` : ''}
     <div class="xw" id="xw-${e.id}">${grid}</div>
     <div class="xwfx">${e.rows.map((r, i) => `<div class="fix" id="fix-${e.id}-${i + 1}" data-n="${i + 1}"></div>`).join('')}</div>
     <div class="qi pzq" data-qk="${e.id}-w"><h3>🔐 ${vt(e.secret.how)}</h3><div class="pzw">${txtIn(e.id + '-w', 'Yellow word')}</div><div class="fix" id="fix-${e.id}-w"></div></div>`;
 }
-// Writing Part 6: định nghĩa → từ, chữ cái đầu có sẵn, mỗi chữ cái còn lại 1 ô
+// Writing Part 6: định nghĩa → từ, chữ cái đầu có sẵn, mỗi chữ cái còn lại 1 ô (hỗ trợ cụm 2 từ có dấu cách)
 const cellPat = it => it.pat || (it.key[0] + '_'.repeat(it.key.length - 1));
-const lcRow = (k, pat) => `<span class="lcs">${pat.split('').map((ch, p) => ch === '_' ? lcIn(k, p, 'Letter ' + (p + 1)) : `<span class="lcg">${esc(ch.toUpperCase())}</span>`).join('')}</span>`;
+const lcRow = (k, pat) => {
+  const cell = (ch, p) => ch === '_' ? lcIn(k, p, 'Letter ' + (p + 1)) : `<span class="lcg">${esc(ch.toUpperCase())}</span>`;
+  if (!pat.includes(' ')) return `<span class="lcs">${pat.split('').map(cell).join('')}</span>`;
+  let off = 0;
+  return `<span class="lcs mw">${pat.split(' ').map(w => { const s = off; off += w.length + 1; return `<span class="lcw">${w.split('').map((ch, i) => cell(ch, s + i)).join('')}</span>`; }).join('')}</span>`;
+};
 function exCells(e){
   const ex = e.example ? `<div class="fli ex0 cli"><span class="cn">0</span><span class="clq">${vt(e.example.q)}</span><span class="lcs">${e.example.key.split('').map(ch => `<span class="lcg">${esc(ch.toUpperCase())}</span>`).join('')}</span></div>` : '';
   return ex + e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
@@ -650,8 +655,8 @@ function patOf(k){
   const n = Number(k.slice(e.id.length + 1)) - 1;
   return e.type === 'xword' ? e.rows[n].pat : cellPat(e.items[n]);
 }
-const lcFull = k => { const w = S.t[k] || '', pat = patOf(k); return w.length === pat.length && !w.includes(' '); };
-const lcAns = k => { const w = S.t[k] || ''; return /[a-z]/i.test(w) && w.trim() ? w.toUpperCase().replace(/ /g, '_') : ''; };
+const lcFull = k => { const w = S.t[k] || '', pat = patOf(k); return w.length === pat.length && pat.split('').every((ch, p) => ch !== '_' || (w[p] && w[p] !== ' ')); };
+const lcAns = k => { const w = S.t[k] || '', pat = patOf(k); return /[a-z]/i.test(w) && w.trim() ? pat.split('').map((ch, p) => ch === ' ' ? ' ' : (w[p] && w[p] !== ' ' ? w[p].toUpperCase() : '_')).join('') : ''; };
 // gõ 1 chữ cái → ô sau; xoá ở ô trống → về ô trước
 const lcCells = k => $$(`input.lc[data-lc="${k}"]`);
 function lcSave(k){
@@ -1136,7 +1141,7 @@ function itemList(){
     if (e.puzzle) L.push({ sec: String(exNo(e)), k: e.id + '-w', n: 'Ô chữ', q: 'Chữ cái cuối ghép thành câu gì?', correct: e.puzzle.show });
   });
   exOf('xword').forEach(e => {
-    e.rows.forEach((r, i) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (i + 1), n: String(i + 1), q: 'Ô chữ hàng ' + (i + 1) + ' (' + r.pat + ')', correct: alts(r.key)[0] }));
+    e.rows.forEach((r, i) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (i + 1), n: String(i + 1), q: (r.q ? r.q + ' ' : 'Ô chữ hàng ' + (i + 1) + ' ') + '(' + r.pat + ')', correct: alts(r.key)[0] }));
     L.push({ sec: String(exNo(e)), k: e.id + '-w', n: 'Cột vàng', q: 'Từ trong cột vàng', correct: e.secret.show });
   });
   exOf('cells').forEach(e => e.items.forEach((it, j) => L.push({ sec: String(exNo(e)), k: e.id + '-' + (j + 1), n: String(j + 1), q: plain(it.q) + ' (' + cellPat(it) + ')', correct: it.key.toUpperCase() })));

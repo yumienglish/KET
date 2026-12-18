@@ -17,8 +17,9 @@ const OPEN_WEEK_SET = 5;
 // Mở tuần mới: đặt NEW_FROM = số tuần đầu tiên của đợt mới.
 // 11/12: tuần 6 (4.1) tự mở 0h 13/12 (sau buổi 12/12) → từ ngày đó đợt mới = tuần 6; trước đó vẫn là đợt 4–5.
 // 17/12: tuần 7 (4.2) tự mở 0h 20/12 (sau buổi 19/12) → từ ngày đó đợt mới = tuần 7.
-const NEW_FROM = Date.now() >= Date.parse('2026-12-20T00:00:00+07:00') ? 7 : Date.now() >= Date.parse('2026-12-13T00:00:00+07:00') ? 6 : 4;
-const OPEN_DATES = { 6: '2026-12-13', 7: '2026-12-20' };
+// 18/12: tuần 8 (Units 1–4 Revision) tự mở 0h 27/12 (sau buổi 26/12) → từ ngày đó đợt mới = tuần 8.
+const NEW_FROM = Date.now() >= Date.parse('2026-12-27T00:00:00+07:00') ? 8 : Date.now() >= Date.parse('2026-12-20T00:00:00+07:00') ? 7 : Date.now() >= Date.parse('2026-12-13T00:00:00+07:00') ? 6 : 4;
+const OPEN_DATES = { 6: '2026-12-13', 7: '2026-12-20', 8: '2026-12-27' };
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAom9bBpL0ms0VD7_bz5w691011llkFzttYSjKDyRyMCjLLeUZ4EZGGJLtLMFWuiV4sA/exec';
@@ -172,6 +173,19 @@ const VOCAB = {
   'cathedral':      { w: 'cathedral', ipa: '/kəˈθiːdrəl/', vi: 'nhà thờ lớn' },
   'art gallery':    { w: 'art gallery', ipa: '/ˈɑːt ˌɡæləri/', vi: 'phòng trưng bày tranh' },
   'half an hour':   { w: 'half an hour', ipa: '/ˌhɑːf ən ˈaʊə/', vi: 'nửa tiếng' },
+  // Tuần 8 – Units 1–4 Revision
+  'celebrate':      { w: 'celebrate', ipa: '/ˈselɪbreɪt/', vi: 'ăn mừng, kỷ niệm' },
+  'midnight':       { w: 'midnight', ipa: '/ˈmɪdnaɪt/', vi: 'nửa đêm (12 giờ đêm)' },
+  'new moon':       { w: 'new moon', ipa: '/ˌnjuː ˈmuːn/', vi: 'trăng non (ngày mùng 1 âm lịch)' },
+  'full moon':      { w: 'full moon', ipa: '/ˌfʊl ˈmuːn/', vi: 'trăng tròn (rằm)' },
+  'red envelopes':  { w: 'red envelopes', ipa: '/red ˈenvələʊps/', vi: 'phong bao lì xì đỏ' },
+  'sweet rice':     { w: 'sweet rice', ipa: '/swiːt raɪs/', vi: 'xôi ngọt, cơm nếp ngọt' },
+  'pocket':         { w: 'pocket', ipa: '/ˈpɒkɪt/', vi: 'túi quần, túi áo' },
+  'trainers':       { w: 'trainers', ipa: '/ˈtreɪnəz/', vi: 'giày thể thao' },
+  'medicines':      { w: 'medicines', ipa: '/ˈmedsənz/', vi: 'thuốc (chữa bệnh)' },
+  'supermarket':    { w: 'supermarket', ipa: '/ˈsuːpəmɑːkɪt/', vi: 'siêu thị' },
+  'lucky':          { w: 'lucky', ipa: '/ˈlʌki/', vi: 'may mắn' },
+  'dish':           { w: 'dish', ipa: '/dɪʃ/', vi: 'món ăn (cũng là đĩa)' },
 };
 
 /* ---------- BÀI HỌC THEO TUẦN ---------- */
@@ -928,6 +942,124 @@ const LESSONS = {
           { w: 'saw', b: 'see', h: 'Quá khứ của see, nằm dọc ↓' },
           { w: 'stayed', b: 'stay', h: 'Quá khứ của stay, nằm dọc ↓' },
         ] },
+    ],
+  },
+  /* ===== TUẦN 8 – Units 1–4 Revision (SB tr.30–31) + 2 game ôn tập (Word Scramble & Past Simple Mystery Crossword) + YumiFarm w8 ===== */
+  8: {
+    code: 'R1–4', title: 'Units 1–4 Revision', unit: 'Units 1–4 · Review & Games',
+    newWords: ['celebrate', 'midnight', 'new moon', 'full moon', 'red envelopes', 'sweet rice', 'pocket', 'trainers', 'medicines', 'lucky'],
+    grammar: `
+      <h4>1. Ôn nhanh Units 1–4</h4>
+      <ul>
+        <li><b>Hiện tại đơn (thói quen / sự thật):</b> <i>He/She/It + V-s/-es · Do/Does … + V? · don’t / doesn’t + V.</i></li>
+        <li><b>Trạng từ tần suất:</b> <i>always, usually, often, never</i> đứng trước động từ thường; riêng <b>Sometimes</b> có thể đứng đầu câu.</li>
+        <li><b>some / any · much / many:</b> <b>some</b> trong câu khẳng định và lời mời/xin (<i>Can I have some tea?</i>); <b>any</b> trong phủ định và câu hỏi. <b>much</b> + không đếm được, <b>many</b> + đếm được số nhiều.</li>
+        <li><b>a pair of …:</b> một đôi → tính là số ít: <i>How much <b>is</b> that pair of jeans?</i></li>
+      </ul>
+      <h4>2. Quá khứ đơn (đã xong trong quá khứ)</h4>
+      <ul>
+        <li><b>did / didn’t + V nguyên mẫu:</b> <i>They didn’t <b>buy</b> a hat. · Did he <b>write</b> a letter?</i></li>
+        <li><b>be quá khứ:</b> <i>I/He/She/It <b>was</b> · You/We/They <b>were</b>.</i></li>
+        <li><b>Giới từ thời gian:</b> <b>at</b> + giờ / <i>at midnight</i> · <b>on</b> + ngày/thứ · <b>in</b> + tháng/năm.</li>
+      </ul>`,
+    ex: [
+      /* Mission 1 – Rev Ex 2 (p.30): Odd one out (7 items + Example 0) */
+      { id: '2', type: 'choose', cheer: 'Look for the 3 words that belong to the same group! 🎯',
+        title: 'Game: odd one out',
+        how: 'Choose the word that is different from the other three.',
+        example: { t: 'sad · happy · pleased · [[green]]' },
+        items: [
+          { t: '[[small]]', choices: ['nice', 'small', 'boring', 'funny'], h: 'Ba từ kia là nhận xét về tính cách/cảm nhận; từ nào nói về kích thước?' },
+          { t: '[[friend]]', choices: ['interesting', 'popular', 'friend', 'strong'], h: 'Ba từ kia đều là tính từ; từ nào là danh từ chỉ người?' },
+          { t: '[[house]]', choices: ['shop', 'store', 'house', 'market'], h: 'Ba từ kia là nơi mua sắm; từ nào là nơi để ở?' },
+          { t: '[[coffee]]', choices: ['fish', 'meat', 'coffee', 'biscuits'], h: 'Ba từ kia là đồ ăn; từ nào là đồ uống?' },
+          { t: '[[onion]]', choices: ['onion', 'orange', 'apple', 'bananas'], h: 'Ba từ kia là trái cây; từ nào là rau củ?' },
+          { t: '[[chemist]]', choices: ['river', 'chemist', 'mountain', 'forest'], h: 'Ba từ kia là cảnh thiên nhiên; từ nào là cửa hàng?' },
+          { t: '[[clothes]]', choices: ['shampoo', 'clothes', 'make-up', 'soap'], h: 'Ba từ kia là đồ dùng phòng tắm / hiệu thuốc; từ nào là đồ mặc?' },
+        ] },
+
+      /* Mission 2 – Rev Ex 3 (p.30): Food & drink anagram scramble game (11 items + Example 0) */
+      { id: '3', type: 'cells', cheer: 'Count the letters and say the food word out loud! 🍕',
+        title: 'Game: food & drink scramble',
+        how: 'Put the letters in the right order to spell things you can eat and drink.',
+        example: { q: 'o m t t o a', key: 'tomato' },
+        items: [
+          { q: 'c k a n s', pat: '_____', key: 'snack', h: 'Bữa ăn nhẹ (5 chữ cái, bắt đầu bằng S).' },
+          { q: 't e a m', pat: '____', key: 'meat', h: 'Thịt (4 chữ cái, bắt đầu bằng M).' },
+          { q: 'k l m i', pat: '____', key: 'milk', h: 'Sữa (4 chữ cái, bắt đầu bằng M).' },
+          { q: 'c e j i u', pat: '_____', key: 'juice', h: 'Nước ép trái cây (5 chữ cái, bắt đầu bằng J).' },
+          { q: 'p e g a r', pat: '_____', key: 'grape', h: 'Quả nho (5 chữ cái, bắt đầu bằng G).' },
+          { q: 's h f i', pat: '____', key: 'fish', h: 'Cá (4 chữ cái, bắt đầu bằng F).' },
+          { q: 'r r c t a o', pat: '______', key: 'carrot', h: 'Củ cà rốt (6 chữ cái, bắt đầu bằng C).' },
+          { q: 'r b g r e u', pat: '______', key: 'burger', h: 'Bánh mì kẹp thịt (6 chữ cái, bắt đầu bằng B).' },
+          { q: 'o c o h l t a c e', pat: '_________', key: 'chocolate', h: 'Sô-cô-la (9 chữ cái, bắt đầu bằng C).' },
+          { q: 'o t p a o t', pat: '______', key: 'potato', h: 'Củ khoai tây (6 chữ cái, bắt đầu bằng P).' },
+          { q: 'n c e k h i c', pat: '_______', key: 'chicken', h: 'Thịt gà (7 chữ cái, bắt đầu bằng C).' },
+        ] },
+
+      /* Mission 3 – Rev Ex 4 (p.30): Cambridge KET Writing Part 6 (5 shops) */
+      { id: '4', type: 'cells', cheer: 'First letter is given – count the squares carefully! 🛍️',
+        title: 'Writing: where can you buy it?',
+        how: 'Read the descriptions of places where you can buy things. Write the word, one letter in each square.',
+        items: [
+          { q: 'People can buy fruit and vegetables here.', pat: 'm_____', key: 'market', h: 'Chợ (6 chữ cái, bắt đầu bằng M).' },
+          { q: 'This shop sells clothes, shoes, toys and lots of other things.', pat: 'd_________ s____', key: 'department store', h: 'Cửa hàng bách hoá (2 từ: 10 chữ + 5 chữ).' },
+          { q: 'This shop sells {{medicines}}.', pat: 'c______', key: 'chemist', h: 'Hiệu thuốc (7 chữ cái, bắt đầu bằng C).' },
+          { q: 'If you go here, you can buy most things.', pat: 's__________', key: 'supermarket', h: 'Siêu thị (11 chữ cái, bắt đầu bằng S).' },
+          { q: 'You can buy {{trainers}} here.', pat: 's_____ s___', key: 'sports shop', h: 'Cửa hàng đồ thể thao (2 từ: 6 chữ + 4 chữ).' },
+        ] },
+
+      /* Mission 4 – Rev Ex 5 (p.30): Mixed grammar Units 1–4 (10 items) */
+      { id: '5', type: 'choose', cheer: 'Check the time word and whether the noun is countable! 🧠',
+        title: 'Grammar: Units 1–4 quick check',
+        how: 'Choose the correct word to complete each sentence.',
+        items: [
+          { t: 'Can I have [[some]] cake, please?', choices: ['any', 'some'], h: 'Câu nhờ/xin lịch sự (“Can I have … please?”) dùng some.' },
+          { t: 'How [[much]] money do you have in your {{pocket}}?', choices: ['much', 'many'], h: 'money là danh từ không đếm được.' },
+          { t: 'How much [[is]] the pair of blue {{trainers}}?', choices: ['is', 'are'], h: '“the pair” (một đôi) là số ít!' },
+          { t: 'I haven’t got [[any]] food.', choices: ['any', 'some'], h: 'Câu phủ định (haven’t got) dùng any.' },
+          { t: '[[Does]] he like eating at restaurants?', choices: ['Does', 'Do'], h: 'Chủ ngữ “he” đi với trợ động từ nào ở hiện tại đơn?' },
+          { t: '[[Sometimes]] I go to a party on New Year’s Eve.', choices: ['Sometimes', 'Always'], h: 'Chỉ có “Sometimes” được đứng ở đầu câu.' },
+          { t: 'Lisa [[doesn’t]] make a special cake for her birthday.', choices: ['doesn’t', 'don’t'], h: 'Lisa = she → trợ động từ phủ định nào?' },
+          { t: 'I didn’t [[go]] shopping at the weekend.', choices: ['went', 'go'], h: 'Sau didn’t, động từ luôn ở dạng nguyên mẫu.' },
+          { t: '[[Did]] Skookum Jim find gold?', choices: ['Did', 'Have'], h: 'Câu hỏi quá khứ đơn với động từ thường “find” dùng Did.' },
+          { t: 'When did he [[return]] to Rabbit Creek?', choices: ['return', 'returned'], h: 'Đã có “did” trong câu hỏi → động từ giữ nguyên mẫu.' },
+        ] },
+
+      /* Mission 5 – Rev Ex 6 (p.31): Reading & Grammar – Chinese New Year (10 items + dragon photo) */
+      { id: '6', type: 'choose', photo: 'w8/cny.jpg', cheer: 'This article describes a yearly tradition – present simple! 🐉',
+        title: 'Reading: Chinese New Year',
+        how: 'Read this article about Chinese New Year and choose the correct word for 1–10.',
+        items: [
+          { t: 'Chinese New Year [[starts]] with the {{new moon}} on the first day of the New Year and ends on the {{full moon}} 15 days later.', choices: ['starts', 'start'], h: 'Chinese New Year = it → động từ hiện tại đơn thêm -s.' },
+          { t: 'Chinese New Year is on [[a]] different date each year. New Year’s Eve and New Year’s Day are when families {{celebrate}} together.', choices: ['a', 'the'], h: 'Mỗi năm một ngày khác nhau (chưa xác định) → mạo từ a.' },
+          { t: 'People [[make]] large amounts of food…', choices: ['make', 'makes'], h: 'People là danh từ số nhiều → động từ giữ nguyên.' },
+          { t: '…for [[their]] family and friends.', choices: ['his', 'their'], h: 'People (họ) → tính từ sở hữu “của họ”.' },
+          { t: 'On New Year’s Day they [[eat]] a {{dish}} of vegetables, called jai. Other foods include a whole fish, chicken and noodles.', choices: ['ate', 'eat'], h: 'Tập tục hằng năm → hiện tại đơn.' },
+          { t: 'For [[some]] people in South China the favourite dish is {{sweet rice}}.', choices: ['some', 'any'], h: 'Câu khẳng định → dùng some.' },
+          { t: 'People clean their houses before New Year’s Day. On New Year’s Eve there are {{fireworks}} and [[at]] {{midnight}} everyone opens every door and window to say goodbye to the old year.', choices: ['at', 'on'], h: 'Cụm cố định: at midnight (vào lúc nửa đêm).' },
+          { t: '[[Many]] people…', choices: ['Many', 'Much'], h: 'people là danh từ đếm được số nhiều → dùng Many.' },
+          { t: '…[[wear]] red clothes at New Year…', choices: ['wear', 'wearing'], h: 'Thiếu động từ chính chia ở hiện tại đơn theo chủ ngữ “Many people”.' },
+          { t: '…because it [[is]] {{lucky}}. Children receive little {{red envelopes}} with money inside.', choices: ['is', 'has'], h: 'Trước tính từ “lucky” dùng động từ to be.' },
+        ] },
+
+      /* Mission 6 – Rev Ex 7 (p.31) turned into a Mystery Crossword Game! Vertical yellow word = AWESOME KID */
+      { id: '7', type: 'xword', cheer: 'Write the PAST SIMPLE of each irregular verb to unlock the secret yellow message! 🏆',
+        title: 'Game: past simple mystery crossword',
+        how: 'Write the past simple of these ten irregular verbs, one letter in each square. Then read the yellow column to unlock the secret message!',
+        rows: [
+          { q: 'come →',   pat: '____',   y: 1, key: 'came',   h: 'Quá khứ của come (đổi o thành a).' },
+          { q: 'know →',   pat: '____',   y: 3, key: 'knew',   h: 'Quá khứ của know (đổi o thành e).' },
+          { q: 'leave →',  pat: '____',   y: 1, key: 'left',   h: 'Quá khứ của leave (4 chữ cái, bắt đầu bằng L).' },
+          { q: 'sell →',   pat: '____',   y: 0, key: 'sold',   h: 'Quá khứ của sell (vần với told).' },
+          { q: 'find →',   pat: '_____',  y: 1, key: 'found',  h: 'Quá khứ của find (5 chữ cái, bắt đầu bằng F).' },
+          { q: 'become →', pat: '______', y: 4, key: 'became', h: 'Quá khứ của become (giống come → came).' },
+          { q: 'go →',     pat: '____',   y: 1, key: 'went',   h: 'Quá khứ của go (4 chữ cái, bắt đầu bằng W).' },
+          { q: 'take →',   pat: '____',   y: 3, key: 'took',   h: 'Quá khứ của take (4 chữ cái, có hai chữ o).' },
+          { q: 'build →',  pat: '_____',  y: 2, key: 'built',  h: 'Quá khứ của build (đổi d thành t).' },
+          { q: 'tell →',   pat: '____',   y: 3, key: 'told',   h: 'Quá khứ của tell (vần với sold).' },
+        ],
+        secret: { how: 'Read the yellow squares from top to bottom! What is the 2-word secret message?', key: 'awesome kid', show: 'AWESOME KID', h: 'Đọc từ trên xuống theo cột màu vàng (2 từ: 7 chữ + 3 chữ).' } },
     ],
   },
 };

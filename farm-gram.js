@@ -12,6 +12,7 @@ const FARM_POINTS = {
   freq: { w: 5, name: 'How often?', tip: 'always 100% · usually · often · sometimes · never 0%. Đứng trước động từ thường, sau am / is / are.' },
   past: { w: 6, name: 'Past simple', tip: 'Có quy tắc: thêm -ed · bất quy tắc: học thuộc (go → went) · be: was / were · Phủ định: didn’t + V · Câu hỏi: Did … + V?' },
   pastq: { w: 7, name: 'Past questions', tip: '(Wh-) + did + chủ ngữ + V nguyên mẫu? · Trả lời ngắn: Yes, she did. / No, she didn’t. · … ago = cách đây.' },
+  rev14: { w: 8, name: 'Units 1–4 Mix', tip: 'Ôn tổng hợp Units 1–4: hiện tại đơn vs quá khứ đơn, some/any, much/many, a pair of + is, trạng từ tần suất và động từ bất quy tắc.' },
   pl:   { w: 3, name: 'Plurals', tip: 'Thêm -s · -s/-ss/-sh/-ch/-x/-o → -es · phụ âm + y → -ies · bất quy tắc: child → children, foot → feet, woman → women.' },
 };
 const FARM_GRAM = [
@@ -143,4 +144,15 @@ const FARM_GRAM = [
   ['pastq', 'Did they like the park? No, they didn’t.', 'didn’t', ['don’t', 'weren’t']],
   ['pastq', 'We moved here two years ago.', 'ago', ['last', 'before']],
   ['pastq', 'She didn’t come to school last Monday.', 'come', ['came', 'comes']],
+  // W8 – Units 1–4 Revision Mix (kèm bẫy chia thì hiện tại / quá khứ từ Ex 8 p.31)
+  ['rev14', 'I telephoned you yesterday. Where were you?', 'were', ['are', 'was']],
+  ['rev14', 'Did you get any new shoes in town?', 'get', ['got', 'getting']],
+  ['rev14', 'What do you think of my new trainers?', 'do', ['did', 'are']],
+  ['rev14', 'How much is this pair of blue trainers?', 'is', ['are', 'am']],
+  ['rev14', 'Sometimes I go to a party on New Year’s Eve.', 'Sometimes', ['Always', 'Never']],
+  ['rev14', 'They looked blue inside the shop, but they are green!', 'looked', ['look', 'looking']],
+  ['rev14', 'Were those new shoes expensive?', 'Were', ['Did', 'Are']],
+  ['rev14', 'I got these shoes in the sale yesterday.', 'got', ['get', 'getted']],
+  ['rev14', 'We didn’t go shopping at the weekend.', 'go', ['went', 'going']],
+  ['rev14', 'Skookum Jim became very rich in 1896.', 'became', ['become', 'becomed']],
 ].map(([pt, s, g, x], i) => ({ id: 'k' + i, pt, s, g, x }));
