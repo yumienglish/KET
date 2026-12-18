@@ -485,7 +485,8 @@ function exFill(e){
   if (e.para) return exParaFill(e);
   const rows =`${e.example ? `<div class="fli ex0"><span class="cn">0</span><span>${fillLine(e.example)}</span></div>` : ''}
       ${e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
-        if (it.who) return `<div class="qi dlg" data-qk="${k}">${(it.pre || []).map(dlLine).join('')}
+        // who: '' = cùng người nói tiếp (lượt lời có nhiều chỗ trống → mỗi chỗ trống 1 dòng, ô tên để trống)
+        if (it.who != null) return `<div class="qi dlg" data-qk="${k}">${(it.pre || []).map(dlLine).join('')}
           <div class="dl dlq"><b class="spk">${esc(it.who)}</b><span><span class="cn sm">${j + 1}</span> ${fillLine(it.t, k)}</span></div><div class="fix" id="fix-${k}"></div></div>`;
         return `<div class="qi fli" data-qk="${k}"><span class="cn">${j + 1}</span><span>${fillLine(it.t, k)}</span><div class="fix" id="fix-${k}"></div></div>`; }).join('')}
       ${e.after ? `<div class="dla">${e.after.map(dlLine).join('')}</div>` : ''}`;
@@ -922,7 +923,7 @@ function buildLesson(){
   // ô chữ cái: gõ 1 chữ → nhảy ô sau; chạm vào ô thì chọn sẵn chữ cũ để gõ đè
   $('#app').addEventListener('input', ev => { if (ev.target.matches && ev.target.matches('input.lc')) lcInput(ev.target); });
   $('#app').addEventListener('keydown', ev => { if (ev.target.matches && ev.target.matches('input.lc')) lcKey(ev); });
-  $('#app').addEventListener('focusin', ev => { if (ev.target.matches && ev.target.matches('input.lc')) setTimeout(() => { try { ev.target.select(); } catch (e) {} }, 0); });
+  $('#app').addEventListener('focusin', ev => { if (ev.target.matches && ev.target.matches('input.lc')) setTimeout(() => { try { if (document.activeElement === ev.target) ev.target.select(); } catch (e) {} }, 0); }); // select() kéo focus về: chỉ chọn khi ô vẫn đang được focus (gõ nhanh, ô đã nhảy sang ô sau → chữ rơi sai ô)
   bindDrag(); bindWsq();
   // chạm tranh / chọn lý do hay nhất
   $('#app').addEventListener('click', ev => {

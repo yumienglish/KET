@@ -1060,6 +1060,35 @@ const LESSONS = {
           { q: 'tell →',   pat: '____',   y: 3, key: 'told',   h: 'Quá khứ của tell (vần với sold).' },
         ],
         secret: { how: 'Read the yellow squares from top to bottom! What is the 2-word secret message?', key: 'awesome kid', show: 'AWESOME KID', h: 'Đọc từ trên xuống theo cột màu vàng (2 từ: 7 chữ + 3 chữ).' } },
+
+      /* Mission 7 – Rev Ex 8 (p.31): hội thoại Jenny–Sam, chia động từ (đáp án sách: 1 are (ví dụ) 2 am/'m 3 telephoned 4 were 5 needed 6 went 7 Did you get
+         8 do you think 9 'm/am not 10 like 11 Are 12 are/'re 13 looked 14 took 15 saw 16 were 17 Were 18 look 19 got 20 were).
+         Lượt lời nhiều chỗ trống → mỗi chỗ trống 1 dòng (who: '' = cùng người nói). Nhận thêm 18 looked, 20 are/'re (đều đúng ngữ pháp). Thêm 19/12 (cô duyệt tự động). */
+      { id: '8', type: 'fill', wide: true, cheer: 'Look for <b>yesterday</b> and <b>now</b> – past or present? ⏰',
+        title: 'Grammar: Jenny’s new shoes',
+        how: 'Read the conversation. Put the verbs into the correct tense.',
+        example: 'Jenny: Hi Sam! How [[are]] (be) you?',
+        items: [
+          { who: 'Sam', t: 'I [[am|’m]] (be) fine, thanks, Jenny.', h: 'Chủ ngữ I, nói về bây giờ.' },
+          { who: '', t: 'I [[telephoned]] (telephone) you yesterday.', h: 'Có “yesterday” → quá khứ, động từ có quy tắc.' },
+          { who: '', t: 'Where [[were]] (be) you?', h: 'Hỏi về hôm qua; chủ ngữ you → be quá khứ là gì?' },
+          { who: 'Jenny', t: 'I [[needed]] (need) some new shoes', h: 'Jenny kể chuyện hôm qua → quá khứ.' },
+          { who: '', t: 'so I [[went]] (go) shopping in town.', h: 'go là động từ bất quy tắc.' },
+          { who: 'Sam', t: '[[Did you get]] (you / get) any?', h: 'Câu hỏi quá khứ: trợ động từ + you + V nguyên mẫu.' },
+          { who: 'Jenny', t: 'Yes, look. What [[do you think]] (you / think) of them?', h: 'Hỏi ý kiến bây giờ → câu hỏi hiện tại đơn.' },
+          { who: 'Sam', t: 'Oh, I [[’m not|am not]] (not be) sure', h: 'Bây giờ; I + be phủ định.' },
+          { who: '', t: 'that I [[like]] (like) the colour.', h: 'Sở thích bây giờ, chủ ngữ I.' },
+          { who: '', t: '[[Are]] (be) they blue?', h: 'Câu hỏi về màu bây giờ, chủ ngữ they.' },
+          { who: 'Jenny', t: 'No, they [[are|’re]] (be) green!', h: 'Màu thật của đôi giày bây giờ.' },
+          { who: '', t: 'They [[looked]] (look) blue inside the shop,', h: 'Lúc ở trong cửa hàng (đã qua) → quá khứ.' },
+          { who: '', t: 'but when I [[took]] (take) them outside the shop', h: 'take là động từ bất quy tắc.' },
+          { who: '', t: 'I [[saw]] (see) that they', h: 'see là động từ bất quy tắc.' },
+          { who: '', t: '[[were]] (be) green.', h: 'Kể lại lúc đó → be quá khứ, chủ ngữ they.' },
+          { who: 'Sam', t: '[[Were]] (be) they expensive?', h: 'Hỏi về lúc mua (đã qua), chủ ngữ they.' },
+          { who: '', t: 'They [[look|looked]] (look) very expensive to me.', h: 'Sam đang nhìn đôi giày bây giờ.' },
+          { who: 'Jenny', t: 'No, I [[got]] (get) them {{in the sale}}.', h: 'get là động từ bất quy tắc.' },
+          { who: 'Sam', t: 'You [[were|are|’re]] (be) lucky!', h: 'Chủ ngữ you; Jenny đã may mắn khi mua.' },
+        ] },
     ],
   },
 };
