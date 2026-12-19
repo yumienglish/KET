@@ -18,8 +18,8 @@ const OPEN_WEEK_SET = 5;
 // 11/12: tuần 6 (4.1) tự mở 0h 13/12 (sau buổi 12/12) → từ ngày đó đợt mới = tuần 6; trước đó vẫn là đợt 4–5.
 // 17/12: tuần 7 (4.2) tự mở 0h 20/12 (sau buổi 19/12) → từ ngày đó đợt mới = tuần 7.
 // 18/12: tuần 8 (Units 1–4 Revision) tự mở 0h 27/12 (sau buổi 26/12) → từ ngày đó đợt mới = tuần 8.
-const NEW_FROM = Date.now() >= Date.parse('2026-12-27T00:00:00+07:00') ? 8 : Date.now() >= Date.parse('2026-12-20T00:00:00+07:00') ? 7 : Date.now() >= Date.parse('2026-12-13T00:00:00+07:00') ? 6 : 4;
-const OPEN_DATES = { 6: '2026-12-13', 7: '2026-12-20', 8: '2026-12-27' };
+const NEW_FROM = Date.now() >= Date.parse('2026-12-27T00:00:00+07:00') ? 8 : Date.now() >= Date.parse('2026-12-19T00:00:00+07:00') ? 7 : Date.now() >= Date.parse('2026-12-13T00:00:00+07:00') ? 6 : 4;
+const OPEN_DATES = { 6: '2026-12-13', 7: '2026-12-19', 8: '2026-12-27' };
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAom9bBpL0ms0VD7_bz5w691011llkFzttYSjKDyRyMCjLLeUZ4EZGGJLtLMFWuiV4sA/exec';
