@@ -1423,7 +1423,7 @@ async function guard1(left, total){
     await modal(`⏱️ ${tease('early', { m: m < 1 ? 'chưa tới 1' : m, n: total, r: Math.ceil(MIN_MINUTES - mins) })}`, '', 'OK, I’ll check again 🧐');
     return false;
   }
-  const go = await modal(left ? `<b>${left} questions</b> are still empty.<br>Submit anyway?<small>Em còn ${left} câu chưa làm. Em chắc chắn muốn nộp bài cho cô?</small>` : 'Have you checked everything?<br>Submit to your teacher?<small>Em đã kiểm tra kĩ chưa? Nộp bài cho cô nhé?</small>', 'Submit', 'Keep working ✏️');
+  const go = await modal(left ? `<b>${left} question${left > 1 ? 's' : ''}</b> ${left > 1 ? 'are' : 'is'} still empty.<br>Submit anyway?<small>Em còn ${left} câu chưa làm. Em chắc chắn muốn nộp bài cho cô?</small>` : 'Have you checked everything?<br>Submit to your teacher?<small>Em đã kiểm tra kĩ chưa? Nộp bài cho cô nhé?</small>', 'Submit', 'Keep working ✏️');
   return go && S.phase === 'work';
 }
 // Lần 2: phải sửa ít nhất 1 câu sai
