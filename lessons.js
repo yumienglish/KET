@@ -1084,7 +1084,7 @@ const LESSONS = {
           { who: '', t: 'but when I [[took]] (take) them outside the shop', h: 'take là động từ bất quy tắc.' },
           { who: '', t: 'I [[saw]] (see) that they', h: 'see là động từ bất quy tắc.' },
           { who: '', t: '[[were]] (be) green.', h: 'Kể lại lúc đó → be quá khứ, chủ ngữ they.' },
-          { who: 'Sam', t: '[[Were]] (be) they expensive?', h: 'Hỏi về lúc mua (đã qua), chủ ngữ they.' },
+          { who: 'Sam', t: '[[Were|Are]] (be) they expensive?', h: 'Hỏi về lúc mua (đã qua), chủ ngữ they.' },
           { who: '', t: 'They [[look|looked]] (look) very expensive to me.', h: 'Sam đang nhìn đôi giày bây giờ.' },
           { who: 'Jenny', t: 'No, I [[got]] (get) them {{in the sale}}.', h: 'get là động từ bất quy tắc.' },
           { who: 'Sam', t: 'You [[were|are|’re]] (be) lucky!', h: 'Chủ ngữ you; Jenny đã may mắn khi mua.' },
