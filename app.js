@@ -474,15 +474,25 @@ const tapWords = t => plain(t.replace(/\[\[[^\]]+\]\]/g, ' ____ ')).split(/(\s+)
 const dlLine = l => `<div class="dl"><b class="spk">${esc(l[0])}</b><span>${vt(l[1])}</span></div>`;
 // para: cả đoạn văn liền như trong sách, chỗ trống đánh số (1), (2)… ngay trong câu; p: true = sang đoạn mới
 const paraSeg = (t, k, n) => t.split(/\[\[([^\]]+)\]\]/).map((p, i) => i % 2
-  ? `<b class="pnum">(${n})</b>${k ? txtIn(k, 'Blank ' + n, 'fb pfb') : `<span class="exv">${esc(p)}</span>`}` : vt(p)).join('');
+  ? `<span class="pnw"><b class="pnum">(${n})</b>${k ? txtIn(k, 'Blank ' + n, 'fb pfb') : `<span class="exv">${esc(p)}</span>`}</span>` : vt(p)).join('');
 function exParaFill(e){
   const segs = [{ html: paraSeg(e.example, null, 0) }].concat(e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
     return { p: it.p, html: `<span class="pqi" data-qk="${k}">${paraSeg(it.t, k, j + 1)}<span class="fix pfix" id="fix-${k}"></span></span>` }; }));
   const paras = [[]]; segs.forEach(s => { if (s.p) paras.push([]); paras[paras.length - 1].push(s.html); });
   return `<div class="rtext ptext">${e.paraTitle ? `<h3>${esc(e.paraTitle)}</h3>` : ''}${paras.map(p => `<p>${p.join(' ')}</p>`).join('')}</div>`;
 }
+// chat: hội thoại dạng khung chat – mỗi lượt lời 1 bong bóng, chỗ trống nằm ngay trong câu; who: '' = nói tiếp trong bong bóng trước
+function exChatFill(e){
+  const turns = [], add = (who, html) => { if (who || !turns.length) turns.push({ who, h: [] }); turns[turns.length - 1].h.push(html); };
+  if (e.example){ const m = e.example.match(/^([^:]+):\s*([\s\S]*)$/); add(m[1], paraSeg(m[2], null, 0)); }
+  e.items.forEach((it, j) => { const k = e.id + '-' + (j + 1);
+    add(it.who, `<span class="pqi" data-qk="${k}">${paraSeg(it.t, k, j + 1)}<span class="fix pfix" id="fix-${k}"></span></span>`); });
+  const left = turns[0].who;
+  return `<div class="chat ptext">${turns.map(t => `<div class="ct${t.who === left ? '' : ' me'}"><b class="ctn">${esc(t.who)}</b><div class="ctb">${t.h.join(' ')}</div></div>`).join('')}</div>`;
+}
 function exFill(e){
   if (e.para) return exParaFill(e);
+  if (e.chat) return exChatFill(e);
   const rows =`${e.example ? `<div class="fli ex0"><span class="cn">0</span><span>${fillLine(e.example)}</span></div>` : ''}
       ${e.items.map((it, j) => { const k = e.id + '-' + (j + 1);
         // who: '' = cùng người nói tiếp (lượt lời có nhiều chỗ trống → mỗi chỗ trống 1 dòng, ô tên để trống)
@@ -589,7 +599,7 @@ function exXword(e){
   return `${e.pics && e.pics.length ? `<div class="xwp">${e.pics.map(p => `<img src="img/${p}" alt="Photos" loading="lazy">`).join('')}</div>` : ''}
     <div class="xw" id="xw-${e.id}">${grid}</div>
     <div class="xwfx">${e.rows.map((r, i) => `<div class="fix" id="fix-${e.id}-${i + 1}" data-n="${i + 1}"></div>`).join('')}</div>
-    <div class="qi pzq" data-qk="${e.id}-w"><h3>🔐 ${vt(e.secret.how)}</h3><div class="pzw">${txtIn(e.id + '-w', 'Yellow word')}</div><div class="fix" id="fix-${e.id}-w"></div></div>`;
+    <div class="qi pzq" data-qk="${e.id}-w"><h3>🔐 ${vt(e.secret.how)}</h3>${e.secret.vi ? `<p class="how-vi">${esc(e.secret.vi)}</p>` : ''}<div class="pzw">${txtIn(e.id + '-w', 'Yellow word')}</div><div class="fix" id="fix-${e.id}-w"></div></div>`;
 }
 // Writing Part 6: định nghĩa → từ, chữ cái đầu có sẵn, mỗi chữ cái còn lại 1 ô (hỗ trợ cụm 2 từ có dấu cách)
 const cellPat = it => it.pat || (it.key[0] + '_'.repeat(it.key.length - 1));

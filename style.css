@@ -862,3 +862,12 @@ span.swb{cursor:default}
 .wqt{background:#fff4d1;border-radius:999px;padding:4px 12px;font-size:16px}.wqt.wqt0{background:#e2f2ff}
 .wqrs{margin-top:12px}.wqi .wqa{font-size:17px;margin-left:10px}
 @media (max-width:420px){.wqg{padding:6px;gap:2px}.wq{font-size:17px;border-radius:6px}}
+/* 27/12 tuần 8: hội thoại dạng khung chat (fill + chat) */
+.chat{display:flex;flex-direction:column;gap:12px;background:#f3f0ff;border-radius:18px;padding:14px}
+.ct{max-width:86%;align-self:flex-start}
+.ct.me{align-self:flex-end}
+.ctn{display:block;font-size:15px;color:#5b3df5;margin:0 0 3px 12px}
+.ct.me .ctn{text-align:right;color:#c2410c;margin:0 12px 3px 0}
+.ctb{background:#fff;border:2px solid #d9d0ff;border-radius:4px 18px 18px 18px;padding:8px 14px;font-size:19.5px;line-height:2.15}
+.ct.me .ctb{background:#fff6e8;border-color:#ffd9a8;border-radius:18px 4px 18px 18px}
+@media (max-width:520px){.chat{padding:10px 8px}.ct{max-width:95%}.ctb{font-size:18px;padding:6px 11px}}

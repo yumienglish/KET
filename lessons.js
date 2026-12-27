@@ -978,26 +978,7 @@ const LESSONS = {
           { t: '[[clothes]]', choices: ['shampoo', 'clothes', 'make-up', 'soap'], h: 'Ba từ kia là đồ dùng phòng tắm / hiệu thuốc; từ nào là đồ mặc?' },
         ] },
 
-      /* Mission 2 – Rev Ex 3 (p.30): Food & drink anagram scramble game (11 items + Example 0) */
-      { id: '3', type: 'cells', cheer: 'Count the letters and say the food word out loud! 🍕',
-        title: 'Game: food & drink scramble',
-        how: 'Put the letters in the right order to spell things you can eat and drink.',
-        example: { q: 'o m t t o a', key: 'tomato' },
-        items: [
-          { q: 'c k a n s', pat: '_____', key: 'snack', h: 'Bữa ăn nhẹ (5 chữ cái, bắt đầu bằng S).' },
-          { q: 't e a m', pat: '____', key: 'meat', h: 'Thịt (4 chữ cái, bắt đầu bằng M).' },
-          { q: 'k l m i', pat: '____', key: 'milk', h: 'Sữa (4 chữ cái, bắt đầu bằng M).' },
-          { q: 'c e j i u', pat: '_____', key: 'juice', h: 'Nước ép trái cây (5 chữ cái, bắt đầu bằng J).' },
-          { q: 'p e g a r', pat: '_____', key: 'grape', h: 'Quả nho (5 chữ cái, bắt đầu bằng G).' },
-          { q: 's h f i', pat: '____', key: 'fish', h: 'Cá (4 chữ cái, bắt đầu bằng F).' },
-          { q: 'r r c t a o', pat: '______', key: 'carrot', h: 'Củ cà rốt (6 chữ cái, bắt đầu bằng C).' },
-          { q: 'r b g r e u', pat: '______', key: 'burger', h: 'Bánh mì kẹp thịt (6 chữ cái, bắt đầu bằng B).' },
-          { q: 'o c o h l t a c e', pat: '_________', key: 'chocolate', h: 'Sô-cô-la (9 chữ cái, bắt đầu bằng C).' },
-          { q: 'o t p a o t', pat: '______', key: 'potato', h: 'Củ khoai tây (6 chữ cái, bắt đầu bằng P).' },
-          { q: 'n c e k h i c', pat: '_______', key: 'chicken', h: 'Thịt gà (7 chữ cái, bắt đầu bằng C).' },
-        ] },
-
-      /* Mission 3 – Rev Ex 4 (p.30): Cambridge KET Writing Part 6 (5 shops) */
+      /* Mission 2 – Rev Ex 4 (p.30): Cambridge KET Writing Part 6 (5 shops) */
       { id: '4', type: 'cells', cheer: 'First letter is given – count the squares carefully! 🛍️',
         title: 'Writing: where can you buy it?',
         how: 'Read the descriptions of places where you can buy things. Write the word, one letter in each square.',
@@ -1009,7 +990,7 @@ const LESSONS = {
           { q: 'You can buy {{trainers}} here.', pat: 's_____ s___', key: 'sports shop', h: 'Cửa hàng đồ thể thao (2 từ: 6 chữ + 4 chữ).' },
         ] },
 
-      /* Mission 4 – Rev Ex 5 (p.30): Mixed grammar Units 1–4 (10 items) */
+      /* Mission 3 – Rev Ex 5 (p.30): Mixed grammar Units 1–4 (10 items) */
       { id: '5', type: 'choose', cheer: 'Check the time word and whether the noun is countable! 🧠',
         title: 'Grammar: Units 1–4 quick check',
         how: 'Choose the correct word to complete each sentence.',
@@ -1026,7 +1007,7 @@ const LESSONS = {
           { t: 'When did he [[return]] to Rabbit Creek?', choices: ['return', 'returned'], h: 'Đã có “did” trong câu hỏi → động từ giữ nguyên mẫu.' },
         ] },
 
-      /* Mission 5 – Rev Ex 6 (p.31): Reading & Grammar – Chinese New Year (10 items + dragon photo) */
+      /* Mission 4 – Rev Ex 6 (p.31): Reading & Grammar – Chinese New Year (10 items + dragon photo) */
       { id: '6', type: 'choose', para: true, photo: 'w8/cny.jpg', cheer: 'This article describes a yearly tradition – present simple! 🐉',
         title: 'Reading: Chinese New Year',
         how: 'Read this article about Chinese New Year and choose the correct word for 1–10.',
@@ -1043,10 +1024,11 @@ const LESSONS = {
           { t: '[[is]] {{lucky}}. Children receive little {{red envelopes}} with money inside.', choices: ['is', 'has'], h: 'Trước tính từ “lucky” dùng động từ to be.' },
         ] },
 
-      /* Mission 6 – Rev Ex 7 (p.31) turned into a Mystery Crossword Game! Vertical yellow word = AWESOME KID */
+      /* Mission 5 – Rev Ex 7 (p.31) turned into a Mystery Crossword Game! Vertical yellow word = AWESOME KID */
       { id: '7', type: 'xword', cheer: 'Irregular verbs never take <b>-ed</b>! ✋',
         title: 'Game: past simple mystery crossword',
         how: 'Write the past simple of these irregular verbs. One letter in each square.',
+        vi: 'Viết dạng quá khứ đơn của các động từ bất quy tắc sau. Mỗi ô một chữ cái.',
         rows: [
           { q: 'come →',   pat: '____',   y: 1, key: 'came',   h: 'Quá khứ của come (đổi o thành a).' },
           { q: 'know →',   pat: '____',   y: 3, key: 'knew',   h: 'Quá khứ của know (đổi o thành e).' },
@@ -1059,12 +1041,12 @@ const LESSONS = {
           { q: 'build →',  pat: '_____',  y: 2, key: 'built',  h: 'Quá khứ của build (đổi d thành t).' },
           { q: 'tell →',   pat: '____',   y: 3, key: 'told',   h: 'Quá khứ của tell (vần với sold).' },
         ],
-        secret: { how: 'Read the yellow squares from top to bottom! What is the 2-word secret message?', key: 'awesome kid', show: 'AWESOME KID', h: 'Đọc từ trên xuống theo cột màu vàng (2 từ: 7 chữ + 3 chữ).' } },
+        secret: { how: 'Read the yellow squares from top to bottom! What is the 2-word secret message?', vi: 'Đọc các ô vàng từ trên xuống. Mật mã gồm 2 từ là gì?', key: 'awesome kid', show: 'AWESOME KID', h: 'Đọc từ trên xuống theo cột màu vàng (2 từ: 7 chữ + 3 chữ).' } },
 
-      /* Mission 7 – Rev Ex 8 (p.31): hội thoại Jenny–Sam, chia động từ (đáp án sách: 1 are (ví dụ) 2 am/'m 3 telephoned 4 were 5 needed 6 went 7 Did you get
+      /* Mission 6 – Rev Ex 8 (p.31): hội thoại Jenny–Sam, chia động từ (đáp án sách: 1 are (ví dụ) 2 am/'m 3 telephoned 4 were 5 needed 6 went 7 Did you get
          8 do you think 9 'm/am not 10 like 11 Are 12 are/'re 13 looked 14 took 15 saw 16 were 17 Were 18 look 19 got 20 were).
-         Lượt lời nhiều chỗ trống → mỗi chỗ trống 1 dòng (who: '' = cùng người nói). Nhận thêm 18 looked, 20 are/'re (đều đúng ngữ pháp). Thêm 19/12 (cô duyệt tự động). */
-      { id: '8', type: 'fill', wide: true, cheer: 'Look for <b>yesterday</b> and <b>now</b> – past or present? ⏰',
+         chat: hiện thành khung chat, mỗi lượt lời 1 bong bóng (who: '' = nối tiếp vào bong bóng trước; cô sửa 27/12). Nhận thêm 18 looked, 20 are/'re (đều đúng ngữ pháp). Thêm 19/12 (cô duyệt tự động). */
+      { id: '8', type: 'fill', chat: true, ai: 'k8-shoes', cheer: 'Look for <b>yesterday</b> and <b>now</b> – past or present? ⏰',
         title: 'Grammar: Jenny’s new shoes',
         how: 'Read the conversation. Put the verbs into the correct tense.',
         example: 'Jenny: Hi Sam! How [[are]] (be) you?',
