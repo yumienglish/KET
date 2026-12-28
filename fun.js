@@ -95,7 +95,8 @@ function gameData(){
 }
 
 // 🌾 My Farm: 3/12/2026 chỉ bật cho tài khoản thử (IS_TESTER) – cô duyệt xong thì đổi thành: const FARM_ON = !!window.YumiFarm;
-const FARM_ON = !!window.YumiFarm && typeof IS_TESTER !== 'undefined' && IS_TESTER;
+// cô 28/12/2026: dừng nông trại, ẩn cả với tài khoản thử. Mở lại = bỏ "false && "
+const FARM_ON = false && !!window.YumiFarm && typeof IS_TESTER !== 'undefined' && IS_TESTER;
 
 /* ---------- Huy hiệu (dễ đạt hơn B2, hợp tuổi 12) ---------- */
 const BADGES = [
