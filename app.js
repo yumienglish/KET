@@ -77,7 +77,14 @@ window.addEventListener('resize', hidePop);
 /* ============ ĐIỀU HƯỚNG ============ */
 const WEEK_NO = parseInt(new URLSearchParams(location.search).get('w'), 10);
 // ?w=2&preview: cô xem trước bài chưa mở (học sinh không thấy link này trên trang chủ)
-const PREVIEW = /[?&]preview\b/.test(location.search);
+// ?sua=1.2,3.4 : 🖍️ sửa bài trên lớp (link trong mail tổng kết + Mia) → /sua.js; không đăng nhập, không lưu, không gửi
+const SUA = new URLSearchParams(location.search).get('sua');
+function suaBoot(){
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/sua.css?v=1'; document.head.appendChild(css);
+  const go = () => { const s = document.createElement('script'); s.src = '/sua.js?v=1'; document.body.appendChild(s); };
+  css.onload = css.onerror = go;
+}
+const PREVIEW = /[?&]preview\b/.test(location.search) || SUA !== null;
 const LESSON = WEEK_NO && (WEEK_NO <= OPEN_WEEK || PREVIEW) ? LESSONS[WEEK_NO] || null : null;
 const ME_KEY = 'ket-me';
 const storeKey = w => 'ket-w' + w;
@@ -227,7 +234,7 @@ const thisWeek = d => { const nf = typeof NEW_FROM !== 'undefined' ? NEW_FROM : 
 let S = null;
 // phase: work → (Submit) review: xem đúng/sai, khoá hết → (Làm lại câu sai) retry: chỉ hiện câu sai + gợi ý → (Nộp lần 2) done
 const blank = () => ({ name: '', cls: '', startedAt: null, leaves: 0, t: {}, ch: {}, pick: [], best: null, rec: {}, plays: {}, phase: 'work', r1: null, r2: null, sid: '', sent1: false, sent2: false, retryAt: null });
-const save = () => lsSet(storeKey(WEEK_NO), S);
+const save = () => { if (SUA === null) lsSet(storeKey(WEEK_NO), S); };
 const exOf = type => LESSON.ex.filter(e => e.type === type);
 
 /* ============ GHI ÂM (lưu IndexedDB để không mất khi đóng trang) ============ */
@@ -1598,6 +1605,7 @@ function pruneOld(){
 /* ============ KHỞI ĐỘNG ============ */
 function boot(){
   if (window.IN_ZALO) return;
+  if (SUA !== null && LESSON) return suaBoot();
   if (YA && !YA.me()){ YA.require(YA_OPTS).then(() => { yaSync(); boot(); }); return; } // bắt đăng nhập trước
   yaSync();
   if (!LESSON){
