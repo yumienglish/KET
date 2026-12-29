@@ -116,7 +116,7 @@ const earnedBadges = d => BADGES.filter(b => b.test(d)).map(b => b.id);
 // huy hiệu thu gọn: 1 dòng "🏅 My badges 2/8 ▸", bấm mới mở lưới icon nhỏ
 function badgesHtml(d){
   const got = earnedBadges(d);
-  return `<details class="card badges fold"><summary><h2>🏅 My badges <span class="bcount">${got.length}/${BADGES.length}</span></h2></summary>
+  return `<details class="card badges fold"><summary><h2>My badges <span class="bcount">${got.length}/${BADGES.length}</span></h2></summary>
     <div class="bgrid">${BADGES.map(b => { const on = got.includes(b.id);
       return `<div class="bdg${on ? ' on' : ''}"><span class="bwrap">${badgeImg(b)}${on ? '' : '<i class="block">🔒</i>'}</span><b>${b.name}</b><small>${b.desc}</small></div>`; }).join('')}</div></details>`;
 }
@@ -144,25 +144,26 @@ function checkBadges(inline){
 const SPACE = ['🪐', '🌙', '☄️', '🛰️', '👽', '🌍', '🔭', '🌞'];
 const XS = [50, 76, 50, 24];
 function mapHtml(d){
-  // PLAY + avatar đứng ở tuần đang mở (tuần mới nhất đã mở theo ngày); tuần cũ chưa làm: nhãn nhỏ "Missed"
+  // tuần đã xong: xám nhỏ · chưa làm: có màu · tuần này: nhãn THIS WEEK cạnh nút (home-clean.css)
   const here = (typeof thisWeek === 'function' ? thisWeek(d) : null) || d.states[d.states.length - 1] || null;
   const cur = here && here.s.phase !== 'done' ? here : null;
   const rows = d.states.map(x => ({ x }));
   if (LESSONS[OPEN_WEEK + 1]) rows.push({ lock: OPEN_WEEK + 1 });
   rows.push({ exam: true });
-  return `<section class="map" id="map"><h2 class="maph">🌌 Your space map</h2><svg class="mpath" id="mpath" aria-hidden="true"></svg>
+  return `<section class="map" id="map"><h2 class="maph">My homework</h2><svg class="mpath" id="mpath" aria-hidden="true"></svg>
     ${rows.map((r, i) => {
       const X = XS[i % XS.length], dx = X === 50 ? (i % 4 === 0 ? 82 : 18) : 100 - X;
       const deco = `<span class="decowrap" style="left:${dx}%">${uimg('isle-' + ((i % 8) + 1), SPACE[i % SPACE.length], 'deco')}</span>`;
       if (r.exam) return `<div class="mrow">${deco}<div class="st lock exam" style="left:${X}%"><span class="node n4">${uimg('node-4', '🏆', 'ni')}</span><span class="slab"><b>Final stop</b><span>KET exam ⭐</span></span></div></div>`;
       if (r.lock) return `<div class="mrow">${deco}<div class="st lock" style="left:${X}%"><span class="node n3">${uimg('node-3', '🔒', 'ni')}</span><span class="slab"><b>Week ${r.lock}</b><span>Unlocks soon!</span></span></div></div>`;
       const { w, L, s } = r.x, res = s.r2 || s.r1;
-      const tag = s.phase === 'done' ? `<span class="sst">${starRow(starsOf(s))}${res ? ' ' + res.score + '/' + res.total : ''}</span>`
-        : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">✏️ Fix wrong answers</span>'
-        : s.startedAt ? '<span class="sst">⏳ In progress</span>' : r.x === here || (typeof NEW_FROM !== 'undefined' && w >= NEW_FROM) ? '<span class="sst new">🆕 New</span>' : '<span class="sst miss">Missed</span>';
-      return `<div class="mrow">${deco}<a class="st${s.phase === 'done' ? ' done' : ''}${cur === r.x ? ' cur' : ''}" style="left:${X}%" href="?w=${w}">
-        ${here === r.x ? `<span class="me">${avHTML()}</span>` : ''}
-        <span class="node c${w % 4}">${uimg('node-' + (w % 2 ? 1 : 2), w % 2 ? '🪐' : '🌍', 'ni')}${cur === r.x ? '<em class="go">▶ Play</em>' : ''}</span>
+      const tag = s.phase === 'done' ? `<span class="sst">${res ? res.score + '/' + res.total : 'Done'}</span>`
+        : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">Fix wrong answers</span>'
+        : s.startedAt ? '<span class="sst warn">In progress</span>' : '';
+      const now = r.x === here || (typeof NEW_FROM !== 'undefined' && w >= NEW_FROM);
+      return `<div class="mrow">${deco}<a class="st${s.phase === 'done' ? ' done' : ''}${cur === r.x ? ' cur' : ''}${now ? ' now' : ''}" style="left:${X}%" href="?w=${w}">
+        ${now ? `<span class="wkb${X > 50 ? ' l' : ''}">This week</span>` : ''}
+        <span class="node c${w % 4}">${uimg('node-' + (w % 2 ? 1 : 2), w % 2 ? '🪐' : '🌍', 'ni')}</span>
         <span class="slab"><b>Week ${w} · ${esc(L.code)}</b><span>${esc(L.title)}</span>${tag}</span></a></div>`;
     }).join('')}</section>`;
 }
@@ -291,10 +292,16 @@ document.addEventListener('click', ev => {
 });
 
 /* ---------- Gắn vào trang chủ ---------- */
+// Bỏ nút "This week" to (cô 29/12) → mở trang mà tuần này nằm dưới màn hình thì cuộn tới đó 1 lần
+let WK_SEEN = false;
+function showThisWeek(){
+  if (WK_SEEN) return; WK_SEEN = true;
+  const st = document.querySelector('#map .st.now:not(.done)') || document.querySelector('#map .st.now'); if (!st || scrollY > 0) return;
+  if (st.getBoundingClientRect().bottom > innerHeight - 12) scrollTo(0, st.getBoundingClientRect().top + scrollY - innerHeight / 3);
+}
 function afterHome(){
-  drawMap(); setTimeout(drawMap, 300); // vẽ lại khi font/ảnh tải xong
+  drawMap(); setTimeout(() => { drawMap(); showThisWeek(); }, 300); // vẽ lại khi font/ảnh tải xong
   const b = $('#qrBtn'); if (b) b.onclick = () => { sfx('tick'); startReview(); };
   if (FARM_ON) YumiFarm.bind();
-  // không tự cuộn xuống bản đồ nữa: nút "This week" ở đầu trang là lối vào chính
   setTimeout(() => checkBadges(false), 600);
 }

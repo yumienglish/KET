@@ -194,21 +194,18 @@ function yaHome(){
 }
 
 function renderHome(){
-  document.title = 'KET Adventure 🚀';
-  $('#heroSub').textContent = 'Explore · Listen · Speak · Shine ✨';
+  document.title = 'KET Adventure';
+  document.documentElement.classList.add('hc-home');
   const me = lsGet(ME_KEY) || {};
   const first = (typeof YA !== 'undefined' && YA && YA.me()) ? YA.me().name : String(me.name || '').trim().split(/\s+/).pop(); // đăng nhập → nguyên nickname
   const d = gameData(), { stars, words, done } = d; // fun.js
   const lv = 1 + Math.floor(stars / 6), xp = stars % 6;
-  // bài tập lên đầu: 1 nút to mở thẳng bài của tuần đang mở; game / huy hiệu xuống dưới bản đồ
-  $('#app').innerHTML = `<section class="card hi">
-      ${uimg('mascot-1', '🐶', 'hmas')}
+  // thẻ chào 1 hàng, bài tập nằm ngay bản đồ bên dưới (tuần này có nhãn THIS WEEK) – cô 29/12
+  $('#app').innerHTML = `<section class="card hi hc">
       <button type="button" class="avbtn" id="avBtn" title="Change avatar">${avHTML('big')}<span class="avedit">✏️</span></button>
       <div id="avBox" class="avbox" hidden></div>
-      <h2>Hi ${first ? esc(first) : 'superstar'}! 🌟</h2>
-      ${weekBtn(d)}
-      <p class="hiline">${hiLine()}</p>
-      <div class="lvl"><span class="lvn">🏆 Level ${lv}</span><div class="lvbar"><i style="width:${Math.round(xp / 6 * 100)}%"></i></div><span class="lvx">⭐ ${xp}/6</span></div>
+      <div class="hc-id"><h2>Hi ${first ? esc(first) : 'there'}!</h2>
+        <div class="lvl"><span class="lvn">Level ${lv}</span><div class="lvbar"><i style="width:${Math.round(xp / 6 * 100)}%"></i></div><span class="lvx">${xp}/6 stars</span></div></div>
     </section>
     ${mapHtml(d)}
     ${farmCard(d)}
@@ -225,14 +222,6 @@ function renderHome(){
 // Tuần đang mở = tuần mới nhất đã mở theo ngày (không phải tuần cũ nhất chưa xong)
 // Mở nhiều tuần một đợt (NEW_FROM trong lessons.js): tuần chưa làm đầu tiên của đợt
 const thisWeek = d => { const nf = typeof NEW_FROM !== 'undefined' ? NEW_FROM : Infinity; return d.states.filter(x => x.w >= nf).find(x => x.s.phase !== 'done') || d.states[d.states.length - 1] || null; };
-function weekBtn(d){
-  const x = thisWeek(d); if (!x) return '';
-  const s = x.s, name = `Week ${x.w} · ${esc(x.L.title)}`;
-  const [cls, txt] = s.phase === 'done' ? ['done', `✅ This week done – Review<small>${name}</small>`]
-    : s.phase === 'review' || s.phase === 'retry' ? ['orange', `🔁 This week: Fix wrong answers<small>${name}</small>`]
-    : ['orange', `▶ This week: ${name}`];
-  return `<a class="btn ${cls} wkbtn" id="weekBtn" href="?w=${x.w}">${txt}</a>`;
-}
 
 /* ============ TRẠNG THÁI BÀI ============ */
 let S = null;
