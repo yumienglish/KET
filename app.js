@@ -81,7 +81,7 @@ const WEEK_NO = parseInt(new URLSearchParams(location.search).get('w'), 10);
 const SUA = new URLSearchParams(location.search).get('sua');
 function suaBoot(){
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/sua.css?v=1'; document.head.appendChild(css);
-  const go = () => { const s = document.createElement('script'); s.src = '/sua.js?v=1'; document.body.appendChild(s); };
+  const go = () => { const s = document.createElement('script'); s.src = '/sua.js?v=2'; document.body.appendChild(s); };
   css.onload = css.onerror = go;
 }
 const PREVIEW = /[?&]preview\b/.test(location.search) || SUA !== null;
