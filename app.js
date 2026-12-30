@@ -234,7 +234,7 @@ const thisWeek = d => { const nf = typeof NEW_FROM !== 'undefined' ? NEW_FROM : 
 let S = null;
 // phase: work → (Submit) review: xem đúng/sai, khoá hết → (Làm lại câu sai) retry: chỉ hiện câu sai + gợi ý → (Nộp lần 2) done
 const blank = () => ({ name: '', cls: '', startedAt: null, leaves: 0, t: {}, ch: {}, pick: [], best: null, rec: {}, plays: {}, phase: 'work', r1: null, r2: null, sid: '', sent1: false, sent2: false, retryAt: null });
-const save = () => { if (SUA === null) lsSet(storeKey(WEEK_NO), S); };
+const save = () => { if (SUA === null && !window.T_VIEW) lsSet(storeKey(WEEK_NO), S); };
 const exOf = type => LESSON.ex.filter(e => e.type === type);
 
 /* ============ GHI ÂM (lưu IndexedDB để không mất khi đóng trang) ============ */
@@ -1419,6 +1419,7 @@ function praiseLine2(){
 // Lần 1: chặn khi làm quá ít / quá nhanh, rồi hỏi lại
 async function guard1(left, total){
   if (modalOpen()) return false;
+  if (IS_TESTER) return S.phase === 'work'; // tester: nộp lúc nào cũng được
   if (left > total * MAX_EMPTY){
     await modal(`📝 ${tease('empty', { x: total - left, n: total, e: left })}`, '', 'OK, I’ll keep going 😅');
     return false;
@@ -1435,6 +1436,7 @@ async function guard1(left, total){
 // Lần 2: phải sửa ít nhất 1 câu sai
 async function guard2(){
   if (modalOpen()) return false;
+  if (IS_TESTER) return S.phase === 'retry';
   const w = wrongKeys().length, c = fixedCount();
   if (!c){ await modal(`✏️ ${tease('nofix')}<br>Fix the wrong answers first, then submit again.<small>Sửa các câu sai rồi mới nộp lần 2 nhé!</small>`, '', 'OK, I’ll fix them 😅'); return false; }
   const go = await modal(`You fixed <b>${c}/${w}</b> wrong answers.<br>Submit again? Then you’ll see the answers and can’t change them.<small>Em đã sửa ${c}/${w} câu sai. Nộp lần 2 cho cô nhé? Nộp xong sẽ hiện đáp án, không sửa được nữa.</small>`, 'Submit again', 'Keep fixing ✏️');
@@ -1464,7 +1466,7 @@ async function onSubmit(){
   if (REC){ await modal('🎙 You’re recording. Tap <b>⏹ Stop</b> first.<small>Em đang ghi âm. Bấm ⏹ Stop trước nhé.</small>', '', 'OK'); return; }
   if (S.phase === 'work'){
     const t = tasks();
-    const noRec = t.filter(x => x.k === 'rec' && !x.done).map(x => x.q);
+    const noRec = IS_TESTER ? [] : t.filter(x => x.k === 'rec' && !x.done).map(x => x.q);
     if (noRec.length){
       await modal(`🎙 Please record all your speaking answers first.<br>Not recorded yet: <b>${noRec.join(', ')}</b><small>Em chưa ghi âm câu ${noRec.join(', ')}. Bài speaking phải ghi âm đủ mới nộp được nhé.</small>`, '', 'OK, I’ll record 🎤');
       const sp = $('#ex' + exOf('speak')[0].id); if (sp) sp.scrollIntoView({ behavior: 'smooth' }); return;
@@ -1603,11 +1605,18 @@ function pruneOld(){
   if (ch) save();
 }
 /* ============ KHỞI ĐỘNG ============ */
+/* 👁 tester (cô 30/12): thấy mọi câu từ đầu đến cuối, không từng câu, không khoá, có nút Show answers (/tester.js) */
+function testerBoot(){
+  const m = YA && YA.me(); if (!m || !TESTERS_OPEN_ALL.includes(String(m.user || '').toLowerCase())) return false;
+  if (!IS_TESTER && !sessionStorage.getItem('t-reload')){ sessionStorage.setItem('t-reload', '1'); location.reload(); return true; } // vừa đăng nhập: nạp lại để mở hết tuần
+  setTimeout(() => { const s = document.createElement('script'); s.src = '/tester.js?v=1'; document.body.appendChild(s); }, 0);
+  return false;
+}
 function boot(){
   if (window.IN_ZALO) return;
   if (SUA !== null && LESSON) return suaBoot();
   if (YA && !YA.me()){ YA.require(YA_OPTS).then(() => { yaSync(); boot(); }); return; } // bắt đăng nhập trước
-  yaSync();
+  yaSync(); if (testerBoot()) return;
   if (!LESSON){
     $('#bar').hidden = true;
     if (WEEK_NO) { $('#app').innerHTML = '<div class="card">🔒 This lesson isn’t open yet. <a href="./">← Back to all lessons</a></div>'; return; }
